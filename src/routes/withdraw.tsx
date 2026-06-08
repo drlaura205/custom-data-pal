@@ -70,6 +70,16 @@ function Withdraw() {
 
       <div className="p-3 space-y-3">
 
+        {/* 3-Step progress */}
+        <Stepper
+          steps={[
+            { label: "Wallet", icon: Wallet, done: !!wallet },
+            { label: "Amount", icon: DollarSign, done: !!amount },
+            { label: "Confirm", icon: ShieldCheck, done: pwd.length === 6 },
+          ]}
+        />
+
+
         {/* Balances */}
         <div className="bg-white rounded-xl px-5 py-4">
           <div className="py-3 border-b border-gray-100 text-base text-gray-800">
