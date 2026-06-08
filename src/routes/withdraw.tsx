@@ -7,7 +7,6 @@ import { useApp } from "@/context/AppContext";
 import { toast } from "sonner";
 import { MIN_WITHDRAWAL, isWithdrawWindowOpen } from "@/lib/withdrawWindow";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { WithdrawalSteps } from "@/components/WithdrawalSteps";
 
 export const Route = createFileRoute("/withdraw")({
   component: () => (<AuthGate><Withdraw /></AuthGate>),
@@ -71,14 +70,6 @@ function Withdraw() {
 
       <div className="p-3 space-y-3">
 
-        {/* Withdrawal flow preview */}
-        <div className="bg-white rounded-xl px-5 py-4">
-          <p className="text-xs font-semibold text-slate-500 mb-3 uppercase tracking-wide">How withdrawal works</p>
-          <WithdrawalSteps status="Pending" />
-          <p className="mt-3 text-[11px] text-slate-400 text-center">
-            Pending → Processing → Paid · usually 1–48 hours
-          </p>
-        </div>
 
         <div className="bg-white rounded-xl px-5 py-4">
           <div className="py-3 border-b border-gray-100 text-base text-gray-800">
