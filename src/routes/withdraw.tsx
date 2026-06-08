@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, Headphones } from "lucide-react";
+import { ChevronLeft, ChevronRight, Headphones, Wallet, DollarSign, ShieldCheck, Check } from "lucide-react";
 import { AuthGate } from "@/components/AuthGate";
 import { BottomNav } from "@/components/BottomNav";
 import { useApp } from "@/context/AppContext";
@@ -13,6 +13,46 @@ export const Route = createFileRoute("/withdraw")({
 });
 
 const PRESETS = [2, 15, 50, 100, 300, 500, 1000, 3000, 5000, 10000, 30000, 50000];
+
+type StepDef = { label: string; icon: React.ComponentType<{ size?: number; className?: string }>; done: boolean };
+
+function Stepper({ steps }: { steps: StepDef[] }) {
+  const activeIndex = (() => {
+    const idx = steps.findIndex((s) => !s.done);
+    return idx === -1 ? steps.length - 1 : idx;
+  })();
+  return (
+    <div className="bg-white rounded-xl px-4 py-4">
+      <div className="flex items-center">
+        {steps.map((s, i) => {
+          const Icon = s.icon;
+          const isActive = i === activeIndex;
+          const isDone = s.done;
+          const circleClass = isDone
+            ? "bg-sky-400 text-white border-sky-400"
+            : isActive
+              ? "bg-white text-sky-500 border-sky-400 ring-4 ring-sky-100"
+              : "bg-gray-100 text-gray-400 border-gray-200";
+          return (
+            <div key={s.label} className="flex items-center flex-1 last:flex-none">
+              <div className="flex flex-col items-center">
+                <div className={`h-9 w-9 rounded-full border-2 flex items-center justify-center transition ${circleClass}`}>
+                  {isDone ? <Check size={18} strokeWidth={3} /> : <Icon size={16} />}
+                </div>
+                <span className={`mt-1 text-[11px] font-medium ${isActive || isDone ? "text-sky-600" : "text-gray-400"}`}>
+                  {i + 1}. {s.label}
+                </span>
+              </div>
+              {i < steps.length - 1 && (
+                <div className={`flex-1 h-0.5 mx-2 mb-5 rounded ${steps[i].done ? "bg-sky-400" : "bg-gray-200"}`} />
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 function Withdraw() {
   const { user, withdraw } = useApp();
@@ -69,6 +109,16 @@ function Withdraw() {
       </div>
 
       <div className="p-3 space-y-3">
+
+        {/* 3-Step progress */}
+        <Stepper
+          steps={[
+            { label: "Wallet", icon: Wallet, done: !!wallet },
+            { label: "Amount", icon: DollarSign, done: !!amount },
+            { label: "Confirm", icon: ShieldCheck, done: pwd.length === 6 },
+          ]}
+        />
+
 
         {/* Balances */}
         <div className="bg-white rounded-xl px-5 py-4">
