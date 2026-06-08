@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, Headphones } from "lucide-react";
+import { ChevronLeft, ChevronRight, Headphones, Wallet, DollarSign, ShieldCheck, Check } from "lucide-react";
 import { AuthGate } from "@/components/AuthGate";
 import { BottomNav } from "@/components/BottomNav";
 import { useApp } from "@/context/AppContext";
