@@ -1,5 +1,7 @@
-import { createRouter, useRouter } from "@tanstack/react-router";
+import { createRouter, createHashHistory, useRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
+
+const isBrowser = typeof window !== "undefined";
 
 function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
@@ -58,6 +60,7 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     context: {},
+    history: isBrowser ? createHashHistory() : undefined,
     scrollRestoration: true,
     defaultPreload: "intent",
     defaultPreloadDelay: 0,
