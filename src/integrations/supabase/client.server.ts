@@ -5,7 +5,7 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 
-const SUPABASE_URL = 'https://rkiibwvybatoewfqbewm.supabase.co';
+const SUPABASE_URL = 'https://ltqvxhlcwiffcbopjhzb.supabase.co';
 
 function createSupabaseAdminClient() {
   const SUPABASE_SERVICE_ROLE_KEY = process.env.APP_SUPABASE_SERVICE_ROLE_KEY;

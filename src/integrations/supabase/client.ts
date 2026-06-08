@@ -2,8 +2,8 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 
-const SUPABASE_URL = 'https://rkiibwvybatoewfqbewm.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJraWlid3Z5YmF0b2V3ZnFiZXdtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc0NjYwNzIsImV4cCI6MjA5MzA0MjA3Mn0.ul_16qbuKANjv-Yk4KfdQp9QkqVanx6QQjv3b0Li0J8';
+const SUPABASE_URL = 'https://ltqvxhlcwiffcbopjhzb.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0cXZ4aGxjd2lmZmNib3BqaHpiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0MjMwMTEsImV4cCI6MjA5NTk5OTAxMX0.8VLVwrGTehuJa8uStRcWmjox7W7gneVke44K2Ej-oZ0';
 
 function createSupabaseClient() {
 
