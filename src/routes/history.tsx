@@ -188,7 +188,9 @@ function History() {
             </div>
             <div className="mt-1 flex items-end justify-between">
               <p className="text-2xl font-bold text-sky-600">
-                {row.amount.toFixed(2)} <span className="text-xs text-slate-400 font-normal">USDT</span>
+                {tab === "deposits"
+                  ? effectiveDepositAmount(row.amount, user.tier).toFixed(2)
+                  : row.amount.toFixed(2)} <span className="text-xs text-slate-400 font-normal">USDT</span>
               </p>
               {tab === "deposits" && (
                 <p className={`text-sm font-bold ${row.status === "Completed" ? "text-emerald-600" : row.status === "Rejected" ? "text-red-500" : "text-amber-500"}`}>
