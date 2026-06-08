@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useApp } from "@/context/AppContext";
 import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
@@ -20,14 +20,37 @@ function Login() {
   const [remember, setRemember] = useState(true);
   const [busy, setBusy] = useState(false);
 
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("gic:rememberPhone");
+      if (saved) {
+        setPhone(saved);
+        setRemember(true);
+      } else {
+        setRemember(localStorage.getItem("gic:remember") !== "0");
+      }
+    } catch {}
+  }, []);
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!phone || !password) return toast.error("Enter phone and password");
     setBusy(true);
     const r = await login(phone, password);
     setBusy(false);
-    if (r.ok) { toast.success("Welcome back!"); nav({ to: "/home" }); }
-    else toast.error(r.msg || "Invalid credentials");
+    if (r.ok) {
+      try {
+        if (remember) {
+          localStorage.setItem("gic:rememberPhone", phone);
+          localStorage.setItem("gic:remember", "1");
+        } else {
+          localStorage.removeItem("gic:rememberPhone");
+          localStorage.setItem("gic:remember", "0");
+        }
+      } catch {}
+      toast.success("Welcome back!");
+      nav({ to: "/home" });
+    } else toast.error(r.msg || "Invalid credentials");
   };
 
   return (

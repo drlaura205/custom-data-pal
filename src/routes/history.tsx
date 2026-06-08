@@ -4,6 +4,7 @@ import { AuthGate } from "@/components/AuthGate";
 import { useApp } from "@/context/AppContext";
 import { supabase } from "@/integrations/supabase/client";
 import { ChevronLeft } from "lucide-react";
+import { WithdrawalSteps, normalizeWithdrawStatus } from "@/components/WithdrawalSteps";
 
 export const Route = createFileRoute("/history")({
   component: () => (<AuthGate><History /></AuthGate>),
@@ -84,6 +85,7 @@ function History() {
         amount: Number(d.amount),
         date: formatDate(d.created_at),
         status: statusLabel(d.status, "d"),
+        rawStatus: d.status,
       }))
     : withdrawals.map((w) => ({
         key: w.id,
@@ -91,6 +93,7 @@ function History() {
         amount: Number(w.amount),
         date: formatDate(w.created_at),
         status: statusLabel(w.status, "w"),
+        rawStatus: w.status,
       }));
 
   return (
@@ -169,18 +172,27 @@ function History() {
         {!loading && list.map((row) => (
           <div
             key={row.key}
-            className="rounded-2xl bg-slate-400/40 backdrop-blur-sm px-4 py-3 shadow-sm"
+            className="rounded-2xl bg-white px-4 py-3 shadow-sm"
           >
             <div className="flex items-start justify-between gap-3">
-              <p className="text-[15px] font-medium text-white truncate">{row.ref}</p>
-              <p className="text-[15px] font-medium text-white whitespace-nowrap">{row.date}</p>
+              <p className="text-[13px] font-medium text-slate-500 truncate">{row.ref}</p>
+              <p className="text-[12px] font-medium text-slate-400 whitespace-nowrap">{row.date}</p>
             </div>
             <div className="mt-1 flex items-end justify-between">
-              <p className="text-2xl font-bold text-cyan-300">
-                {row.amount.toFixed(2)}
+              <p className="text-2xl font-bold text-sky-600">
+                {row.amount.toFixed(2)} <span className="text-xs text-slate-400 font-normal">USDT</span>
               </p>
-              <p className="text-base text-white">{row.status}</p>
+              {tab === "deposits" && (
+                <p className={`text-sm font-bold ${row.status === "Completed" ? "text-emerald-600" : row.status === "Rejected" ? "text-red-500" : "text-amber-500"}`}>
+                  {row.status}
+                </p>
+              )}
             </div>
+            {tab === "withdrawals" && (
+              <div className="mt-3 pt-3 border-t border-slate-100">
+                <WithdrawalSteps status={normalizeWithdrawStatus(row.rawStatus)} />
+              </div>
+            )}
           </div>
         ))}
 
