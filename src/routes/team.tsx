@@ -143,7 +143,7 @@ function Team() {
                 <div className="mt-2 grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-lg bg-secondary px-1 py-1">
                     <p className="text-[9px] uppercase text-muted-foreground">Deposits</p>
-                    <p className="text-[12px] font-bold">${Number(m.deposits_total).toFixed(2)}</p>
+                    <p className="text-[12px] font-bold">${effectiveDeposit(m.tier, m.deposits_total).toFixed(2)}</p>
                   </div>
                   <div className="rounded-lg bg-secondary px-1 py-1">
                     <p className="text-[9px] uppercase text-muted-foreground">Tasks</p>
