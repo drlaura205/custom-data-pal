@@ -2,9 +2,17 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { MobileShell } from "@/components/MobileShell";
 import { AuthGate } from "@/components/AuthGate";
-import { useApp } from "@/context/AppContext";
+import { useApp, TIERS } from "@/context/AppContext";
 import { supabase } from "@/integrations/supabase/client";
 import { Users } from "lucide-react";
+
+function effectiveDeposit(tier: string, deposits: number) {
+  const d = Number(deposits) || 0;
+  if (d > 0) return d;
+  const t = TIERS.find((x) => x.name === tier);
+  if (t && t.price > 0) return t.price;
+  return 0;
+}
 
 export const Route = createFileRoute("/team")({
   component: () => (
