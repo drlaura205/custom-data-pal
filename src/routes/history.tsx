@@ -48,6 +48,14 @@ function statusLabel(s: string, kind: "d" | "w") {
   return "Pending";
 }
 
+function effectiveDepositAmount(amount: number, tier: string) {
+  const d = Number(amount) || 0;
+  if (d > 0) return d;
+  const t = TIERS.find((x) => x.name === tier);
+  if (t && t.price > 0) return t.price;
+  return 0;
+}
+
 function History() {
   const { user } = useApp();
   const navigate = useNavigate();
