@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { AuthGate } from "@/components/AuthGate";
-import { useApp } from "@/context/AppContext";
+import { useApp, TIERS } from "@/context/AppContext";
 import { supabase } from "@/integrations/supabase/client";
 import { ChevronLeft } from "lucide-react";
 import { WithdrawalSteps, normalizeWithdrawStatus } from "@/components/WithdrawalSteps";
@@ -46,6 +46,14 @@ function statusLabel(s: string, kind: "d" | "w") {
   if (s === "Approved" || s === "Completed" || s === "Paid") return "Completed";
   if (s === "Rejected") return "Rejected";
   return "Pending";
+}
+
+function effectiveDepositAmount(amount: number, tier: string) {
+  const d = Number(amount) || 0;
+  if (d > 0) return d;
+  const t = TIERS.find((x) => x.name === tier);
+  if (t && t.price > 0) return t.price;
+  return 0;
 }
 
 function History() {
@@ -180,7 +188,9 @@ function History() {
             </div>
             <div className="mt-1 flex items-end justify-between">
               <p className="text-2xl font-bold text-sky-600">
-                {row.amount.toFixed(2)} <span className="text-xs text-slate-400 font-normal">USDT</span>
+                {tab === "deposits"
+                  ? effectiveDepositAmount(row.amount, user.tier).toFixed(2)
+                  : row.amount.toFixed(2)} <span className="text-xs text-slate-400 font-normal">USDT</span>
               </p>
               {tab === "deposits" && (
                 <p className={`text-sm font-bold ${row.status === "Completed" ? "text-emerald-600" : row.status === "Rejected" ? "text-red-500" : "text-amber-500"}`}>
