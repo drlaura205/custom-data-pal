@@ -123,13 +123,25 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       const profileMap = new Map<string, any>();
       (profilesR.data || []).forEach((p: any) => profileMap.set(p.id, p));
 
-      const codeToUserId = new Map<string, string>();
-      (profilesR.data || []).forEach((p: any) => codeToUserId.set(p.my_code, p.id));
+      const codeToProfile = new Map<string, any>();
+      (profilesR.data || []).forEach((p: any) => codeToProfile.set(p.my_code, p));
+
+      const allProfiles = profilesR.data || [];
+
+      const computeInvites = (myCode: string) =>
+        allProfiles.filter((x: any) => x.invitation_code === myCode);
+
+      const isActiveProfile = (p: any) => {
+        const bal = Number(p.balance) || 0;
+        const taskRewards = Number(p.task_rewards) || 0;
+        return bal > 0 || taskRewards > 0 || (p.tier && p.tier !== "Intern");
+      };
 
       setUsers(
-        (profilesR.data || []).map((p: any) => {
+        allProfiles.map((p: any) => {
           const bal = Number(p.balance) || 0;
           const comm = Number(p.referral_rewards) || 0;
+          const invites = computeInvites(p.my_code);
           return {
             id: p.id,
             phone: p.phone,
@@ -143,8 +155,8 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             totalEarnings: Number(p.total_earnings) || 0,
             taskCount: Number(p.task_count) || 0,
             withdrawEnabled: !!p.withdraw_enabled,
-            totalInvites: 0,
-            totalActive: 0,
+            totalInvites: invites.length,
+            totalActive: invites.filter(isActiveProfile).length,
           };
         }),
       );
