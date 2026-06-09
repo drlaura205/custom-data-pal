@@ -45,6 +45,12 @@ function Team() {
   const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<"A" | "B" | "C">("A");
+  const [activeOnly, setActiveOnly] = useState(false);
+
+  function isActive(m: Member) {
+    const deposit = effectiveDeposit(m.tier, m.deposits_total);
+    return deposit > 0 || Number(m.task_rewards_total) > 0;
+  }
 
   useEffect(() => {
     (async () => {
