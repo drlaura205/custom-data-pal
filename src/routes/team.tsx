@@ -4,7 +4,7 @@ import { MobileShell } from "@/components/MobileShell";
 import { AuthGate } from "@/components/AuthGate";
 import { useApp, TIERS } from "@/context/AppContext";
 import { supabase } from "@/integrations/supabase/client";
-import { Users } from "lucide-react";
+import { Users, Filter } from "lucide-react";
 
 function effectiveDeposit(tier: string, deposits: number) {
   const d = Number(deposits) || 0;
@@ -45,6 +45,12 @@ function Team() {
   const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<"A" | "B" | "C">("A");
+  const [activeOnly, setActiveOnly] = useState(false);
+
+  function isActive(m: Member) {
+    const deposit = effectiveDeposit(m.tier, m.deposits_total);
+    return deposit > 0 || Number(m.task_rewards_total) > 0;
+  }
 
   useEffect(() => {
     (async () => {
@@ -91,7 +97,9 @@ function Team() {
         <h2 className="mb-3 text-base font-bold">Level Breakdown</h2>
         <div className="grid grid-cols-3 gap-2">
           {levels.map((l) => {
-            const earned = grouped[l.key].reduce((s, m) => s + Number(m.commission_earned || 0), 0);
+            const levelMembers = grouped[l.key];
+            const activeCount = levelMembers.filter(isActive).length;
+            const earned = levelMembers.reduce((s, m) => s + Number(m.commission_earned || 0), 0);
             return (
               <button
                 key={l.key}
@@ -101,7 +109,7 @@ function Team() {
                 }`}
               >
                 <p className="text-[11px] opacity-80">{l.name}</p>
-                <p className="text-2xl font-black">{grouped[l.key].length}</p>
+                <p className="text-2xl font-black">{activeOnly ? activeCount : levelMembers.length}</p>
                 <p className="text-[10px] opacity-75">Comm {l.commission}</p>
                 <p className="mt-1 text-[11px] font-bold">${earned.toFixed(2)}</p>
               </button>
@@ -109,22 +117,43 @@ function Team() {
           })}
         </div>
 
-        <h2 className="mt-6 mb-3 text-base font-bold">
-          {levels.find((l) => l.key === tab)?.name} Members
-        </h2>
+        <div className="mt-5 flex items-center justify-between">
+          <h2 className="text-base font-bold">
+            {levels.find((l) => l.key === tab)?.name} Members
+          </h2>
+          <button
+            onClick={() => setActiveOnly((v) => !v)}
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+              activeOnly
+                ? "bg-primary-gradient text-white"
+                : "bg-muted text-muted-foreground"
+            }`}
+          >
+            <Filter size={14} />
+            {activeOnly ? "Active only" : "All members"}
+          </button>
+        </div>
 
         {loading ? (
           <p className="text-sm text-muted-foreground">Loading…</p>
-        ) : grouped[tab].length === 0 ? (
-          <div className="rounded-xl bg-card p-6 text-center shadow-card">
-            <p className="text-sm text-muted-foreground">No {tab}-level members yet.</p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Share your invite code to grow your team.
-            </p>
-          </div>
         ) : (
-          <div className="space-y-2">
-            {grouped[tab].map((m) => (
+          (() => {
+            const visible = grouped[tab].filter((m) => !activeOnly || isActive(m));
+            if (visible.length === 0) {
+              return (
+                <div className="rounded-xl bg-card p-6 text-center shadow-card">
+                  <p className="text-sm text-muted-foreground">
+                    {activeOnly ? `No active ${tab}-level members.` : `No ${tab}-level members yet.`}
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {activeOnly ? "Active members have a product or task earnings." : "Share your invite code to grow your team."}
+                  </p>
+                </div>
+              );
+            }
+            return (
+              <div className="space-y-2">
+                {visible.map((m) => (
               <div
                 key={m.user_id}
                 className="rounded-xl bg-card p-3 shadow-card"
@@ -154,9 +183,11 @@ function Team() {
                     <p className="text-[12px] font-bold">${Number(m.commission_earned).toFixed(2)}</p>
                   </div>
                 </div>
+                </div>
+              ))}
               </div>
-            ))}
-          </div>
+            );
+          })()
         )}
 
         <div className="mt-5 rounded-xl bg-card p-4 shadow-card text-center">
