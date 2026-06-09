@@ -66,6 +66,8 @@ function UsersPage() {
                 <th className="text-left py-3 px-4">Main</th>
                 <th className="text-left py-3 px-4">Commission</th>
                 <th className="text-left py-3 px-4">Tier</th>
+                <th className="text-left py-3 px-4">Invites</th>
+                <th className="text-left py-3 px-4">Active</th>
                 <th className="text-left py-3 px-4">Upline</th>
                 <th className="text-left py-3 px-4">Joined</th>
                 <th className="text-left py-3 px-4">Status</th>
@@ -86,6 +88,8 @@ function UsersPage() {
                       {TIERS.map((t) => <option key={t} value={t}>{t}</option>)}
                     </select>
                   </td>
+                  <td className="py-3 px-4 text-slate-300">{u.totalInvites}</td>
+                  <td className="py-3 px-4 text-emerald-300 font-semibold">{u.totalActive}</td>
                   <td className="py-3 px-4 font-mono text-xs text-slate-400">{u.upline}</td>
                   <td className="py-3 px-4 text-xs text-slate-400">{u.joined}</td>
                   <td className="py-3 px-4">
@@ -117,7 +121,7 @@ function UsersPage() {
                 </tr>
               ))}
               {filtered.length === 0 && (
-                <tr><td colSpan={10} className="py-12 text-center text-sm text-slate-500">No users found</td></tr>
+                <tr><td colSpan={12} className="py-12 text-center text-sm text-slate-500">No users found</td></tr>
               )}
             </tbody>
           </table>
