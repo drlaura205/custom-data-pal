@@ -183,9 +183,11 @@ function Team() {
                     <p className="text-[12px] font-bold">${Number(m.commission_earned).toFixed(2)}</p>
                   </div>
                 </div>
+                </div>
+              ))}
               </div>
-            ))}
-          </div>
+            );
+          })()
         )}
 
         <div className="mt-5 rounded-xl bg-card p-4 shadow-card text-center">
