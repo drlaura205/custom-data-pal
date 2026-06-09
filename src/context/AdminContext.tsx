@@ -123,25 +123,37 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       const profileMap = new Map<string, any>();
       (profilesR.data || []).forEach((p: any) => profileMap.set(p.id, p));
 
-      const codeToProfile = new Map<string, any>();
-      (profilesR.data || []).forEach((p: any) => codeToProfile.set(p.my_code, p));
-
       const allProfiles = profilesR.data || [];
 
-      const computeInvites = (myCode: string) =>
-        allProfiles.filter((x: any) => x.invitation_code === myCode);
+      // code -> direct invitees
+      const invitesByCode = new Map<string, any[]>();
+      allProfiles.forEach((p: any) => {
+        const up = p.invitation_code;
+        if (!up) return;
+        if (!invitesByCode.has(up)) invitesByCode.set(up, []);
+        invitesByCode.get(up)!.push(p);
+      });
 
-      const isActiveProfile = (p: any) => {
-        const bal = Number(p.balance) || 0;
-        const taskRewards = Number(p.task_rewards) || 0;
-        return bal > 0 || taskRewards > 0 || (p.tier && p.tier !== "Intern");
-      };
+      // Users with an approved/paid deposit = recharged
+      const rechargedIds = new Set<string>();
+      (depositsR.data || []).forEach((d: any) => {
+        if ((d.status === "Approved" || d.status === "Paid") && Number(d.amount) > 0) {
+          rechargedIds.add(d.user_id);
+        }
+      });
+      const hasRecharged = (p: any) =>
+        rechargedIds.has(p.id) || (p.tier && p.tier !== "Intern");
 
       setUsers(
         allProfiles.map((p: any) => {
           const bal = Number(p.balance) || 0;
           const comm = Number(p.referral_rewards) || 0;
-          const invites = computeInvites(p.my_code);
+
+          const levelA = invitesByCode.get(p.my_code) || [];
+          const levelB = levelA.flatMap((a: any) => invitesByCode.get(a.my_code) || []);
+          const levelC = levelB.flatMap((b: any) => invitesByCode.get(b.my_code) || []);
+          const allDownline = [...levelA, ...levelB, ...levelC];
+
           return {
             id: p.id,
             phone: p.phone,
@@ -155,8 +167,8 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             totalEarnings: Number(p.total_earnings) || 0,
             taskCount: Number(p.task_count) || 0,
             withdrawEnabled: !!p.withdraw_enabled,
-            totalInvites: invites.length,
-            totalActive: invites.filter(isActiveProfile).length,
+            totalInvites: allDownline.filter(hasRecharged).length,
+            totalActive: levelA.filter(hasRecharged).length,
           };
         }),
       );
