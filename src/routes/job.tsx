@@ -181,15 +181,10 @@ function Job() {
         setInstalling(null);
         setProgress(0);
         (async () => {
-          const reward = user.tier === "Intern" ? 0 : tierInfo.rewardPerTask;
-          const r = await completeTask(reward);
+          const r = await completeTask(tierInfo.rewardPerTask);
           if (r.ok) {
             setCompleted((s) => new Set(s).add(idx));
-            if (reward > 0) {
-              toast.success(`+$${reward.toFixed(2)} credited`);
-            } else {
-              toast.success("Task completed. Upgrade to earn rewards.");
-            }
+            toast.success(`+$${tierInfo.rewardPerTask.toFixed(2)} credited`);
           } else {
             toast.error(r.msg || "Could not credit task");
           }
