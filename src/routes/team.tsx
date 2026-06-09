@@ -97,7 +97,9 @@ function Team() {
         <h2 className="mb-3 text-base font-bold">Level Breakdown</h2>
         <div className="grid grid-cols-3 gap-2">
           {levels.map((l) => {
-            const earned = grouped[l.key].reduce((s, m) => s + Number(m.commission_earned || 0), 0);
+            const levelMembers = grouped[l.key];
+            const activeCount = levelMembers.filter(isActive).length;
+            const earned = levelMembers.reduce((s, m) => s + Number(m.commission_earned || 0), 0);
             return (
               <button
                 key={l.key}
@@ -107,7 +109,7 @@ function Team() {
                 }`}
               >
                 <p className="text-[11px] opacity-80">{l.name}</p>
-                <p className="text-2xl font-black">{grouped[l.key].length}</p>
+                <p className="text-2xl font-black">{activeOnly ? activeCount : levelMembers.length}</p>
                 <p className="text-[10px] opacity-75">Comm {l.commission}</p>
                 <p className="mt-1 text-[11px] font-bold">${earned.toFixed(2)}</p>
               </button>
@@ -115,9 +117,22 @@ function Team() {
           })}
         </div>
 
-        <h2 className="mt-6 mb-3 text-base font-bold">
-          {levels.find((l) => l.key === tab)?.name} Members
-        </h2>
+        <div className="mt-5 flex items-center justify-between">
+          <h2 className="text-base font-bold">
+            {levels.find((l) => l.key === tab)?.name} Members
+          </h2>
+          <button
+            onClick={() => setActiveOnly((v) => !v)}
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+              activeOnly
+                ? "bg-primary-gradient text-white"
+                : "bg-muted text-muted-foreground"
+            }`}
+          >
+            <Filter size={14} />
+            {activeOnly ? "Active only" : "All members"}
+          </button>
+        </div>
 
         {loading ? (
           <p className="text-sm text-muted-foreground">Loading…</p>
