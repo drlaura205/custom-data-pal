@@ -88,6 +88,8 @@ function UsersPage() {
                       {TIERS.map((t) => <option key={t} value={t}>{t}</option>)}
                     </select>
                   </td>
+                  <td className="py-3 px-4 text-slate-300">{u.totalInvites}</td>
+                  <td className="py-3 px-4 text-emerald-300 font-semibold">{u.totalActive}</td>
                   <td className="py-3 px-4 font-mono text-xs text-slate-400">{u.upline}</td>
                   <td className="py-3 px-4 text-xs text-slate-400">{u.joined}</td>
                   <td className="py-3 px-4">
