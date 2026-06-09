@@ -66,6 +66,8 @@ function UsersPage() {
                 <th className="text-left py-3 px-4">Main</th>
                 <th className="text-left py-3 px-4">Commission</th>
                 <th className="text-left py-3 px-4">Tier</th>
+                <th className="text-left py-3 px-4">Invites</th>
+                <th className="text-left py-3 px-4">Active</th>
                 <th className="text-left py-3 px-4">Upline</th>
                 <th className="text-left py-3 px-4">Joined</th>
                 <th className="text-left py-3 px-4">Status</th>
