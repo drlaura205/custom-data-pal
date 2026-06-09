@@ -40,6 +40,8 @@ export interface AdminUser {
   totalEarnings: number;
   taskCount: number;
   withdrawEnabled: boolean;
+  totalInvites: number;
+  totalActive: number;
 }
 
 export interface SystemSettings {
