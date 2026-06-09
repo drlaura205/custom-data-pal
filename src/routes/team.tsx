@@ -136,16 +136,24 @@ function Team() {
 
         {loading ? (
           <p className="text-sm text-muted-foreground">Loading…</p>
-        ) : grouped[tab].length === 0 ? (
-          <div className="rounded-xl bg-card p-6 text-center shadow-card">
-            <p className="text-sm text-muted-foreground">No {tab}-level members yet.</p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Share your invite code to grow your team.
-            </p>
-          </div>
         ) : (
-          <div className="space-y-2">
-            {grouped[tab].map((m) => (
+          (() => {
+            const visible = grouped[tab].filter((m) => !activeOnly || isActive(m));
+            if (visible.length === 0) {
+              return (
+                <div className="rounded-xl bg-card p-6 text-center shadow-card">
+                  <p className="text-sm text-muted-foreground">
+                    {activeOnly ? `No active ${tab}-level members.` : `No ${tab}-level members yet.`}
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {activeOnly ? "Active members have a product or task earnings." : "Share your invite code to grow your team."}
+                  </p>
+                </div>
+              );
+            }
+            return (
+              <div className="space-y-2">
+                {visible.map((m) => (
               <div
                 key={m.user_id}
                 className="rounded-xl bg-card p-3 shadow-card"
