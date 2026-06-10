@@ -89,9 +89,10 @@ function UsersPage() {
                       {TIERS.map((t) => <option key={t} value={t}>{t}</option>)}
                     </select>
                   </td>
+                  <td className="py-3 px-4 font-mono text-xs text-slate-300">{u.invitationCode}</td>
+                  <td className="py-3 px-4 font-mono text-xs text-slate-400">{u.upline}</td>
                   <td className="py-3 px-4 text-slate-300">{u.totalInvites}</td>
                   <td className="py-3 px-4 text-emerald-300 font-semibold">{u.totalActive}</td>
-                  <td className="py-3 px-4 font-mono text-xs text-slate-400">{u.upline}</td>
                   <td className="py-3 px-4 text-xs text-slate-400">{u.joined}</td>
                   <td className="py-3 px-4">
                     <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${u.status === "Active" ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30" : "bg-red-500/15 text-red-300 border-red-500/30"}`}>{u.status}</span>
