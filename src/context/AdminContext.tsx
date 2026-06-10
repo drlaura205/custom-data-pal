@@ -42,6 +42,7 @@ export interface AdminUser {
   withdrawEnabled: boolean;
   totalInvites: number;
   totalActive: number;
+  invitationCode: string;
 }
 
 export interface SystemSettings {
@@ -169,6 +170,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             withdrawEnabled: !!p.withdraw_enabled,
             totalInvites: allDownline.filter(hasRecharged).length,
             totalActive: levelA.filter(hasRecharged).length,
+            invitationCode: p.my_code || "—",
           };
         }),
       );
