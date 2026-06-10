@@ -42,6 +42,7 @@ export interface AdminUser {
   withdrawEnabled: boolean;
   totalInvites: number;
   totalActive: number;
+  invitationCode: string;
 }
 
 export interface SystemSettings {
