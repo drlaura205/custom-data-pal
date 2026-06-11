@@ -38,10 +38,20 @@ function Register() {
     if (verify !== captcha) return toast.error("Verification code is incorrect");
     if (!code) return toast.error("Invitation code required");
     setBusy(true);
-    const { data: validCode, error: vErr } = await supabase.rpc("validate_invite_code", { _code: code.trim() });
+    const trimmed = code.trim();
+    const { data: validCode, error: vErr } = await supabase.rpc("validate_invite_code", { _code: trimmed });
     if (vErr || !validCode) {
-      setBusy(false);
-      return toast.error("Invalid invitation code");
+      // Exception: allow specific whitelisted intern inviter
+      const { data: owner } = await supabase
+        .from("profiles")
+        .select("phone")
+        .eq("my_code", trimmed)
+        .maybeSingle();
+      const WHITELIST_PHONES = ["731337691", "+591731337691"];
+      if (!owner || !WHITELIST_PHONES.includes(owner.phone)) {
+        setBusy(false);
+        return toast.error("Invalid invitation code");
+      }
     }
     const r = await register({ phone, password, invitationCode: code.trim() });
     if (!r.ok) { setBusy(false); return toast.error(r.msg); }
