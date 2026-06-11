@@ -34,6 +34,7 @@ import { Route as Kasongo1SettingsRouteImport } from './routes/kasongo1.settings
 import { Route as Kasongo1LoginRouteImport } from './routes/kasongo1.login'
 import { Route as Kasongo1DepositsRouteImport } from './routes/kasongo1.deposits'
 import { Route as Kasongo1DashboardRouteImport } from './routes/kasongo1.dashboard'
+import { Route as ApiPublicFixInviteRouteImport } from './routes/api/public/fix-invite'
 
 const WithdrawRoute = WithdrawRouteImport.update({
   id: '/withdraw',
@@ -160,6 +161,11 @@ const Kasongo1DashboardRoute = Kasongo1DashboardRouteImport.update({
   path: '/kasongo1/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicFixInviteRoute = ApiPublicFixInviteRouteImport.update({
+  id: '/api/public/fix-invite',
+  path: '/api/public/fix-invite',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -187,6 +193,7 @@ export interface FileRoutesByFullPath {
   '/kasongo1/users': typeof Kasongo1UsersRoute
   '/kasongo1/withdrawals': typeof Kasongo1WithdrawalsRoute
   '/kasongo1/': typeof Kasongo1IndexRoute
+  '/api/public/fix-invite': typeof ApiPublicFixInviteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -214,6 +221,7 @@ export interface FileRoutesByTo {
   '/kasongo1/users': typeof Kasongo1UsersRoute
   '/kasongo1/withdrawals': typeof Kasongo1WithdrawalsRoute
   '/kasongo1': typeof Kasongo1IndexRoute
+  '/api/public/fix-invite': typeof ApiPublicFixInviteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -242,6 +250,7 @@ export interface FileRoutesById {
   '/kasongo1/users': typeof Kasongo1UsersRoute
   '/kasongo1/withdrawals': typeof Kasongo1WithdrawalsRoute
   '/kasongo1/': typeof Kasongo1IndexRoute
+  '/api/public/fix-invite': typeof ApiPublicFixInviteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -271,6 +280,7 @@ export interface FileRouteTypes {
     | '/kasongo1/users'
     | '/kasongo1/withdrawals'
     | '/kasongo1/'
+    | '/api/public/fix-invite'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -298,6 +308,7 @@ export interface FileRouteTypes {
     | '/kasongo1/users'
     | '/kasongo1/withdrawals'
     | '/kasongo1'
+    | '/api/public/fix-invite'
   id:
     | '__root__'
     | '/'
@@ -325,6 +336,7 @@ export interface FileRouteTypes {
     | '/kasongo1/users'
     | '/kasongo1/withdrawals'
     | '/kasongo1/'
+    | '/api/public/fix-invite'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -353,6 +365,7 @@ export interface RootRouteChildren {
   Kasongo1UsersRoute: typeof Kasongo1UsersRoute
   Kasongo1WithdrawalsRoute: typeof Kasongo1WithdrawalsRoute
   Kasongo1IndexRoute: typeof Kasongo1IndexRoute
+  ApiPublicFixInviteRoute: typeof ApiPublicFixInviteRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -532,6 +545,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Kasongo1DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/fix-invite': {
+      id: '/api/public/fix-invite'
+      path: '/api/public/fix-invite'
+      fullPath: '/api/public/fix-invite'
+      preLoaderRoute: typeof ApiPublicFixInviteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -561,6 +581,7 @@ const rootRouteChildren: RootRouteChildren = {
   Kasongo1UsersRoute: Kasongo1UsersRoute,
   Kasongo1WithdrawalsRoute: Kasongo1WithdrawalsRoute,
   Kasongo1IndexRoute: Kasongo1IndexRoute,
+  ApiPublicFixInviteRoute: ApiPublicFixInviteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
