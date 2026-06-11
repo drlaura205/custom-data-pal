@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useApp } from "@/context/AppContext";
 import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
-import { supabase } from "@/integrations/supabase/client";
+import { checkInviteCode } from "@/lib/invite.functions";
 import { toast } from "sonner";
 import { ChevronLeft, Smartphone, Lock, ShieldCheck, Heart, Headphones } from "lucide-react";
 import bg from "@/assets/asm-login-bg.jpg";
@@ -39,19 +39,15 @@ function Register() {
     if (!code) return toast.error("Invitation code required");
     setBusy(true);
     const trimmed = code.trim();
-    const { data: validCode, error: vErr } = await supabase.rpc("validate_invite_code", { _code: trimmed });
-    if (vErr || !validCode) {
-      // Exception: allow specific whitelisted intern inviter
-      const { data: owner } = await supabase
-        .from("profiles")
-        .select("phone")
-        .eq("my_code", trimmed)
-        .maybeSingle();
-      const WHITELIST_PHONES = ["731337691", "+591731337691"];
-      if (!owner || !WHITELIST_PHONES.includes(owner.phone)) {
+    try {
+      const res = await checkInviteCode({ data: { code: trimmed } });
+      if (!res.valid) {
         setBusy(false);
         return toast.error("Invalid invitation code");
       }
+    } catch {
+      setBusy(false);
+      return toast.error("Could not verify invitation code. Try again.");
     }
     const r = await register({ phone, password, invitationCode: code.trim() });
     if (!r.ok) { setBusy(false); return toast.error(r.msg); }
