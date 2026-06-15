@@ -4,6 +4,7 @@ import { useApp } from "@/context/AppContext";
 import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { checkInviteCode } from "@/lib/invite.functions";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { ChevronLeft, Smartphone, Lock, ShieldCheck, Heart, Headphones } from "lucide-react";
 import bg from "@/assets/asm-login-bg.jpg";
@@ -16,11 +17,65 @@ function Register() {
   const { t } = useLang();
   const nav = useNavigate();
   const [phone, setPhone] = useState("");
+  const [dialCode, setDialCode] = useState("+591");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [verify, setVerify] = useState("");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
+
+  const countries: { code: string; name: string; flag: string }[] = [
+    { code: "+591", name: "Bolivia", flag: "🇧🇴" },
+    { code: "+1", name: "USA / Canada", flag: "🇺🇸" },
+    { code: "+44", name: "United Kingdom", flag: "🇬🇧" },
+    { code: "+33", name: "France", flag: "🇫🇷" },
+    { code: "+49", name: "Germany", flag: "🇩🇪" },
+    { code: "+34", name: "Spain", flag: "🇪🇸" },
+    { code: "+39", name: "Italy", flag: "🇮🇹" },
+    { code: "+351", name: "Portugal", flag: "🇵🇹" },
+    { code: "+55", name: "Brazil", flag: "🇧🇷" },
+    { code: "+52", name: "Mexico", flag: "🇲🇽" },
+    { code: "+54", name: "Argentina", flag: "🇦🇷" },
+    { code: "+56", name: "Chile", flag: "🇨🇱" },
+    { code: "+57", name: "Colombia", flag: "🇨🇴" },
+    { code: "+58", name: "Venezuela", flag: "🇻🇪" },
+    { code: "+51", name: "Peru", flag: "🇵🇪" },
+    { code: "+593", name: "Ecuador", flag: "🇪🇨" },
+    { code: "+595", name: "Paraguay", flag: "🇵🇾" },
+    { code: "+598", name: "Uruguay", flag: "🇺🇾" },
+    { code: "+91", name: "India", flag: "🇮🇳" },
+    { code: "+86", name: "China", flag: "🇨🇳" },
+    { code: "+81", name: "Japan", flag: "🇯🇵" },
+    { code: "+82", name: "South Korea", flag: "🇰🇷" },
+    { code: "+62", name: "Indonesia", flag: "🇮🇩" },
+    { code: "+63", name: "Philippines", flag: "🇵🇭" },
+    { code: "+60", name: "Malaysia", flag: "🇲🇾" },
+    { code: "+65", name: "Singapore", flag: "🇸🇬" },
+    { code: "+66", name: "Thailand", flag: "🇹🇭" },
+    { code: "+84", name: "Vietnam", flag: "🇻🇳" },
+    { code: "+92", name: "Pakistan", flag: "🇵🇰" },
+    { code: "+880", name: "Bangladesh", flag: "🇧🇩" },
+    { code: "+971", name: "UAE", flag: "🇦🇪" },
+    { code: "+966", name: "Saudi Arabia", flag: "🇸🇦" },
+    { code: "+90", name: "Turkey", flag: "🇹🇷" },
+    { code: "+20", name: "Egypt", flag: "🇪🇬" },
+    { code: "+27", name: "South Africa", flag: "🇿🇦" },
+    { code: "+234", name: "Nigeria", flag: "🇳🇬" },
+    { code: "+254", name: "Kenya", flag: "🇰🇪" },
+    { code: "+212", name: "Morocco", flag: "🇲🇦" },
+    { code: "+7", name: "Russia", flag: "🇷🇺" },
+    { code: "+380", name: "Ukraine", flag: "🇺🇦" },
+    { code: "+48", name: "Poland", flag: "🇵🇱" },
+    { code: "+31", name: "Netherlands", flag: "🇳🇱" },
+    { code: "+32", name: "Belgium", flag: "🇧🇪" },
+    { code: "+41", name: "Switzerland", flag: "🇨🇭" },
+    { code: "+46", name: "Sweden", flag: "🇸🇪" },
+    { code: "+47", name: "Norway", flag: "🇳🇴" },
+    { code: "+45", name: "Denmark", flag: "🇩🇰" },
+    { code: "+358", name: "Finland", flag: "🇫🇮" },
+    { code: "+61", name: "Australia", flag: "🇦🇺" },
+    { code: "+64", name: "New Zealand", flag: "🇳🇿" },
+  ];
 
   const captcha = useMemo(() => String(Math.floor(1000 + Math.random() * 9000)), []);
 
@@ -73,12 +128,23 @@ function Register() {
         <img src={logo} alt="GIC" className="mt-6 mx-auto h-20 object-contain" />
 
         <form onSubmit={submit} className="mt-10 space-y-3">
-          <div className="flex items-center gap-3 rounded-full bg-white px-5 py-4 shadow-sm">
-            <Smartphone size={20} className="text-sky-500" />
-            <span className="text-slate-700">+591</span>
+          <div className="flex items-center gap-2 rounded-full bg-white px-3 py-2 shadow-sm">
+            <Smartphone size={20} className="text-sky-500 ml-2" />
+            <Select value={dialCode} onValueChange={setDialCode}>
+              <SelectTrigger className="w-[110px] h-10 border-0 shadow-none focus:ring-0 bg-transparent px-2">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="max-h-72">
+                {countries.map((c) => (
+                  <SelectItem key={c.code} value={c.code}>
+                    <span className="mr-1">{c.flag}</span> {c.code}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <span className="h-4 w-px bg-slate-200" />
             <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={t("phone_ph")}
-              className="w-full bg-transparent text-base outline-none placeholder:text-slate-500" />
+              className="w-full bg-transparent text-base outline-none placeholder:text-slate-500 py-2" />
           </div>
 
           <div className="flex items-center gap-3 rounded-full bg-white px-5 py-4 shadow-sm">
