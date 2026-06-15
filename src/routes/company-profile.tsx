@@ -84,7 +84,7 @@ function CompanyProfile() {
               <div>
                 <p className="font-bold text-slate-900">Global Investment Company (GIC)</p>
                 <p className="mt-1 text-sm text-slate-700 leading-relaxed">
-                  Founded in 2016, GIC is headquartered in Madrid, Spain, with regional branches across the UK, Germany, Netherlands, and other European countries.
+                  Founded in 2016, GIC is headquartered in Madrid, Spain, with regional branches across North America, South America, Europe, Asia, Africa, and Oceania.
                 </p>
               </div>
             </div>
