@@ -37,10 +37,20 @@ const EVENT_PHOTOS = [
 
 const BRANCHES = [
   { city: "Madrid", country: "Spain", flag: "🇪🇸" },
-  { city: "Barcelona", country: "Spain", flag: "🇪🇸" },
   { city: "London", country: "UK", flag: "🇬🇧" },
   { city: "Berlin", country: "Germany", flag: "🇩🇪" },
-  { city: "Amsterdam", country: "Netherlands", flag: "🇳🇱" },
+  { city: "New York", country: "USA", flag: "🇺🇸" },
+  { city: "Toronto", country: "Canada", flag: "🇨🇦" },
+  { city: "São Paulo", country: "Brazil", flag: "🇧🇷" },
+  { city: "Dubai", country: "UAE", flag: "🇦🇪" },
+  { city: "Singapore", country: "Singapore", flag: "🇸🇬" },
+  { city: "Tokyo", country: "Japan", flag: "🇯🇵" },
+  { city: "Sydney", country: "Australia", flag: "🇦🇺" },
+  { city: "Cape Town", country: "South Africa", flag: "🇿🇦" },
+  { city: "Lagos", country: "Nigeria", flag: "🇳🇬" },
+  { city: "Mumbai", country: "India", flag: "🇮🇳" },
+  { city: "Shanghai", country: "China", flag: "🇨🇳" },
+  { city: "Seoul", country: "South Korea", flag: "🇰🇷" },
 ];
 
 function CompanyProfile() {
