@@ -128,12 +128,23 @@ function Register() {
         <img src={logo} alt="GIC" className="mt-6 mx-auto h-20 object-contain" />
 
         <form onSubmit={submit} className="mt-10 space-y-3">
-          <div className="flex items-center gap-3 rounded-full bg-white px-5 py-4 shadow-sm">
-            <Smartphone size={20} className="text-sky-500" />
-            <span className="text-slate-700">+591</span>
+          <div className="flex items-center gap-2 rounded-full bg-white px-3 py-2 shadow-sm">
+            <Smartphone size={20} className="text-sky-500 ml-2" />
+            <Select value={dialCode} onValueChange={setDialCode}>
+              <SelectTrigger className="w-[110px] h-10 border-0 shadow-none focus:ring-0 bg-transparent px-2">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="max-h-72">
+                {countries.map((c) => (
+                  <SelectItem key={c.code} value={c.code}>
+                    <span className="mr-1">{c.flag}</span> {c.code}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <span className="h-4 w-px bg-slate-200" />
             <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={t("phone_ph")}
-              className="w-full bg-transparent text-base outline-none placeholder:text-slate-500" />
+              className="w-full bg-transparent text-base outline-none placeholder:text-slate-500 py-2" />
           </div>
 
           <div className="flex items-center gap-3 rounded-full bg-white px-5 py-4 shadow-sm">
