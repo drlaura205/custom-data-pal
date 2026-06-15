@@ -88,9 +88,9 @@ function CompanyProfile() {
                 </p>
               </div>
             </div>
-            <div className="mt-4 grid grid-cols-5 gap-1 text-center">
+            <div className="mt-4 flex gap-3 overflow-x-auto pb-2 text-center">
               {BRANCHES.map((b) => (
-                <div key={b.city} className="flex flex-col items-center">
+                <div key={b.city} className="flex min-w-[4.5rem] flex-col items-center">
                   <span className="text-2xl">{b.flag}</span>
                   <span className="mt-1 text-[10px] font-semibold text-slate-700 leading-tight">{b.city}</span>
                   <span className="text-[9px] font-bold text-slate-900">{b.country}</span>
