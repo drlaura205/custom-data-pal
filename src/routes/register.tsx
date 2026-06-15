@@ -16,11 +16,65 @@ function Register() {
   const { t } = useLang();
   const nav = useNavigate();
   const [phone, setPhone] = useState("");
+  const [dialCode, setDialCode] = useState("+591");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [verify, setVerify] = useState("");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
+
+  const countries: { code: string; name: string; flag: string }[] = [
+    { code: "+591", name: "Bolivia", flag: "🇧🇴" },
+    { code: "+1", name: "USA / Canada", flag: "🇺🇸" },
+    { code: "+44", name: "United Kingdom", flag: "🇬🇧" },
+    { code: "+33", name: "France", flag: "🇫🇷" },
+    { code: "+49", name: "Germany", flag: "🇩🇪" },
+    { code: "+34", name: "Spain", flag: "🇪🇸" },
+    { code: "+39", name: "Italy", flag: "🇮🇹" },
+    { code: "+351", name: "Portugal", flag: "🇵🇹" },
+    { code: "+55", name: "Brazil", flag: "🇧🇷" },
+    { code: "+52", name: "Mexico", flag: "🇲🇽" },
+    { code: "+54", name: "Argentina", flag: "🇦🇷" },
+    { code: "+56", name: "Chile", flag: "🇨🇱" },
+    { code: "+57", name: "Colombia", flag: "🇨🇴" },
+    { code: "+58", name: "Venezuela", flag: "🇻🇪" },
+    { code: "+51", name: "Peru", flag: "🇵🇪" },
+    { code: "+593", name: "Ecuador", flag: "🇪🇨" },
+    { code: "+595", name: "Paraguay", flag: "🇵🇾" },
+    { code: "+598", name: "Uruguay", flag: "🇺🇾" },
+    { code: "+91", name: "India", flag: "🇮🇳" },
+    { code: "+86", name: "China", flag: "🇨🇳" },
+    { code: "+81", name: "Japan", flag: "🇯🇵" },
+    { code: "+82", name: "South Korea", flag: "🇰🇷" },
+    { code: "+62", name: "Indonesia", flag: "🇮🇩" },
+    { code: "+63", name: "Philippines", flag: "🇵🇭" },
+    { code: "+60", name: "Malaysia", flag: "🇲🇾" },
+    { code: "+65", name: "Singapore", flag: "🇸🇬" },
+    { code: "+66", name: "Thailand", flag: "🇹🇭" },
+    { code: "+84", name: "Vietnam", flag: "🇻🇳" },
+    { code: "+92", name: "Pakistan", flag: "🇵🇰" },
+    { code: "+880", name: "Bangladesh", flag: "🇧🇩" },
+    { code: "+971", name: "UAE", flag: "🇦🇪" },
+    { code: "+966", name: "Saudi Arabia", flag: "🇸🇦" },
+    { code: "+90", name: "Turkey", flag: "🇹🇷" },
+    { code: "+20", name: "Egypt", flag: "🇪🇬" },
+    { code: "+27", name: "South Africa", flag: "🇿🇦" },
+    { code: "+234", name: "Nigeria", flag: "🇳🇬" },
+    { code: "+254", name: "Kenya", flag: "🇰🇪" },
+    { code: "+212", name: "Morocco", flag: "🇲🇦" },
+    { code: "+7", name: "Russia", flag: "🇷🇺" },
+    { code: "+380", name: "Ukraine", flag: "🇺🇦" },
+    { code: "+48", name: "Poland", flag: "🇵🇱" },
+    { code: "+31", name: "Netherlands", flag: "🇳🇱" },
+    { code: "+32", name: "Belgium", flag: "🇧🇪" },
+    { code: "+41", name: "Switzerland", flag: "🇨🇭" },
+    { code: "+46", name: "Sweden", flag: "🇸🇪" },
+    { code: "+47", name: "Norway", flag: "🇳🇴" },
+    { code: "+45", name: "Denmark", flag: "🇩🇰" },
+    { code: "+358", name: "Finland", flag: "🇫🇮" },
+    { code: "+61", name: "Australia", flag: "🇦🇺" },
+    { code: "+64", name: "New Zealand", flag: "🇳🇿" },
+  ];
 
   const captcha = useMemo(() => String(Math.floor(1000 + Math.random() * 9000)), []);
 
