@@ -37,10 +37,20 @@ const EVENT_PHOTOS = [
 
 const BRANCHES = [
   { city: "Madrid", country: "Spain", flag: "🇪🇸" },
-  { city: "Barcelona", country: "Spain", flag: "🇪🇸" },
   { city: "London", country: "UK", flag: "🇬🇧" },
   { city: "Berlin", country: "Germany", flag: "🇩🇪" },
-  { city: "Amsterdam", country: "Netherlands", flag: "🇳🇱" },
+  { city: "New York", country: "USA", flag: "🇺🇸" },
+  { city: "Toronto", country: "Canada", flag: "🇨🇦" },
+  { city: "São Paulo", country: "Brazil", flag: "🇧🇷" },
+  { city: "Dubai", country: "UAE", flag: "🇦🇪" },
+  { city: "Singapore", country: "Singapore", flag: "🇸🇬" },
+  { city: "Tokyo", country: "Japan", flag: "🇯🇵" },
+  { city: "Sydney", country: "Australia", flag: "🇦🇺" },
+  { city: "Cape Town", country: "South Africa", flag: "🇿🇦" },
+  { city: "Lagos", country: "Nigeria", flag: "🇳🇬" },
+  { city: "Mumbai", country: "India", flag: "🇮🇳" },
+  { city: "Shanghai", country: "China", flag: "🇨🇳" },
+  { city: "Seoul", country: "South Korea", flag: "🇰🇷" },
 ];
 
 function CompanyProfile() {
@@ -74,13 +84,13 @@ function CompanyProfile() {
               <div>
                 <p className="font-bold text-slate-900">Global Investment Company (GIC)</p>
                 <p className="mt-1 text-sm text-slate-700 leading-relaxed">
-                  Founded in 2016, GIC is headquartered in Madrid, Spain, with regional branches across the UK, Germany, Netherlands, and other European countries.
+                  Founded in 2016, GIC is headquartered in Madrid, Spain, with regional branches across North America, South America, Europe, Asia, Africa, and Oceania.
                 </p>
               </div>
             </div>
-            <div className="mt-4 grid grid-cols-5 gap-1 text-center">
+            <div className="mt-4 flex gap-3 overflow-x-auto pb-2 text-center">
               {BRANCHES.map((b) => (
-                <div key={b.city} className="flex flex-col items-center">
+                <div key={b.city} className="flex min-w-[4.5rem] flex-col items-center">
                   <span className="text-2xl">{b.flag}</span>
                   <span className="mt-1 text-[10px] font-semibold text-slate-700 leading-tight">{b.city}</span>
                   <span className="text-[9px] font-bold text-slate-900">{b.country}</span>
