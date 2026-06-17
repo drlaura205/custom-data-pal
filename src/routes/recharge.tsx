@@ -12,7 +12,7 @@ export const Route = createFileRoute("/recharge")({
   component: () => (<AuthGate><Recharge /></AuthGate>),
 });
 
-const OFFICIAL_ADDRESS = "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8";
+const OFFICIAL_ADDRESS = "TU4CmnfDkgJAKPMoXoJWVsDPDCUcwdJvTD";
 
 function Recharge() {
   const { user, submitDeposit } = useApp();
