@@ -12,17 +12,29 @@ export const Route = createFileRoute("/recharge")({
   component: () => (<AuthGate><Recharge /></AuthGate>),
 });
 
+const OFFICIAL_ADDRESS = "TJRabPrwbZy45sbavfcjinPJC18kjpRTv8";
+
 function Recharge() {
   const { user, submitDeposit } = useApp();
   const [copied, setCopied] = useState(false);
-  const [address, setAddress] = useState("TJRabPrwbZy45sbavfcjinPJC18kjpRTv8");
+  const [address, setAddress] = useState(OFFICIAL_ADDRESS);
+  const [loadingAddr, setLoadingAddr] = useState(true);
   const [amount, setAmount] = useState("");
   const [txid, setTxid] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     supabase.from("app_settings").select("deposit_address").eq("id", 1).maybeSingle()
-      .then(({ data }) => { if (data?.deposit_address) setAddress(data.deposit_address); });
+      .then(({ data }) => {
+        // Only accept the stored address if it matches the official one.
+        // Otherwise force the hardcoded official address (anti-tamper safeguard).
+        if (data?.deposit_address && data.deposit_address === OFFICIAL_ADDRESS) {
+          setAddress(data.deposit_address);
+        } else {
+          setAddress(OFFICIAL_ADDRESS);
+        }
+        setLoadingAddr(false);
+      });
   }, []);
 
   const copy = async () => {
@@ -58,11 +70,15 @@ function Recharge() {
           <p className="mt-1 text-base font-bold text-[var(--blue-brand)]">USDT — TRC20 (TRON Network)</p>
 
           <div className="mx-auto mt-5 inline-block rounded-2xl bg-white p-4 shadow-md ring-1 ring-border">
-            <QRCodeSVG value={address} size={180} />
+            {loadingAddr ? (
+              <div className="flex h-[180px] w-[180px] items-center justify-center text-xs text-muted-foreground">Loading…</div>
+            ) : (
+              <QRCodeSVG value={address} size={180} />
+            )}
           </div>
 
           <p className="mt-5 text-xs uppercase tracking-widest text-muted-foreground">Deposit Address</p>
-          <p className="mt-1 break-all rounded-lg bg-secondary px-3 py-2 text-xs font-mono">{address}</p>
+          <p className="mt-1 break-all rounded-lg bg-secondary px-3 py-2 text-xs font-mono">{loadingAddr ? "Loading…" : address}</p>
 
           <button onClick={copy} className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-green-600 px-6 py-3 text-sm font-bold text-white shadow-elevated active:scale-95 transition-transform">
             <Copy size={16} /> {copied ? "Copied!" : "Copy Address"}
