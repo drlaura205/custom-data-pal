@@ -156,7 +156,7 @@ function Job() {
     if (user.tier === "Intern") {
       const start = user.createdAt ? new Date(user.createdAt) : new Date();
       const end = new Date(start); end.setDate(end.getDate() + 2);
-      if (Date.now() > end.getTime()) {
+      if (Date.now() > end.getTime() + 24 * 60 * 60 * 1000) {
         toast.error("Intern trial expired. Upgrade to continue.");
         return;
       }
