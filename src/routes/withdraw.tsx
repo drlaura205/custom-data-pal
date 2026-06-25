@@ -21,12 +21,29 @@ function Withdraw() {
   const [amount, setAmount] = useState<number | null>(null);
   const [pwd, setPwd] = useState("");
   const [walletType, setWalletType] = useState<"Main" | "Commission">("Main");
+  const [network, setNetwork] = useState<"TRC-20" | "BEP-20">("TRC-20");
   const [walletPickerOpen, setWalletPickerOpen] = useState(false);
+  const [networkPickerOpen, setNetworkPickerOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [hasPending, setHasPending] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    (async () => {
+      const { count } = await (supabase as any)
+        .from("withdrawals")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user.id)
+        .in("status", ["pending", "processing"]);
+      if (!cancelled) setHasPending((count || 0) > 0);
+    })();
+    return () => { cancelled = true; };
+  }, [user]);
 
   if (!user) return null;
 
-  const wallet = user.walletAddress || "";
+  const wallet = network === "BEP-20" ? (user.walletAddressBep20 || "") : (user.walletAddress || "");
   const walletDisplay = wallet
     ? wallet.match(/.{1,18}/g)?.slice(0, 3).join("\n") || wallet
     : "Not set";
@@ -49,11 +66,17 @@ function Withdraw() {
     if (!isWithdrawWindowOpen()) {
       return toast.error("Withdrawals are open Monday–Friday, 09:00–20:00 UK time.");
     }
+    if (hasPending) {
+      return toast.error("You already have a pending withdrawal. Wait until it's processed before requesting another.");
+    }
+    if (!wallet) {
+      return toast.error(`Please set your ${network} wallet address first`);
+    }
     const n = amount || 0;
     if (n < MIN_WITHDRAWAL) return toast.error(`Minimum withdrawal is $${MIN_WITHDRAWAL}`);
     if (n > availableBal) return toast.error(`Insufficient ${walletType} Wallet balance`);
     if (pwd.length !== 6) return toast.error("Fund password must be 6 digits");
-    const r = await withdraw(n, pwd, walletType);
+    const r = await withdraw(n, pwd, walletType, network);
     if (r.ok) { toast.success(r.msg); nav({ to: "/account" }); }
     else toast.error(r.msg);
   };
