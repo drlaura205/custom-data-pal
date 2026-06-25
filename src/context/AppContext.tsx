@@ -167,6 +167,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (!user) return;
     const dbPatch: any = {};
     if (patch.walletAddress !== undefined) dbPatch.wallet_address = patch.walletAddress;
+    if (patch.walletAddressBep20 !== undefined) dbPatch.wallet_address_bep20 = patch.walletAddressBep20;
     if (patch.fundPassword !== undefined) dbPatch.fund_password = patch.fundPassword;
     if (patch.tier !== undefined) dbPatch.tier = patch.tier;
     if (patch.balance !== undefined) dbPatch.balance = patch.balance;
