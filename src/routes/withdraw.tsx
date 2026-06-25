@@ -258,6 +258,38 @@ function Withdraw() {
           </div>
         </DialogContent>
       </Dialog>
+
+      <Dialog open={networkPickerOpen} onOpenChange={setNetworkPickerOpen}>
+        <DialogContent className="max-w-xs rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-center">Select network</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-2">
+            {(["TRC-20", "BEP-20"] as const).map((n) => {
+              const active = network === n;
+              const addr = n === "BEP-20" ? user.walletAddressBep20 : user.walletAddress;
+              return (
+                <button
+                  key={n}
+                  onClick={() => { setNetwork(n); setNetworkPickerOpen(false); }}
+                  className={`w-full flex items-center justify-between rounded-lg border px-4 py-3 text-left ${
+                    active ? "border-sky-400 bg-sky-50" : "border-gray-200 bg-white"
+                  }`}
+                >
+                  <div>
+                    <div className="font-semibold text-gray-800">{n} USDT</div>
+                    <div className="text-[11px] text-gray-500">{n === "BEP-20" ? "Binance Smart Chain" : "TRON"}</div>
+                  </div>
+                  <span className="text-[11px] text-gray-500 max-w-[120px] truncate">{addr || "Not set"}</span>
+                </button>
+              );
+            })}
+            <p className="text-[11px] text-gray-400 text-center pt-1">
+              Pending withdrawals on either network block new requests.
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
