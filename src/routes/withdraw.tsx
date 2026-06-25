@@ -104,7 +104,13 @@ function Withdraw() {
           </div>
         </div>
 
-        {/* Wallet Type + Method */}
+        {hasPending && (
+          <div className="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl px-4 py-3 text-sm">
+            You have a pending withdrawal in progress. New withdrawals on either network are blocked until it's processed.
+          </div>
+        )}
+
+        {/* Wallet Type + Network + Method */}
         <div className="bg-white rounded-xl px-5 py-2">
           <button
             type="button"
@@ -117,21 +123,33 @@ function Withdraw() {
               <ChevronRight size={18} />
             </div>
           </button>
+          <button
+            type="button"
+            onClick={() => setNetworkPickerOpen(true)}
+            className="w-full flex items-center justify-between py-4 border-b border-gray-100"
+          >
+            <span className="text-gray-800">Network</span>
+            <div className="flex items-center gap-1 text-gray-500">
+              <span>{network} USDT</span>
+              <ChevronRight size={18} />
+            </div>
+          </button>
           <div className="flex items-start justify-between py-4 gap-3">
-            <span className="text-gray-800 pt-1">Withdrawal method</span>
+            <span className="text-gray-800 pt-1">Withdrawal address</span>
             <div className="flex items-start gap-1 flex-1 justify-end">
               <div className="text-right text-gray-700 leading-6">
-                <div>TRC-USDT</div>
+                <div>{network === "BEP-20" ? "BEP-20 (BSC) USDT" : "TRC-20 (TRON) USDT"}</div>
                 {wallet ? (
                   <pre className="font-sans text-sm whitespace-pre-wrap break-all text-right">{walletDisplay}</pre>
                 ) : (
-                  <Link to="/wallet-address" className="text-sky-500 text-sm">Set wallet</Link>
+                  <Link to={network === "BEP-20" ? "/wallet-address-bep20" : "/wallet-address"} className="text-sky-500 text-sm">Set wallet</Link>
                 )}
               </div>
               <ChevronRight size={18} className="text-gray-400 mt-1" />
             </div>
           </div>
         </div>
+
 
         {/* Amount grid */}
         <div className="bg-white rounded-xl px-5 pt-5 pb-5">
