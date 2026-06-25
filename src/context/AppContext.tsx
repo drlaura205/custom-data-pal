@@ -79,6 +79,7 @@ function rowToUser(row: any): User {
     balance: Number(row.balance),
     tier: row.tier as Tier,
     walletAddress: row.wallet_address || "",
+    walletAddressBep20: row.wallet_address_bep20 || "",
     fundPassword: row.fund_password || "",
     todayEarnings: Number(row.today_earnings),
     totalEarnings: Number(row.total_earnings),
