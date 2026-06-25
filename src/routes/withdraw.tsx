@@ -199,7 +199,7 @@ function Withdraw() {
           </button>
 
           <p className="text-center text-[11px] text-gray-400">
-            Minimum withdrawal ${MIN_WITHDRAWAL} · TRC-20 network only
+            Minimum withdrawal ${MIN_WITHDRAWAL} · Processed on TRC-20 or BEP-20
           </p>
         </form>
       </div>
