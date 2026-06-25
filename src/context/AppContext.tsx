@@ -33,6 +33,7 @@ export interface User {
   balance: number;
   tier: Tier;
   walletAddress: string;
+  walletAddressBep20: string;
   fundPassword: string;
   todayEarnings: number;
   totalEarnings: number;
