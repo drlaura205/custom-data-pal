@@ -1,9 +1,10 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Headphones } from "lucide-react";
 import { AuthGate } from "@/components/AuthGate";
 import { BottomNav } from "@/components/BottomNav";
 import { useApp } from "@/context/AppContext";
+import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { MIN_WITHDRAWAL, isWithdrawWindowOpen } from "@/lib/withdrawWindow";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
@@ -20,12 +21,29 @@ function Withdraw() {
   const [amount, setAmount] = useState<number | null>(null);
   const [pwd, setPwd] = useState("");
   const [walletType, setWalletType] = useState<"Main" | "Commission">("Main");
+  const [network, setNetwork] = useState<"TRC-20" | "BEP-20">("TRC-20");
   const [walletPickerOpen, setWalletPickerOpen] = useState(false);
+  const [networkPickerOpen, setNetworkPickerOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [hasPending, setHasPending] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    (async () => {
+      const { count } = await (supabase as any)
+        .from("withdrawals")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user.id)
+        .in("status", ["pending", "processing"]);
+      if (!cancelled) setHasPending((count || 0) > 0);
+    })();
+    return () => { cancelled = true; };
+  }, [user]);
 
   if (!user) return null;
 
-  const wallet = user.walletAddress || "";
+  const wallet = network === "BEP-20" ? (user.walletAddressBep20 || "") : (user.walletAddress || "");
   const walletDisplay = wallet
     ? wallet.match(/.{1,18}/g)?.slice(0, 3).join("\n") || wallet
     : "Not set";
@@ -48,11 +66,17 @@ function Withdraw() {
     if (!isWithdrawWindowOpen()) {
       return toast.error("Withdrawals are open Monday–Friday, 09:00–20:00 UK time.");
     }
+    if (hasPending) {
+      return toast.error("You already have a pending withdrawal. Wait until it's processed before requesting another.");
+    }
+    if (!wallet) {
+      return toast.error(`Please set your ${network} wallet address first`);
+    }
     const n = amount || 0;
     if (n < MIN_WITHDRAWAL) return toast.error(`Minimum withdrawal is $${MIN_WITHDRAWAL}`);
     if (n > availableBal) return toast.error(`Insufficient ${walletType} Wallet balance`);
     if (pwd.length !== 6) return toast.error("Fund password must be 6 digits");
-    const r = await withdraw(n, pwd, walletType);
+    const r = await withdraw(n, pwd, walletType, network);
     if (r.ok) { toast.success(r.msg); nav({ to: "/account" }); }
     else toast.error(r.msg);
   };
@@ -80,7 +104,13 @@ function Withdraw() {
           </div>
         </div>
 
-        {/* Wallet Type + Method */}
+        {hasPending && (
+          <div className="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl px-4 py-3 text-sm">
+            You have a pending withdrawal in progress. New withdrawals on either network are blocked until it's processed.
+          </div>
+        )}
+
+        {/* Wallet Type + Network + Method */}
         <div className="bg-white rounded-xl px-5 py-2">
           <button
             type="button"
@@ -93,21 +123,33 @@ function Withdraw() {
               <ChevronRight size={18} />
             </div>
           </button>
+          <button
+            type="button"
+            onClick={() => setNetworkPickerOpen(true)}
+            className="w-full flex items-center justify-between py-4 border-b border-gray-100"
+          >
+            <span className="text-gray-800">Network</span>
+            <div className="flex items-center gap-1 text-gray-500">
+              <span>{network} USDT</span>
+              <ChevronRight size={18} />
+            </div>
+          </button>
           <div className="flex items-start justify-between py-4 gap-3">
-            <span className="text-gray-800 pt-1">Withdrawal method</span>
+            <span className="text-gray-800 pt-1">Withdrawal address</span>
             <div className="flex items-start gap-1 flex-1 justify-end">
               <div className="text-right text-gray-700 leading-6">
-                <div>TRC-USDT</div>
+                <div>{network === "BEP-20" ? "BEP-20 (BSC) USDT" : "TRC-20 (TRON) USDT"}</div>
                 {wallet ? (
                   <pre className="font-sans text-sm whitespace-pre-wrap break-all text-right">{walletDisplay}</pre>
                 ) : (
-                  <Link to="/wallet-address" className="text-sky-500 text-sm">Set wallet</Link>
+                  <Link to={network === "BEP-20" ? "/wallet-address-bep20" : "/wallet-address"} className="text-sky-500 text-sm">Set wallet</Link>
                 )}
               </div>
               <ChevronRight size={18} className="text-gray-400 mt-1" />
             </div>
           </div>
         </div>
+
 
         {/* Amount grid */}
         <div className="bg-white rounded-xl px-5 pt-5 pb-5">
@@ -157,7 +199,7 @@ function Withdraw() {
           </button>
 
           <p className="text-center text-[11px] text-gray-400">
-            Minimum withdrawal ${MIN_WITHDRAWAL} · TRC-20 network only
+            Minimum withdrawal ${MIN_WITHDRAWAL} · Processed on TRC-20 or BEP-20
           </p>
         </form>
       </div>
@@ -212,6 +254,38 @@ function Withdraw() {
             })}
             <p className="text-[11px] text-gray-400 text-center pt-1">
               One withdrawal per wallet per day
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={networkPickerOpen} onOpenChange={setNetworkPickerOpen}>
+        <DialogContent className="max-w-xs rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-center">Select network</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-2">
+            {(["TRC-20", "BEP-20"] as const).map((n) => {
+              const active = network === n;
+              const addr = n === "BEP-20" ? user.walletAddressBep20 : user.walletAddress;
+              return (
+                <button
+                  key={n}
+                  onClick={() => { setNetwork(n); setNetworkPickerOpen(false); }}
+                  className={`w-full flex items-center justify-between rounded-lg border px-4 py-3 text-left ${
+                    active ? "border-sky-400 bg-sky-50" : "border-gray-200 bg-white"
+                  }`}
+                >
+                  <div>
+                    <div className="font-semibold text-gray-800">{n} USDT</div>
+                    <div className="text-[11px] text-gray-500">{n === "BEP-20" ? "Binance Smart Chain" : "TRON"}</div>
+                  </div>
+                  <span className="text-[11px] text-gray-500 max-w-[120px] truncate">{addr || "Not set"}</span>
+                </button>
+              );
+            })}
+            <p className="text-[11px] text-gray-400 text-center pt-1">
+              Pending withdrawals on either network block new requests.
             </p>
           </div>
         </DialogContent>
