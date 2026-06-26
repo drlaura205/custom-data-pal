@@ -34,14 +34,9 @@ function PersonalInfo() {
           <span className="text-slate-600">{phoneDigits}</span>
         </Row>
         <Row label="Name" to="/personal-info"><span className="text-slate-400">Click Settings</span></Row>
-        <Row label="Wallet address (TRC-20)" to="/wallet-address">
+        <Row label="Wallet address" to="/wallet-address">
           <span className={user.walletAddress ? "text-slate-600 max-w-[160px] truncate" : "text-slate-400"}>
             {user.walletAddress || "Click Settings"}
-          </span>
-        </Row>
-        <Row label="Wallet address (BEP-20)" to="/wallet-address-bep20">
-          <span className={user.walletAddressBep20 ? "text-slate-600 max-w-[160px] truncate" : "text-slate-400"}>
-            {user.walletAddressBep20 || "Click Settings"}
           </span>
         </Row>
         <Row label="Login password" to="/personal-info"><span className="text-slate-400">Click Settings</span></Row>

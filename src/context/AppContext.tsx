@@ -20,7 +20,7 @@ export const TIERS: TierInfo[] = [
   { name: "C1", price: 40, tasksPerDay: "3", rewardPerTask: 0.4, dailyIncome: 1.2, durationDays: 365, color: "from-slate-300 to-slate-500" },
   { name: "C2", price: 75, tasksPerDay: "5", rewardPerTask: 0.5, dailyIncome: 2.5, durationDays: 365, color: "from-amber-300 to-yellow-500" },
   { name: "C3", price: 120, tasksPerDay: "5", rewardPerTask: 0.8, dailyIncome: 4, durationDays: 365, color: "from-cyan-300 to-blue-500" },
-  { name: "C4", price: 250, tasksPerDay: "5", rewardPerTask: 1.6, dailyIncome: 8, durationDays: 365, color: "from-fuchsia-400 to-pink-500" },
+  { name: "C4", price: 250, tasksPerDay: "5", rewardPerTask: 1.6, dailyIncome: 8, durationDays: 365, color: "from-fuchsia-400 to-pink-500", locked: true },
   { name: "C5", price: 500, tasksPerDay: "5", rewardPerTask: 3.2, dailyIncome: 16, durationDays: 365, color: "from-indigo-400 to-purple-600", locked: true },
 ];
 
@@ -33,7 +33,6 @@ export interface User {
   balance: number;
   tier: Tier;
   walletAddress: string;
-  walletAddressBep20: string;
   fundPassword: string;
   todayEarnings: number;
   totalEarnings: number;
@@ -57,7 +56,7 @@ interface AppState {
   updateUser: (patch: Partial<User>) => Promise<void>;
   upgradeTier: (tier: Tier) => Promise<{ ok: boolean; msg: string }>;
   completeTask: (reward: number) => Promise<{ ok: boolean; msg: string }>;
-  withdraw: (amount: number, fundPwd: string, walletType?: "Main" | "Commission", network?: "TRC-20" | "BEP-20") => Promise<{ ok: boolean; msg: string }>;
+  withdraw: (amount: number, fundPwd: string, walletType?: "Main" | "Commission") => Promise<{ ok: boolean; msg: string }>;
   submitDeposit: (amount: number, txid: string) => Promise<{ ok: boolean; msg: string }>;
   refresh: () => Promise<void>;
 }
@@ -79,7 +78,6 @@ function rowToUser(row: any): User {
     balance: Number(row.balance),
     tier: row.tier as Tier,
     walletAddress: row.wallet_address || "",
-    walletAddressBep20: row.wallet_address_bep20 || "",
     fundPassword: row.fund_password || "",
     todayEarnings: Number(row.today_earnings),
     totalEarnings: Number(row.total_earnings),
@@ -167,7 +165,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (!user) return;
     const dbPatch: any = {};
     if (patch.walletAddress !== undefined) dbPatch.wallet_address = patch.walletAddress;
-    if (patch.walletAddressBep20 !== undefined) dbPatch.wallet_address_bep20 = patch.walletAddressBep20;
     if (patch.fundPassword !== undefined) dbPatch.fund_password = patch.fundPassword;
     if (patch.tier !== undefined) dbPatch.tier = patch.tier;
     if (patch.balance !== undefined) dbPatch.balance = patch.balance;
@@ -201,8 +198,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return { ok: true, msg: `+$${reward.toFixed(2)} earned` };
   };
 
-  const withdraw: AppState["withdraw"] = async (amount, fundPwd, walletType = "Main", network = "TRC-20") => {
-    const { error } = await supabase.rpc("request_withdrawal", { _amount: amount, _fund_pwd: fundPwd, _wallet_type: walletType, _network: network });
+  const withdraw: AppState["withdraw"] = async (amount, fundPwd, walletType = "Main") => {
+    const { error } = await supabase.rpc("request_withdrawal", { _amount: amount, _fund_pwd: fundPwd, _wallet_type: walletType });
     if (error) return { ok: false, msg: error.message };
     await refresh();
     return { ok: true, msg: "Withdrawal submitted. Processing 1–48 hours." };

@@ -12,7 +12,7 @@ export const adminResetUserPassword = createServerFn({ method: 'POST' })
     }).parse(input),
   )
   .handler(async ({ data, context }) => {
-    const supabase = context.supabase as any;
+    const { supabase } = context;
     // Verify caller is admin (RLS-scoped query via user-auth client)
     const { data: role } = await supabase
       .from('user_roles')

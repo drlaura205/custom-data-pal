@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WithdrawRouteImport } from './routes/withdraw'
-import { Route as WalletAddressBep20RouteImport } from './routes/wallet-address-bep20'
 import { Route as WalletAddressRouteImport } from './routes/wallet-address'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as RobotRouteImport } from './routes/robot'
@@ -39,11 +38,6 @@ import { Route as Kasongo1DashboardRouteImport } from './routes/kasongo1.dashboa
 const WithdrawRoute = WithdrawRouteImport.update({
   id: '/withdraw',
   path: '/withdraw',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WalletAddressBep20Route = WalletAddressBep20RouteImport.update({
-  id: '/wallet-address-bep20',
-  path: '/wallet-address-bep20',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WalletAddressRoute = WalletAddressRouteImport.update({
@@ -185,7 +179,6 @@ export interface FileRoutesByFullPath {
   '/robot': typeof RobotRoute
   '/team': typeof TeamRoute
   '/wallet-address': typeof WalletAddressRoute
-  '/wallet-address-bep20': typeof WalletAddressBep20Route
   '/withdraw': typeof WithdrawRoute
   '/kasongo1/dashboard': typeof Kasongo1DashboardRoute
   '/kasongo1/deposits': typeof Kasongo1DepositsRoute
@@ -213,7 +206,6 @@ export interface FileRoutesByTo {
   '/robot': typeof RobotRoute
   '/team': typeof TeamRoute
   '/wallet-address': typeof WalletAddressRoute
-  '/wallet-address-bep20': typeof WalletAddressBep20Route
   '/withdraw': typeof WithdrawRoute
   '/kasongo1/dashboard': typeof Kasongo1DashboardRoute
   '/kasongo1/deposits': typeof Kasongo1DepositsRoute
@@ -242,7 +234,6 @@ export interface FileRoutesById {
   '/robot': typeof RobotRoute
   '/team': typeof TeamRoute
   '/wallet-address': typeof WalletAddressRoute
-  '/wallet-address-bep20': typeof WalletAddressBep20Route
   '/withdraw': typeof WithdrawRoute
   '/kasongo1/dashboard': typeof Kasongo1DashboardRoute
   '/kasongo1/deposits': typeof Kasongo1DepositsRoute
@@ -272,7 +263,6 @@ export interface FileRouteTypes {
     | '/robot'
     | '/team'
     | '/wallet-address'
-    | '/wallet-address-bep20'
     | '/withdraw'
     | '/kasongo1/dashboard'
     | '/kasongo1/deposits'
@@ -300,7 +290,6 @@ export interface FileRouteTypes {
     | '/robot'
     | '/team'
     | '/wallet-address'
-    | '/wallet-address-bep20'
     | '/withdraw'
     | '/kasongo1/dashboard'
     | '/kasongo1/deposits'
@@ -328,7 +317,6 @@ export interface FileRouteTypes {
     | '/robot'
     | '/team'
     | '/wallet-address'
-    | '/wallet-address-bep20'
     | '/withdraw'
     | '/kasongo1/dashboard'
     | '/kasongo1/deposits'
@@ -357,7 +345,6 @@ export interface RootRouteChildren {
   RobotRoute: typeof RobotRoute
   TeamRoute: typeof TeamRoute
   WalletAddressRoute: typeof WalletAddressRoute
-  WalletAddressBep20Route: typeof WalletAddressBep20Route
   WithdrawRoute: typeof WithdrawRoute
   Kasongo1DashboardRoute: typeof Kasongo1DashboardRoute
   Kasongo1DepositsRoute: typeof Kasongo1DepositsRoute
@@ -375,13 +362,6 @@ declare module '@tanstack/react-router' {
       path: '/withdraw'
       fullPath: '/withdraw'
       preLoaderRoute: typeof WithdrawRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/wallet-address-bep20': {
-      id: '/wallet-address-bep20'
-      path: '/wallet-address-bep20'
-      fullPath: '/wallet-address-bep20'
-      preLoaderRoute: typeof WalletAddressBep20RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/wallet-address': {
@@ -573,7 +553,6 @@ const rootRouteChildren: RootRouteChildren = {
   RobotRoute: RobotRoute,
   TeamRoute: TeamRoute,
   WalletAddressRoute: WalletAddressRoute,
-  WalletAddressBep20Route: WalletAddressBep20Route,
   WithdrawRoute: WithdrawRoute,
   Kasongo1DashboardRoute: Kasongo1DashboardRoute,
   Kasongo1DepositsRoute: Kasongo1DepositsRoute,
