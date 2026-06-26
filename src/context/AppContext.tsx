@@ -1,7 +1,6 @@
 import { createContext, useContext, useEffect, useState, ReactNode, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Session } from "@supabase/supabase-js";
-import { requestWithdrawal } from "@/lib/withdrawal.functions";
 
 export type Tier = "Intern" | "C1" | "C2" | "C3" | "C4" | "C5";
 
@@ -203,11 +202,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const withdraw: AppState["withdraw"] = async (amount, fundPwd, walletType = "Main", network = "TRC-20") => {
-    try {
-      await requestWithdrawal({ data: { amount, fundPwd, walletType, network } });
-    } catch (error: any) {
-      return { ok: false, msg: error?.message || "Withdrawal failed" };
-    }
+    const { error } = await supabase.rpc("request_withdrawal", { _amount: amount, _fund_pwd: fundPwd, _wallet_type: walletType, _network: network });
+    if (error) return { ok: false, msg: error.message };
     await refresh();
     return { ok: true, msg: "Withdrawal submitted. Processing 1–48 hours." };
   };

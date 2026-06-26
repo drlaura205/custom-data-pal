@@ -35,7 +35,7 @@ function Withdraw() {
         .from("withdrawals")
         .select("id", { count: "exact", head: true })
         .eq("user_id", user.id)
-        .in("status", ["Pending", "pending", "Processing", "processing"]);
+        .in("status", ["pending", "processing"]);
       if (!cancelled) setHasPending((count || 0) > 0);
     })();
     return () => { cancelled = true; };
