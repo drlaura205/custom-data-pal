@@ -202,34 +202,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const withdraw: AppState["withdraw"] = async (amount, fundPwd, walletType = "Main", network = "TRC-20") => {
-    const isMissingFn = (msg?: string) =>
-      !!msg && /Could not find the function|schema cache|does not exist|PGRST202|_network|_wallet_type/i.test(msg);
-
-    // Try signatures from newest to oldest so TRC-20 keeps working even if BEP-20 migration hasn't been run
-    const attempts: Array<Record<string, any>> = [
-      { _amount: amount, _fund_pwd: fundPwd, _wallet_type: walletType, _network: network },
-      { _amount: amount, _fund_pwd: fundPwd, _wallet_type: walletType },
-      { _amount: amount, _fund_pwd: fundPwd },
-    ];
-
-    let lastError: any = null;
-    for (let i = 0; i < attempts.length; i++) {
-      const args = attempts[i];
-      // Block BEP-20 from silently falling through to legacy signatures (would withdraw to TRC-20 address)
-      if (network === "BEP-20" && !("_network" in args)) continue;
-      const { error } = await supabase.rpc("request_withdrawal", args);
-      if (!error) {
-        await refresh();
-        return { ok: true, msg: "Withdrawal submitted. Processing 1–48 hours." };
-      }
-      lastError = error;
-      if (!isMissingFn(error.message)) break; // a real error (insufficient balance, wrong pwd, etc.) — stop
-    }
-
-    if (network === "BEP-20" && isMissingFn(lastError?.message)) {
-      return { ok: false, msg: "BEP-20 withdrawals aren't enabled on the server yet. Ask admin to run the BEP-20 SQL migration." };
-    }
-    return { ok: false, msg: lastError?.message || "Withdrawal failed" };
+    const { error } = await supabase.rpc("request_withdrawal", { _amount: amount, _fund_pwd: fundPwd, _wallet_type: walletType, _network: network });
+    if (error) return { ok: false, msg: error.message };
+    await refresh();
+    return { ok: true, msg: "Withdrawal submitted. Processing 1–48 hours." };
   };
 
   const submitDeposit: AppState["submitDeposit"] = async (amount, txid) => {
