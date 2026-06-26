@@ -202,7 +202,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const withdraw: AppState["withdraw"] = async (amount, fundPwd, walletType = "Main", network = "TRC-20") => {
-    const { error } = await supabase.rpc("request_withdrawal", { _amount: amount, _fund_pwd: fundPwd, _wallet_type: walletType, _network: network });
+    // Try new signature (with _network); fall back to legacy if DB hasn't been migrated yet
+    let { error } = await supabase.rpc("request_withdrawal", { _amount: amount, _fund_pwd: fundPwd, _wallet_type: walletType, _network: network });
+    if (error && /Could not find the function|schema cache|_network/i.test(error.message)) {
+      if (network === "BEP-20") {
+        return { ok: false, msg: "BEP-20 withdrawals are not enabled on the server yet. Ask admin to run the BEP-20 SQL migration." };
+      }
+      const retry = await supabase.rpc("request_withdrawal", { _amount: amount, _fund_pwd: fundPwd, _wallet_type: walletType });
+      error = retry.error as any;
+    }
     if (error) return { ok: false, msg: error.message };
     await refresh();
     return { ok: true, msg: "Withdrawal submitted. Processing 1–48 hours." };
