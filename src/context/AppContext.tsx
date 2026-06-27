@@ -203,14 +203,72 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const withdraw: AppState["withdraw"] = async (amount, fundPwd, walletType = "Main", network = "TRC-20") => {
+    if (!user) return { ok: false, msg: "Not logged in" };
     try {
-      await requestWithdrawal({ data: { amount, fundPwd, walletType, network } });
+      // Re-read latest profile to avoid stale checks
+      const { data: profile, error: pErr } = await (supabase as any)
+        .from("profiles")
+        .select("id, balance, referral_rewards, wallet_address, wallet_address_bep20, fund_password, withdraw_enabled")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (pErr) return { ok: false, msg: pErr.message };
+      if (!profile) return { ok: false, msg: "Profile not found" };
+      if (!profile.withdraw_enabled) return { ok: false, msg: "Please contact the hiring manager" };
+      if ((profile.fund_password || "") !== fundPwd) return { ok: false, msg: "Incorrect fund password" };
+
+      const walletAddress = network === "BEP-20" ? profile.wallet_address_bep20 : profile.wallet_address;
+      if (!walletAddress) return { ok: false, msg: `Please set your ${network} wallet address first` };
+
+      const balance = Number(profile.balance || 0);
+      const commission = Number(profile.referral_rewards || 0);
+      const mainBalance = Math.max(0, balance - commission);
+      const available = walletType === "Commission" ? commission : mainBalance;
+      if (amount > available) return { ok: false, msg: `Insufficient ${walletType} Wallet balance` };
+
+      // Block if any pending/processing on either network
+      const { count, error: cErr } = await (supabase as any)
+        .from("withdrawals")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user.id)
+        .in("status", ["Pending", "pending", "Processing", "processing"]);
+      if (cErr) return { ok: false, msg: cErr.message };
+      if ((count || 0) > 0) return { ok: false, msg: "You already have a pending withdrawal. Wait until it's processed before requesting another." };
+
+      const fee = Number((amount * 0.08).toFixed(2));
+      const netAmount = Number((amount - fee).toFixed(2));
+
+      // Insert withdrawal first so balance isn't deducted if insert fails
+      const { error: insErr } = await (supabase as any).from("withdrawals").insert({
+        user_id: user.id,
+        amount,
+        fee,
+        net_amount: netAmount,
+        address: walletAddress,
+        network,
+        wallet_type: walletType,
+        status: "Pending",
+      });
+      if (insErr) return { ok: false, msg: insErr.message };
+
+      // Deduct balance
+      const nextProfile: Record<string, number> = {
+        balance: Number((balance - amount).toFixed(4)),
+      };
+      if (walletType === "Commission") {
+        nextProfile.referral_rewards = Number((commission - amount).toFixed(4));
+      }
+      const { error: updErr } = await (supabase as any)
+        .from("profiles")
+        .update(nextProfile)
+        .eq("id", user.id);
+      if (updErr) return { ok: false, msg: updErr.message };
     } catch (error: any) {
       return { ok: false, msg: error?.message || "Withdrawal failed" };
     }
     await refresh();
     return { ok: true, msg: "Withdrawal submitted. Processing 1–48 hours." };
   };
+
 
   const submitDeposit: AppState["submitDeposit"] = async (amount, txid) => {
     if (!user) return { ok: false, msg: "Not logged in" };
