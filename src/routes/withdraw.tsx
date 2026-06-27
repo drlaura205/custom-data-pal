@@ -64,7 +64,7 @@ function Withdraw() {
       return;
     }
     if (!isWithdrawWindowOpen()) {
-      return toast.error("Withdrawals are open Monday–Friday, 09:00–20:00 UK time.");
+      return toast.error("Withdrawals are open Monday–Saturday, 09:00–20:00 UK time.");
     }
     if (hasPending) {
       return toast.error("You already have a pending withdrawal. Wait until it's processed before requesting another.");
