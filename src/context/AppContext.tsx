@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Session } from "@supabase/supabase-js";
-import { requestWithdrawal } from "@/lib/withdrawal.functions";
+
 
 export type Tier = "Intern" | "C1" | "C2" | "C3" | "C4" | "C5";
 
