@@ -26,6 +26,8 @@ function Withdraw() {
   const [networkPickerOpen, setNetworkPickerOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [hasPending, setHasPending] = useState(false);
+  const [lastRefunded, setLastRefunded] = useState(false);
+  const [confirmAddrOpen, setConfirmAddrOpen] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -37,6 +39,16 @@ function Withdraw() {
         .eq("user_id", user.id)
         .in("status", ["Pending", "pending", "Processing", "processing"]);
       if (!cancelled) setHasPending((count || 0) > 0);
+
+      const { data: last } = await (supabase as any)
+        .from("withdrawals")
+        .select("status")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      const s = String(last?.status || "").toLowerCase();
+      if (!cancelled) setLastRefunded(["rejected", "failed", "cancelled"].includes(s));
     })();
     return () => { cancelled = true; };
   }, [user]);
