@@ -246,6 +246,26 @@ function Withdraw() {
         </DialogContent>
       </Dialog>
 
+      <Dialog open={confirmAddrOpen} onOpenChange={setConfirmAddrOpen}>
+        <DialogContent className="max-w-xs rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-center">Confirm your wallet address</DialogTitle>
+          </DialogHeader>
+          <p className="text-sm text-gray-600 text-center px-2">
+            Your previous withdrawal was refunded. To confirm your wallet address is correct, please withdraw the minimum amount of <span className="font-bold text-sky-600">$2</span> first. After it's paid, you can withdraw normally.
+          </p>
+          <DialogFooter>
+            <button
+              onClick={() => { setAmount(2); setConfirmAddrOpen(false); }}
+              className="w-full rounded-md bg-sky-400 hover:bg-sky-500 py-2.5 text-sm font-semibold text-white"
+            >
+              Use $2
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+
       <Dialog open={walletPickerOpen} onOpenChange={setWalletPickerOpen}>
         <DialogContent className="max-w-xs rounded-2xl">
           <DialogHeader>
