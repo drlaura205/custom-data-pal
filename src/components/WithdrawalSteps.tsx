@@ -24,9 +24,9 @@ export function WithdrawalSteps({
 }) {
   if (status === "Rejected") {
     return (
-      <div className="flex items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-red-600">
-        <XCircle size={16} />
-        <span className="text-sm font-semibold">Rejected</span>
+      <div className="flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-emerald-600">
+        <Check size={16} />
+        <span className="text-sm font-semibold">Refund</span>
       </div>
     );
   }
