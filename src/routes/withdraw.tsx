@@ -85,6 +85,10 @@ function Withdraw() {
       return toast.error(`Please set your ${network} wallet address first`);
     }
     const n = amount || 0;
+    if (lastRefunded && n !== 2) {
+      setConfirmAddrOpen(true);
+      return;
+    }
     if (n < MIN_WITHDRAWAL) return toast.error(`Minimum withdrawal is $${MIN_WITHDRAWAL}`);
     if (n > availableBal) return toast.error(`Insufficient ${walletType} Wallet balance`);
     if (pwd.length !== 6) return toast.error("Fund password must be 6 digits");
