@@ -26,6 +26,8 @@ function Withdraw() {
   const [networkPickerOpen, setNetworkPickerOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [hasPending, setHasPending] = useState(false);
+  const [lastRefunded, setLastRefunded] = useState(false);
+  const [confirmAddrOpen, setConfirmAddrOpen] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -37,6 +39,16 @@ function Withdraw() {
         .eq("user_id", user.id)
         .in("status", ["Pending", "pending", "Processing", "processing"]);
       if (!cancelled) setHasPending((count || 0) > 0);
+
+      const { data: last } = await (supabase as any)
+        .from("withdrawals")
+        .select("status")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      const s = String(last?.status || "").toLowerCase();
+      if (!cancelled) setLastRefunded(["rejected", "failed", "cancelled"].includes(s));
     })();
     return () => { cancelled = true; };
   }, [user]);
@@ -73,6 +85,10 @@ function Withdraw() {
       return toast.error(`Please set your ${network} wallet address first`);
     }
     const n = amount || 0;
+    if (lastRefunded && n !== 2) {
+      setConfirmAddrOpen(true);
+      return;
+    }
     if (n < MIN_WITHDRAWAL) return toast.error(`Minimum withdrawal is $${MIN_WITHDRAWAL}`);
     if (n > availableBal) return toast.error(`Insufficient ${walletType} Wallet balance`);
     if (pwd.length !== 6) return toast.error("Fund password must be 6 digits");
@@ -229,6 +245,26 @@ function Withdraw() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <Dialog open={confirmAddrOpen} onOpenChange={setConfirmAddrOpen}>
+        <DialogContent className="max-w-xs rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-center">Confirm your wallet address</DialogTitle>
+          </DialogHeader>
+          <p className="text-sm text-gray-600 text-center px-2">
+            Your previous withdrawal was refunded. To confirm your wallet address is correct, please withdraw the minimum amount of <span className="font-bold text-sky-600">$2</span> first. After it's paid, you can withdraw normally.
+          </p>
+          <DialogFooter>
+            <button
+              onClick={() => { setAmount(2); setConfirmAddrOpen(false); }}
+              className="w-full rounded-md bg-sky-400 hover:bg-sky-500 py-2.5 text-sm font-semibold text-white"
+            >
+              Use $2
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
 
       <Dialog open={walletPickerOpen} onOpenChange={setWalletPickerOpen}>
         <DialogContent className="max-w-xs rounded-2xl">
