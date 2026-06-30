@@ -234,6 +234,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (cErr) return { ok: false, msg: cErr.message };
       if ((count || 0) > 0) return { ok: false, msg: "You already have a pending withdrawal. Wait until it's processed before requesting another." };
 
+      // One withdrawal per day (regardless of wallet/network); refunded ones don't count
+      const startOfDay = new Date();
+      startOfDay.setHours(0, 0, 0, 0);
+      const { count: todayCount, error: tErr } = await (supabase as any)
+        .from("withdrawals")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user.id)
+        .gte("created_at", startOfDay.toISOString())
+        .not("status", "in", "(Rejected,rejected,Failed,failed,Cancelled,cancelled)");
+      if (tErr) return { ok: false, msg: tErr.message };
+      if ((todayCount || 0) > 0) return { ok: false, msg: "You can only make one withdrawal per day. Try again tomorrow." };
+
       const fee = Number((amount * 0.08).toFixed(2));
       const netAmount = Number((amount - fee).toFixed(2));
 
