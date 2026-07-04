@@ -69,6 +69,8 @@ function History() {
     let cancelled = false;
     (async () => {
       setLoading(true);
+      const { autoRefundExpired } = await import("@/lib/autoRefundExpired");
+      await autoRefundExpired(user.id);
       const [d, w] = await Promise.all([
         supabase.from("deposits").select("*").eq("user_id", user.id).order("created_at", { ascending: false }),
         supabase.from("withdrawals").select("*").eq("user_id", user.id).order("created_at", { ascending: false }),
