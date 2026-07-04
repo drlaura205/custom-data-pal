@@ -7,6 +7,7 @@ import { useApp } from "@/context/AppContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { MIN_WITHDRAWAL, isWithdrawWindowOpen } from "@/lib/withdrawWindow";
+import { autoRefundExpired } from "@/lib/autoRefundExpired";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/withdraw")({
@@ -33,6 +34,7 @@ function Withdraw() {
     if (!user) return;
     let cancelled = false;
     (async () => {
+      await autoRefundExpired(user.id);
       const { count } = await (supabase as any)
         .from("withdrawals")
         .select("id", { count: "exact", head: true })
