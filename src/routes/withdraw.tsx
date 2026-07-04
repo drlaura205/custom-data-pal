@@ -78,7 +78,7 @@ function Withdraw() {
       return;
     }
     if (!isWithdrawWindowOpen()) {
-      return toast.error("Withdrawals are open Monday–Saturday, 09:00–20:00 UK time.");
+      return toast.error("Withdrawals are open Monday–Friday, 09:00–20:00 UK time.");
     }
     if (hasPending) {
       return toast.error("You already have a pending withdrawal. Wait until it's processed before requesting another.");
@@ -217,7 +217,7 @@ function Withdraw() {
           </button>
 
           <p className="text-center text-[11px] text-gray-400">
-            Minimum withdrawal ${MIN_WITHDRAWAL} · Processed on TRC-20 or BEP-20
+            Minimum ${MIN_WITHDRAWAL} · Mon–Fri · Processing 1–72 hours · TRC-20 / BEP-20
           </p>
         </form>
       </div>
