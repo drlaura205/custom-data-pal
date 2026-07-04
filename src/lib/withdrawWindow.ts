@@ -20,8 +20,8 @@ export function getUkParts(date = new Date()) {
 
 export function isWithdrawWindowOpen(date = new Date()) {
   const { weekday, hour } = getUkParts(date);
-  // Withdrawals: Monday–Saturday, closed Sunday
-  if (weekday === "Sun") return false;
+  // Withdrawals: Monday–Friday only
+  if (weekday === "Sat" || weekday === "Sun") return false;
   return hour >= 9 && hour < 20;
 }
 
