@@ -223,7 +223,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const commission = Number(profile.referral_rewards || 0);
       const mainBalance = Math.max(0, balance - commission);
       const available = walletType === "Commission" ? commission : mainBalance;
-      if (amount > available) return { ok: false, msg: `Insufficient ${walletType} Wallet balance` };
+      if (amount - available > 0.001) return { ok: false, msg: `Insufficient ${walletType} Wallet balance` };
 
       // Block if any pending/processing on either network
       const { count, error: cErr } = await (supabase as any)
