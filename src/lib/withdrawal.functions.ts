@@ -34,7 +34,7 @@ export const requestWithdrawal = createServerFn({ method: "POST" })
     const commission = Number(profile.referral_rewards || 0);
     const mainBalance = Math.max(0, balance - commission);
     const available = data.walletType === "Commission" ? commission : mainBalance;
-    if (data.amount > available) throw new Error(`Insufficient ${data.walletType} Wallet balance`);
+    if (data.amount - available > 0.001) throw new Error(`Insufficient ${data.walletType} Wallet balance`);
 
     const { count, error: pendingError } = await supabaseAdmin
       .from("withdrawals")
