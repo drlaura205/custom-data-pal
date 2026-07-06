@@ -92,7 +92,7 @@ function Withdraw() {
       return;
     }
     if (n < MIN_WITHDRAWAL) return toast.error(`Minimum withdrawal is $${MIN_WITHDRAWAL}`);
-    if (n > availableBal) return toast.error(`Insufficient ${walletType} Wallet balance`);
+    if (n - availableBal > 0.001) return toast.error(`Insufficient ${walletType} Wallet balance`);
     if (pwd.length !== 6) return toast.error("Fund password must be 6 digits");
     const r = await withdraw(n, pwd, walletType, network);
     if (r.ok) { toast.success(r.msg); nav({ to: "/account" }); }
