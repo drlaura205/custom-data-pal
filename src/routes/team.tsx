@@ -66,6 +66,11 @@ function Team() {
     return g;
   }, [members]);
 
+  const totalTeamDeposits = useMemo(
+    () => members.reduce((s, m) => s + effectiveDeposit(m.tier, m.deposits_total), 0),
+    [members],
+  );
+
   if (!user) return null;
 
   const levels = [
@@ -191,6 +196,12 @@ function Team() {
         )}
 
         <div className="mt-5 rounded-xl bg-card p-4 shadow-card text-center">
+          <p className="text-xs text-muted-foreground">Total Team Deposits</p>
+          <p className="mt-1 text-2xl font-black">${totalTeamDeposits.toFixed(2)}</p>
+          <p className="text-[11px] text-muted-foreground">All deposits from A, B and C level members</p>
+        </div>
+
+        <div className="mt-4 rounded-xl bg-card p-4 shadow-card text-center">
           <p className="text-xs text-muted-foreground">Total Referral Rewards</p>
           <p className="mt-1 text-2xl font-black">${user.referralRewards.toFixed(2)}</p>
         </div>
