@@ -66,6 +66,11 @@ function Team() {
     return g;
   }, [members]);
 
+  const totalTeamDeposits = useMemo(
+    () => members.reduce((s, m) => s + effectiveDeposit(m.tier, m.deposits_total), 0),
+    [members],
+  );
+
   if (!user) return null;
 
   const levels = [
