@@ -9,6 +9,15 @@ import { QRCodeSVG } from "qrcode.react";
 import { Copy, AlertTriangle } from "lucide-react";
 
 export const Route = createFileRoute("/recharge")({
+  head: () => ({ meta: [
+    { title: "GIC | Recharge" },
+    { name: "description", content: "GIC recharge: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | Recharge" },
+    { property: "og:description", content: "GIC recharge: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (<AuthGate><Recharge /></AuthGate>),
 });
 

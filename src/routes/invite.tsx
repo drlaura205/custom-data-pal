@@ -7,6 +7,15 @@ import { QRCodeSVG } from "qrcode.react";
 import { useNavigate } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/invite")({
+  head: () => ({ meta: [
+    { title: "GIC | Invite Friends" },
+    { name: "description", content: "GIC invite friends: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | Invite Friends" },
+    { property: "og:description", content: "GIC invite friends: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (<AuthGate><Invite /></AuthGate>),
 });
 

@@ -8,7 +8,16 @@ import { ChevronLeft, Smartphone, Lock, Eye, EyeOff, Check, Headphones } from "l
 import bg from "@/assets/asm-login-bg.jpg";
 import logo from "@/assets/gic-logo.png";
 
-export const Route = createFileRoute("/login")({ component: Login });
+export const Route = createFileRoute("/login")({
+  head: () => ({ meta: [
+    { title: "GIC | Sign In" },
+    { name: "description", content: "GIC sign in: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | Sign In" },
+    { property: "og:description", content: "GIC sign in: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+  component: Login });
 
 function Login() {
   const { login } = useApp();

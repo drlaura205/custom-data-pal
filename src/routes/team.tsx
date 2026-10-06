@@ -15,6 +15,15 @@ function effectiveDeposit(tier: string, deposits: number) {
 }
 
 export const Route = createFileRoute("/team")({
+  head: () => ({ meta: [
+    { title: "GIC | Team Reports" },
+    { name: "description", content: "GIC team reports: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | Team Reports" },
+    { property: "og:description", content: "GIC team reports: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (
     <AuthGate>
       <MobileShell><Team /></MobileShell>

@@ -6,6 +6,15 @@ import { useApp } from "@/context/AppContext";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/wallet-address")({
+  head: () => ({ meta: [
+    { title: "GIC | TRC-20 Wallet Address" },
+    { name: "description", content: "GIC trc-20 wallet address: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | TRC-20 Wallet Address" },
+    { property: "og:description", content: "GIC trc-20 wallet address: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (<AuthGate><WalletAddress /></AuthGate>),
 });
 

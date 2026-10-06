@@ -6,6 +6,15 @@ import { useAdmin } from "@/context/AdminContext";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/kasongo1/deposits")({
+  head: () => ({ meta: [
+    { title: "GIC | Deposit Approvals" },
+    { name: "description", content: "GIC deposit approvals: manage your employee platform." },
+    { property: "og:title", content: "GIC | Deposit Approvals" },
+    { property: "og:description", content: "GIC deposit approvals: manage your employee platform." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (<AdminGate><Deposits /></AdminGate>),
 });
 

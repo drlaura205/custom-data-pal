@@ -6,6 +6,15 @@ import { useApp } from "@/context/AppContext";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/fund-password")({
+  head: () => ({ meta: [
+    { title: "GIC | Fund Password" },
+    { name: "description", content: "GIC fund password: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | Fund Password" },
+    { property: "og:description", content: "GIC fund password: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (<AuthGate><FundPwd /></AuthGate>),
 });
 

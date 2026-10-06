@@ -4,6 +4,15 @@ import { AuthGate } from "@/components/AuthGate";
 import { TIERS } from "@/context/AppContext";
 
 export const Route = createFileRoute("/profit")({
+  head: () => ({ meta: [
+    { title: "GIC | Income and Commissions" },
+    { name: "description", content: "GIC income and commissions: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | Income and Commissions" },
+    { property: "og:description", content: "GIC income and commissions: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (
     <AuthGate>
       <MobileShell><Profit /></MobileShell>

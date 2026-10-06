@@ -11,6 +11,15 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/account")({
+  head: () => ({ meta: [
+    { title: "GIC | My Account" },
+    { name: "description", content: "GIC my account: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | My Account" },
+    { property: "og:description", content: "GIC my account: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (
     <AuthGate>
       <MobileShell><Account /></MobileShell>

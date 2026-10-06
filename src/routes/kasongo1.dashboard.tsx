@@ -4,6 +4,15 @@ import { AdminGate } from "@/components/AdminLayout";
 import { useAdmin } from "@/context/AdminContext";
 
 export const Route = createFileRoute("/kasongo1/dashboard")({
+  head: () => ({ meta: [
+    { title: "GIC | Admin Dashboard" },
+    { name: "description", content: "GIC admin dashboard: manage your employee platform." },
+    { property: "og:title", content: "GIC | Admin Dashboard" },
+    { property: "og:description", content: "GIC admin dashboard: manage your employee platform." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (<AdminGate><Dashboard /></AdminGate>),
 });
 

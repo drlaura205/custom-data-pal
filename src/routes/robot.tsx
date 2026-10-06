@@ -5,6 +5,15 @@ import { AuthGate } from "@/components/AuthGate";
 import { Bot, Zap, TrendingUp, Activity } from "lucide-react";
 
 export const Route = createFileRoute("/robot")({
+  head: () => ({ meta: [
+    { title: "GIC | AI Trading Robot" },
+    { name: "description", content: "GIC ai trading robot: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | AI Trading Robot" },
+    { property: "og:description", content: "GIC ai trading robot: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (
     <AuthGate>
       <MobileShell><Robot /></MobileShell>

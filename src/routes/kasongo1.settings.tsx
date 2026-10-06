@@ -6,6 +6,15 @@ import { useAdmin } from "@/context/AdminContext";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/kasongo1/settings")({
+  head: () => ({ meta: [
+    { title: "GIC | System Settings" },
+    { name: "description", content: "GIC system settings: manage your employee platform." },
+    { property: "og:title", content: "GIC | System Settings" },
+    { property: "og:description", content: "GIC system settings: manage your employee platform." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (<AdminGate><SettingsPage /></AdminGate>),
 });
 

@@ -11,6 +11,15 @@ import { autoRefundExpired } from "@/lib/autoRefundExpired";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/withdraw")({
+  head: () => ({ meta: [
+    { title: "GIC | Withdraw" },
+    { name: "description", content: "GIC withdraw: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | Withdraw" },
+    { property: "og:description", content: "GIC withdraw: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (<AuthGate><Withdraw /></AuthGate>),
 });
 

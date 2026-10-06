@@ -7,6 +7,15 @@ import { ChevronLeft } from "lucide-react";
 import { WithdrawalSteps, normalizeWithdrawStatus } from "@/components/WithdrawalSteps";
 
 export const Route = createFileRoute("/history")({
+  head: () => ({ meta: [
+    { title: "GIC | Financial Records" },
+    { name: "description", content: "GIC financial records: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | Financial Records" },
+    { property: "og:description", content: "GIC financial records: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (<AuthGate><History /></AuthGate>),
 });
 
