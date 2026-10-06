@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { ReactNode, useEffect, useState } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { LayoutDashboard, ArrowDownToLine, ArrowUpFromLine, Users, Settings, LogOut, Menu, ShieldCheck } from "lucide-react";
@@ -20,14 +21,14 @@ export function AdminLayout({ children }: { children: ReactNode }) {
   const pending = deposits.filter((d) => d.status === "Pending").length + withdrawals.filter((w) => w.status === "Pending").length;
 
   return (
-    <div className="dark min-h-screen flex bg-slate-950 text-slate-100" style={{ background: "linear-gradient(135deg,#0f172a,#1e293b)" }}>
-      <aside className={`${open ? "w-60" : "w-16"} transition-all duration-200 border-r border-slate-800 bg-slate-900/80 backdrop-blur flex flex-col`}>
-        <div className="h-16 flex items-center gap-2 px-4 border-b border-slate-800">
-          <ShieldCheck className="text-cyan-400 shrink-0" size={22} />
-          {open && <span className="font-bold tracking-wide">GIC Admin</span>}
-          <button onClick={() => setOpen((v) => !v)} className="ml-auto p-1.5 rounded hover:bg-slate-800">
+    <div className="min-h-screen flex bg-secondary text-muted-foreground">
+      <aside className={`${open ? "w-60" : "w-16"} transition-all duration-200 border-r border-border bg-secondary/80 backdrop-blur flex flex-col`}>
+        <div className="h-16 flex items-center gap-2 px-4 border-b border-border">
+          <ShieldCheck className="text-primary shrink-0" size={22} />
+          {open && <span className="font-bold tracking-normal">Valnix Admin</span>}
+          <Button variant="ghost" onClick={() => setOpen((v) => !v)} className="ml-auto p-1.5 rounded hover:bg-secondary">
             <Menu size={16} />
-          </button>
+          </Button>
         </div>
         <nav className="flex-1 p-2 space-y-1">
           {NAV.map(({ to, label, icon: Icon }) => {
@@ -36,24 +37,24 @@ export function AdminLayout({ children }: { children: ReactNode }) {
             return (
               <Link
                 key={to} to={to}
-                className={`relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition ${active ? "bg-cyan-500/15 text-cyan-300 border border-cyan-500/30" : "text-slate-300 hover:bg-slate-800/70"}`}
+                className={`relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition ${active ? "bg-primary/15 text-primary border border-primary/30" : "text-muted-foreground hover:bg-secondary/70"}`}
               >
                 <Icon size={18} className="shrink-0" />
                 {open && <span>{label}</span>}
                 {showBadge && open && (
-                  <span className="ml-auto rounded-full bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5">{pending}</span>
+                  <span className="ml-auto rounded-full bg-destructive text-primary-foreground text-[10px] font-bold px-1.5 py-0.5">{pending}</span>
                 )}
               </Link>
             );
           })}
         </nav>
-        <button
+        <Button variant="ghost"
           onClick={async () => { await logout(); nav({ to: "/kasongo1/login" }); }}
-          className="m-2 flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:bg-red-500/15 hover:text-red-300 transition"
+          className="m-2 flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-muted-foreground hover:bg-destructive/15 hover:text-destructive transition"
         >
           <LogOut size={18} />
           {open && <span>Logout</span>}
-        </button>
+        </Button>
       </aside>
       <main className="flex-1 overflow-auto">
         <div className="p-6 max-w-[1400px] mx-auto">{children}</div>
@@ -70,7 +71,7 @@ export function AdminGate({ children }: { children: ReactNode }) {
   }, [isAdmin, nav]);
   if (!isAdmin) {
     return (
-      <div className="dark min-h-screen flex items-center justify-center bg-slate-950 text-slate-400 text-sm">
+      <div className="min-h-screen flex items-center justify-center bg-secondary text-muted-foreground text-sm">
         Checking admin session…
       </div>
     );

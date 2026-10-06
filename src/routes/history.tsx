@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { AuthGate } from "@/components/AuthGate";
@@ -8,10 +9,10 @@ import { WithdrawalSteps, normalizeWithdrawStatus } from "@/components/Withdrawa
 
 export const Route = createFileRoute("/history")({
   head: () => ({ meta: [
-    { title: "GIC | Financial Records" },
-    { name: "description", content: "GIC financial records: access your employee account, tasks and earnings." },
-    { property: "og:title", content: "GIC | Financial Records" },
-    { property: "og:description", content: "GIC financial records: access your employee account, tasks and earnings." },
+    { title: "Valnix | Financial Records" },
+    { name: "description", content: "Valnix financial records: access your employee account, work items and earnings." },
+    { property: "og:title", content: "Valnix | Financial Records" },
+    { property: "og:description", content: "Valnix financial records: access your employee account, work items and earnings." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -116,40 +117,40 @@ function History() {
       }));
 
   return (
-    <div className="mx-auto min-h-screen w-full max-w-md bg-gradient-to-br from-sky-100 via-rose-50 to-rose-100 pb-16">
+    <div className="mx-auto min-h-screen w-full max-w-md bg-gradient-to-br from-secondary via-secondary to-secondary pb-16">
       {/* Header */}
-      <div className="relative flex items-center bg-white px-4 py-3.5">
-        <button onClick={() => navigate({ to: "/account" })}>
-          <ChevronLeft size={26} className="text-slate-500" />
-        </button>
-        <h1 className="absolute left-1/2 -translate-x-1/2 text-lg font-semibold text-slate-900">
+      <div className="relative flex items-center bg-card px-4 py-3.5">
+        <Button variant="ghost" onClick={() => navigate({ to: "/account" })}>
+          <ChevronLeft size={26} className="text-muted-foreground" />
+        </Button>
+        <h1 className="absolute left-1/2 -translate-x-1/2 text-lg font-semibold text-foreground">
           My wallet
         </h1>
       </div>
 
       {/* Balance + Actions card */}
       <div className="px-4 pt-3">
-        <div className="rounded-2xl bg-slate-400/60 backdrop-blur-sm p-4 shadow-sm">
+        <div className="rounded-2xl bg-secondary/60 backdrop-blur-sm p-4 shadow-sm">
           <div className="grid grid-cols-2 gap-2 text-center">
             <div>
-              <p className="text-3xl font-black text-blue-700 tracking-tight">
+              <p className="text-3xl font-black text-primary tracking-normal">
                 {mainBalance.toFixed(4)}
               </p>
-              <p className="mt-1 text-sm text-slate-100">Main Wallet</p>
+              <p className="mt-1 text-sm text-muted-foreground">Main Wallet</p>
             </div>
             <div>
-              <p className="text-3xl font-black text-blue-700 tracking-tight">
+              <p className="text-3xl font-black text-primary tracking-normal">
                 {commission.toFixed(4)}
               </p>
-              <p className="mt-1 text-sm text-slate-100">Commission Wallet</p>
+              <p className="mt-1 text-sm text-muted-foreground">Commission Wallet</p>
             </div>
           </div>
-          <div className="mt-3 border-t border-white/40" />
+          <div className="mt-3 border-t border-border/40" />
           <div className="grid grid-cols-2 mt-3 text-center text-base font-bold">
-            <Link to="/recharge" className="text-yellow-300 hover:opacity-90">
+            <Link to="/recharge" className="text-primary hover:opacity-90">
               Recharge
             </Link>
-            <Link to="/withdraw" className="text-white hover:opacity-90 border-l border-white/40">
+            <Link to="/withdraw" className="text-foreground hover:opacity-90 border-l border-border/40">
               Withdrawal
             </Link>
           </div>
@@ -157,23 +158,23 @@ function History() {
       </div>
 
       {/* Sub tabs */}
-      <div className="mt-4 grid grid-cols-2 bg-slate-300/30 backdrop-blur-sm">
+      <div className="mt-4 grid grid-cols-2 bg-secondary/30 backdrop-blur-sm">
         {(["deposits", "withdrawals"] as const).map((t) => {
           const active = tab === t;
           const label = t === "deposits" ? "Recharge record" : "Withdrawal record";
           return (
-            <button
+            <Button variant="ghost"
               key={t}
               onClick={() => setTab(t)}
               className="relative py-3 text-center text-[15px] font-semibold"
             >
-              <span className={active ? "text-blue-700 font-bold" : "text-slate-500"}>
+              <span className={active ? "text-primary font-bold" : "text-muted-foreground"}>
                 {label}
               </span>
               {active && (
-                <span className="absolute bottom-1.5 left-1/2 h-1 w-16 -translate-x-1/2 rounded-full bg-blue-700" />
+                <span className="absolute bottom-1.5 left-1/2 h-1 w-16 -translate-x-1/2 rounded-full bg-primary" />
               )}
-            </button>
+            </Button>
           );
         })}
       </div>
@@ -181,36 +182,36 @@ function History() {
       {/* List */}
       <div className="px-3 mt-3 space-y-2.5">
         {loading && (
-          <p className="text-center text-sm text-slate-500 py-10">Loading…</p>
+          <p className="text-center text-sm text-muted-foreground py-10">Loading…</p>
         )}
 
         {!loading && list.length === 0 && (
-          <p className="text-center text-sm text-slate-400 py-10">No more data</p>
+          <p className="text-center text-sm text-muted-foreground py-10">No more data</p>
         )}
 
         {!loading && list.map((row) => (
           <div
             key={row.key}
-            className="rounded-2xl bg-white px-4 py-3 shadow-sm"
+            className="rounded-2xl bg-card px-4 py-3 shadow-sm"
           >
             <div className="flex items-start justify-between gap-3">
-              <p className="text-[13px] font-medium text-slate-500 truncate">{row.ref}</p>
-              <p className="text-[12px] font-medium text-slate-400 whitespace-nowrap">{row.date}</p>
+              <p className="text-[13px] font-medium text-muted-foreground truncate">{row.ref}</p>
+              <p className="text-[12px] font-medium text-muted-foreground whitespace-nowrap">{row.date}</p>
             </div>
             <div className="mt-1 flex items-end justify-between">
-              <p className="text-2xl font-bold text-sky-600">
+              <p className="text-2xl font-bold text-primary">
                 {tab === "deposits"
                   ? effectiveDepositAmount(row.amount, user.tier).toFixed(2)
-                  : row.amount.toFixed(2)} <span className="text-xs text-slate-400 font-normal">USDT</span>
+                  : row.amount.toFixed(2)} <span className="text-xs text-muted-foreground font-normal">USDT</span>
               </p>
               {tab === "deposits" && (
-                <p className={`text-sm font-bold ${row.status === "Completed" ? "text-emerald-600" : row.status === "Rejected" ? "text-red-500" : "text-amber-500"}`}>
+                <p className={`text-sm font-bold ${row.status === "Completed" ? "text-primary" : row.status === "Rejected" ? "text-destructive" : "text-primary"}`}>
                   {row.status}
                 </p>
               )}
             </div>
             {tab === "withdrawals" && (
-              <div className="mt-3 pt-3 border-t border-slate-100">
+              <div className="mt-3 pt-3 border-t border-border">
                 <WithdrawalSteps status={normalizeWithdrawStatus(row.rawStatus)} />
               </div>
             )}
@@ -218,7 +219,7 @@ function History() {
         ))}
 
         {!loading && list.length > 0 && (
-          <p className="text-center text-xs text-slate-400 py-4">No more data</p>
+          <p className="text-center text-xs text-muted-foreground py-4">No more data</p>
         )}
       </div>
     </div>

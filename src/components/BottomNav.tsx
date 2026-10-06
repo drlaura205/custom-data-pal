@@ -3,7 +3,7 @@ import { Home, LayoutGrid, Crown, TrendingUp, User } from "lucide-react";
 
 const items = [
   { to: "/home", label: "Home", icon: Home },
-  { to: "/job", label: "Task Area", icon: LayoutGrid },
+  { to: "/job", label: "Work", icon: LayoutGrid },
   { to: "/join", label: "Join", icon: Crown },
   { to: "/profit", label: "Profit", icon: TrendingUp },
   { to: "/account", label: "My", icon: User },

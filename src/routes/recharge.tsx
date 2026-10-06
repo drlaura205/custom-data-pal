@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { AuthGate } from "@/components/AuthGate";
@@ -10,10 +11,10 @@ import { Copy, AlertTriangle } from "lucide-react";
 
 export const Route = createFileRoute("/recharge")({
   head: () => ({ meta: [
-    { title: "GIC | Recharge" },
-    { name: "description", content: "GIC recharge: access your employee account, tasks and earnings." },
-    { property: "og:title", content: "GIC | Recharge" },
-    { property: "og:description", content: "GIC recharge: access your employee account, tasks and earnings." },
+    { title: "Valnix | Recharge" },
+    { name: "description", content: "Valnix recharge: access your employee account, work items and earnings." },
+    { property: "og:title", content: "Valnix | Recharge" },
+    { property: "og:description", content: "Valnix recharge: access your employee account, work items and earnings." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -75,10 +76,10 @@ function Recharge() {
 
       <div className="-mt-4 px-5 space-y-4">
         <div className="rounded-2xl bg-card p-6 shadow-elevated text-center">
-          <p className="text-xs uppercase tracking-widest text-muted-foreground">Network</p>
-          <p className="mt-1 text-base font-bold text-[var(--blue-brand)]">USDT — TRC20 (TRON Network)</p>
+          <p className="text-xs uppercase tracking-normal text-muted-foreground">Network</p>
+          <p className="mt-1 text-base font-bold text-primary">USDT — TRC20 (TRON Network)</p>
 
-          <div className="mx-auto mt-5 inline-block rounded-2xl bg-white p-4 shadow-md ring-1 ring-border">
+          <div className="mx-auto mt-5 inline-block rounded-2xl bg-card p-4 shadow-md ring-1 ring-border">
             {loadingAddr ? (
               <div className="flex h-[180px] w-[180px] items-center justify-center text-xs text-muted-foreground">Loading…</div>
             ) : (
@@ -86,30 +87,30 @@ function Recharge() {
             )}
           </div>
 
-          <p className="mt-5 text-xs uppercase tracking-widest text-muted-foreground">Deposit Address</p>
+          <p className="mt-5 text-xs uppercase tracking-normal text-muted-foreground">Deposit Address</p>
           <p className="mt-1 break-all rounded-lg bg-secondary px-3 py-2 text-xs font-mono">{loadingAddr ? "Loading…" : address}</p>
 
-          <button onClick={copy} className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-green-600 px-6 py-3 text-sm font-bold text-white shadow-elevated active:scale-95 transition-transform">
+          <Button variant="ghost" onClick={copy} className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-elevated active:scale-95 transition-transform">
             <Copy size={16} /> {copied ? "Copied!" : "Copy Address"}
-          </button>
+          </Button>
         </div>
 
         <form onSubmit={submit} className="rounded-2xl bg-card p-5 shadow-card space-y-3">
           <h3 className="text-sm font-bold">Submit Your Deposit</h3>
           <p className="text-[11px] text-muted-foreground">After sending USDT to the address above, paste your TXID below for admin review.</p>
           <div>
-            <label className="mb-1 block text-xs uppercase tracking-wider text-muted-foreground">Amount (USDT)</label>
+            <label className="mb-1 block text-xs uppercase tracking-normal text-muted-foreground">Amount (USDT)</label>
             <input type="number" step="0.01" min="0" value={amount} onChange={(e) => setAmount(e.target.value)}
               className="w-full rounded-xl border border-input bg-background px-4 py-3 text-base outline-none focus:ring-2 focus:ring-ring" placeholder="0.00" />
           </div>
           <div>
-            <label className="mb-1 block text-xs uppercase tracking-wider text-muted-foreground">Transaction Hash (TXID)</label>
+            <label className="mb-1 block text-xs uppercase tracking-normal text-muted-foreground">Transaction Hash (TXID)</label>
             <input value={txid} onChange={(e) => setTxid(e.target.value)}
               className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm font-mono outline-none focus:ring-2 focus:ring-ring" placeholder="0x..." />
           </div>
-          <button type="submit" disabled={busy} className="w-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 py-3 text-sm font-bold text-white shadow-md active:scale-[0.98] disabled:opacity-60">
+          <Button variant="ghost" type="submit" disabled={busy} className="w-full rounded-full bg-gradient-to-r from-primary to-primary py-3 text-sm font-bold text-primary-foreground shadow-md active:scale-[0.98] disabled:opacity-60">
             {busy ? "Submitting…" : "Submit for Review"}
-          </button>
+          </Button>
         </form>
 
         <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4">

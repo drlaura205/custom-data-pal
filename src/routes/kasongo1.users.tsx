@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Search, Plus, Minus, Ban, ShieldCheck, Wallet, WalletMinimal, KeyRound } from "lucide-react";
@@ -9,10 +10,10 @@ import { adminResetUserPassword } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/kasongo1/users")({
   head: () => ({ meta: [
-    { title: "GIC | User Management" },
-    { name: "description", content: "GIC user management: manage your employee platform." },
-    { property: "og:title", content: "GIC | User Management" },
-    { property: "og:description", content: "GIC user management: manage your employee platform." },
+    { title: "Valnix | User Management" },
+    { name: "description", content: "Valnix user management: manage your employee platform." },
+    { property: "og:title", content: "Valnix | User Management" },
+    { property: "og:description", content: "Valnix user management: manage your employee platform." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -55,20 +56,20 @@ function UsersPage() {
     <div className="space-y-5">
       <header className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-slate-100">User Management</h1>
-          <p className="text-sm text-slate-400 mt-1">CRM, balance adjustments, tier & status control</p>
+          <h1 className="text-2xl font-bold text-muted-foreground">User Management</h1>
+          <p className="text-sm text-muted-foreground mt-1">CRM, balance adjustments, tier & status control</p>
         </div>
         <div className="relative">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by ID or phone…"
-            className="w-64 rounded-lg bg-slate-800/60 border border-slate-700 pl-9 pr-3 py-2 text-sm text-slate-100 outline-none focus:border-cyan-500" />
+            className="w-64 rounded-lg bg-secondary/60 border border-border pl-9 pr-3 py-2 text-sm text-muted-foreground outline-none focus:border-primary" />
         </div>
       </header>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden">
+      <div className="rounded-2xl border border-border bg-secondary/60 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-xs uppercase text-slate-500 bg-slate-900/80">
+            <thead className="text-xs uppercase text-muted-foreground bg-secondary/80">
               <tr>
                 <th className="text-left py-3 px-4">User ID</th>
                 <th className="text-left py-3 px-4">Phone</th>
@@ -87,52 +88,52 @@ function UsersPage() {
             </thead>
             <tbody>
               {filtered.map((u) => (
-                <tr key={u.id} className="border-t border-slate-800/60 hover:bg-slate-800/30">
+                <tr key={u.id} className="border-t border-border/60 hover:bg-secondary/30">
                   <td className="py-3 px-4 font-mono text-xs">{u.id}</td>
-                  <td className="py-3 px-4 text-slate-300">{u.phone}</td>
-                  <td className="py-3 px-4 font-bold text-cyan-300">${u.mainBalance.toFixed(2)}</td>
-                  <td className="py-3 px-4 font-bold text-amber-300">${u.commissionBalance.toFixed(2)}</td>
+                  <td className="py-3 px-4 text-muted-foreground">{u.phone}</td>
+                  <td className="py-3 px-4 font-bold text-primary">${u.mainBalance.toFixed(2)}</td>
+                  <td className="py-3 px-4 font-bold text-primary">${u.commissionBalance.toFixed(2)}</td>
                   <td className="py-3 px-4">
                     <select value={u.tier} onChange={(e) => { setUserTier(u.id, e.target.value as AdminTier); toast.success(`Tier updated for ${u.id}`); }}
-                      className="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-xs">
+                      className="bg-secondary border border-border rounded px-2 py-1 text-xs">
                       {TIERS.map((t) => <option key={t} value={t}>{t}</option>)}
                     </select>
                   </td>
-                  <td className="py-3 px-4 font-mono text-xs text-slate-300">{u.invitationCode}</td>
-                  <td className="py-3 px-4 font-mono text-xs text-slate-400">{u.upline}</td>
-                  <td className="py-3 px-4 text-slate-300">{u.totalInvites}</td>
-                  <td className="py-3 px-4 text-emerald-300 font-semibold">{u.totalActive}</td>
-                  <td className="py-3 px-4 text-xs text-slate-400">{u.joined}</td>
+                  <td className="py-3 px-4 font-mono text-xs text-muted-foreground">{u.invitationCode}</td>
+                  <td className="py-3 px-4 font-mono text-xs text-muted-foreground">{u.upline}</td>
+                  <td className="py-3 px-4 text-muted-foreground">{u.totalInvites}</td>
+                  <td className="py-3 px-4 text-primary font-semibold">{u.totalActive}</td>
+                  <td className="py-3 px-4 text-xs text-muted-foreground">{u.joined}</td>
                   <td className="py-3 px-4">
-                    <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${u.status === "Active" ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30" : "bg-red-500/15 text-red-300 border-red-500/30"}`}>{u.status}</span>
+                    <span className={`text-[10px] font-bold uppercase tracking-normal px-2 py-0.5 rounded border ${u.status === "Active" ? "bg-primary/15 text-primary border-primary/30" : "bg-destructive/15 text-destructive border-destructive/30"}`}>{u.status}</span>
                   </td>
                   <td className="py-3 px-4">
-                    <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${u.withdrawEnabled ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30" : "bg-slate-500/15 text-slate-300 border-slate-500/30"}`}>{u.withdrawEnabled ? "Enabled" : "Disabled"}</span>
+                    <span className={`text-[10px] font-bold uppercase tracking-normal px-2 py-0.5 rounded border ${u.withdrawEnabled ? "bg-primary/15 text-primary border-primary/30" : "bg-secondary/15 text-muted-foreground border-border/30"}`}>{u.withdrawEnabled ? "Enabled" : "Disabled"}</span>
                   </td>
                   <td className="py-3 px-4">
                     <div className="flex justify-end gap-1.5">
-                      <button onClick={() => adjust(u.id, 1, "main")} title="Add to main" className="p-1.5 rounded bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25"><Plus size={12} /></button>
-                      <button onClick={() => adjust(u.id, -1, "main")} title="Subtract from main" className="p-1.5 rounded bg-amber-500/15 text-amber-300 hover:bg-amber-500/25"><Minus size={12} /></button>
-                      <button onClick={() => adjust(u.id, 1, "commission")} title="Add to commission" className="p-1.5 rounded bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25 border border-amber-500/30"><Plus size={12} /></button>
-                      <button onClick={() => adjust(u.id, -1, "commission")} title="Subtract from commission" className="p-1.5 rounded bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 border border-amber-500/30"><Minus size={12} /></button>
-                      <button onClick={() => { toggleWithdraw(u.id); toast.success(`Withdraw ${u.withdrawEnabled ? "disabled" : "enabled"} for ${u.phone}`); }} title={u.withdrawEnabled ? "Disable withdrawals" : "Enable withdrawals"}
-                        className={`p-1.5 rounded ${u.withdrawEnabled ? "bg-slate-500/15 text-slate-300 hover:bg-slate-500/25" : "bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25"}`}>
+                      <Button variant="ghost" onClick={() => adjust(u.id, 1, "main")} title="Add to main" className="p-1.5 rounded bg-primary/15 text-primary hover:bg-primary/25"><Plus size={12} /></Button>
+                      <Button variant="ghost" onClick={() => adjust(u.id, -1, "main")} title="Subtract from main" className="p-1.5 rounded bg-primary/15 text-primary hover:bg-primary/25"><Minus size={12} /></Button>
+                      <Button variant="ghost" onClick={() => adjust(u.id, 1, "commission")} title="Add to commission" className="p-1.5 rounded bg-primary/15 text-primary hover:bg-primary/25 border border-primary/30"><Plus size={12} /></Button>
+                      <Button variant="ghost" onClick={() => adjust(u.id, -1, "commission")} title="Subtract from commission" className="p-1.5 rounded bg-primary/15 text-primary hover:bg-primary/25 border border-primary/30"><Minus size={12} /></Button>
+                      <Button variant="ghost" onClick={() => { toggleWithdraw(u.id); toast.success(`Withdraw ${u.withdrawEnabled ? "disabled" : "enabled"} for ${u.phone}`); }} title={u.withdrawEnabled ? "Disable withdrawals" : "Enable withdrawals"}
+                        className={`p-1.5 rounded ${u.withdrawEnabled ? "bg-secondary/15 text-muted-foreground hover:bg-secondary/25" : "bg-primary/15 text-primary hover:bg-primary/25"}`}>
                         {u.withdrawEnabled ? <WalletMinimal size={12} /> : <Wallet size={12} />}
-                      </button>
-                      <button onClick={() => handleResetPassword(u.id, u.phone)} title="Reset password"
-                        className="p-1.5 rounded bg-indigo-500/15 text-indigo-300 hover:bg-indigo-500/25">
+                      </Button>
+                      <Button variant="ghost" onClick={() => handleResetPassword(u.id, u.phone)} title="Reset password"
+                        className="p-1.5 rounded bg-primary/15 text-primary hover:bg-primary/25">
                         <KeyRound size={12} />
-                      </button>
-                      <button onClick={() => { toggleSuspend(u.id); toast.success(`Status toggled for ${u.id}`); }} title="Suspend / Activate"
-                        className={`p-1.5 rounded ${u.status === "Active" ? "bg-red-500/15 text-red-300 hover:bg-red-500/25" : "bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25"}`}>
+                      </Button>
+                      <Button variant="ghost" onClick={() => { toggleSuspend(u.id); toast.success(`Status toggled for ${u.id}`); }} title="Suspend / Activate"
+                        className={`p-1.5 rounded ${u.status === "Active" ? "bg-destructive/15 text-destructive hover:bg-destructive/25" : "bg-primary/15 text-primary hover:bg-primary/25"}`}>
                         {u.status === "Active" ? <Ban size={12} /> : <ShieldCheck size={12} />}
-                      </button>
+                      </Button>
                     </div>
                   </td>
                 </tr>
               ))}
               {filtered.length === 0 && (
-                <tr><td colSpan={13} className="py-12 text-center text-sm text-slate-500">No users found</td></tr>
+                <tr><td colSpan={13} className="py-12 text-center text-sm text-muted-foreground">No users found</td></tr>
               )}
             </tbody>
           </table>

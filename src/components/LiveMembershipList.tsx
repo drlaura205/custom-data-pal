@@ -39,19 +39,19 @@ type Member = {
   key: number;
   id: string;
   avatar: string;
-  tasks: number;
+  work items: number;
   usdt: number;
 };
 
 const TASK_PRESETS = [3, 5, 8, 12, 16, 20, 25, 30, 35, 50, 60, 80, 100];
 
 function rand(seed: number): Member {
-  const tasks = TASK_PRESETS[Math.floor(Math.random() * TASK_PRESETS.length)];
+  const work items = TASK_PRESETS[Math.floor(Math.random() * TASK_PRESETS.length)];
   const perTask = [1, 1.5, 2, 3, 4, 7, 15][Math.floor(Math.random() * 7)];
   const usdt = Math.round(tasks * perTask);
   const id = String(Math.floor(1000 + Math.random() * 8999));
   const avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
-  return { key: seed, id, avatar, tasks, usdt };
+  return { key: seed, id, avatar, work items, usdt };
 }
 
 export function LiveMembershipList() {
@@ -69,7 +69,7 @@ export function LiveMembershipList() {
 
   return (
     <div className="mt-6">
-      <h2 className="text-3xl font-black text-slate-900">Membership list</h2>
+      <h2 className="text-3xl font-black text-foreground">Membership list</h2>
       <ul className="mt-3 space-y-4">
         {items.map((m) => (
           <li
@@ -80,17 +80,17 @@ export function LiveMembershipList() {
               src={m.avatar}
               alt=""
               loading="lazy"
-              className="h-12 w-12 rounded-full object-cover ring-2 ring-white shadow"
+              className="h-12 w-12 rounded-full object-cover ring-2 ring-border shadow"
             />
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-slate-800">
+              <p className="text-sm font-semibold text-foreground">
                 Congratulations ****{m.id}
               </p>
-              <p className="text-xs text-sky-500">
-                Complete {m.tasks} task today
+              <p className="text-xs text-primary">
+                Complete {m.tasks} work items today
               </p>
             </div>
-            <span className="text-base font-black text-sky-500">
+            <span className="text-base font-black text-primary">
               {m.usdt}USDT
             </span>
           </li>

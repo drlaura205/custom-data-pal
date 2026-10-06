@@ -3,10 +3,10 @@ import { useAdmin } from "@/context/AdminContext";
 
 export const Route = createFileRoute("/kasongo1/")({
   head: () => ({ meta: [
-    { title: "GIC | Admin Console" },
-    { name: "description", content: "GIC admin console: manage your employee platform." },
-    { property: "og:title", content: "GIC | Admin Console" },
-    { property: "og:description", content: "GIC admin console: manage your employee platform." },
+    { title: "Valnix | Admin Console" },
+    { name: "description", content: "Valnix admin console: manage your employee platform." },
+    { property: "og:title", content: "Valnix | Admin Console" },
+    { property: "og:description", content: "Valnix admin console: manage your employee platform." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),

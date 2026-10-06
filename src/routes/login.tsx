@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useApp } from "@/context/AppContext";
@@ -5,15 +6,14 @@ import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { toast } from "sonner";
 import { ChevronLeft, Smartphone, Lock, Eye, EyeOff, Check, Headphones } from "lucide-react";
-import bg from "@/assets/asm-login-bg.jpg";
-import logo from "@/assets/gic-logo.png";
+import logo from "@/assets/valnix-logo.svg";
 
 export const Route = createFileRoute("/login")({
   head: () => ({ meta: [
-    { title: "GIC | Sign In" },
-    { name: "description", content: "GIC sign in: access your employee account, tasks and earnings." },
-    { property: "og:title", content: "GIC | Sign In" },
-    { property: "og:description", content: "GIC sign in: access your employee account, tasks and earnings." },
+    { title: "Valnix | Sign In" },
+    { name: "description", content: "Valnix sign in: access your employee account, work items and earnings." },
+    { property: "og:title", content: "Valnix | Sign In" },
+    { property: "og:description", content: "Valnix sign in: access your employee account, work items and earnings." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -63,69 +63,69 @@ function Login() {
   };
 
   return (
-    <div className="relative mx-auto min-h-screen w-full max-w-md overflow-hidden">
-      <img src={bg} alt="" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-b from-sky-400/30 via-sky-400/20 to-sky-500/40" />
+    <div className="valnix-auth relative mx-auto min-h-screen w-full max-w-md overflow-hidden bg-background">
+      
+      
 
       <div className="relative z-10 flex min-h-screen flex-col px-6 pt-4 pb-10">
         <div className="flex items-center justify-between">
-          <button onClick={() => history.back()} className="p-2 -ml-2 text-slate-800/80">
+          <Button variant="ghost" onClick={() => history.back()} className="p-2 -ml-2 text-foreground/80">
             <ChevronLeft size={26} />
-          </button>
+          </Button>
           <LanguageMenu />
         </div>
 
-        <img src={logo} alt="GIC" className="mt-6 mx-auto h-20 object-contain" />
+        <div className="mt-10 flex flex-col items-center text-center"><img src={logo} alt="" className="h-16 w-16" /><h1 className="mt-4 text-4xl font-semibold text-foreground">Valnix</h1><p className="mt-2 text-sm text-muted-foreground">Partner Ecosystem</p></div>
 
-        <form onSubmit={submit} className="mt-16 space-y-4">
-          <div className="flex items-center gap-3 rounded-full bg-white px-5 py-4 shadow-sm">
-            <Smartphone size={20} className="text-sky-500" />
-            <span className="text-slate-700">+591</span>
-            <span className="h-4 w-px bg-slate-200" />
+        <form onSubmit={submit} className="mt-10 space-y-4">
+          <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
+            <Smartphone size={20} className="text-primary" />
+            <span className="text-foreground">+591</span>
+            <span className="h-4 w-px bg-secondary" />
             <input
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder={t("phone_ph")}
-              className="w-full bg-transparent text-base outline-none placeholder:text-slate-400"
+              className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
             />
           </div>
 
-          <div className="flex items-center gap-3 rounded-full bg-white px-5 py-4 shadow-sm">
-            <Lock size={20} className="text-slate-700" />
+          <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
+            <Lock size={20} className="text-foreground" />
             <input
               type={show ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder={t("password_ph")}
-              className="w-full bg-transparent text-base outline-none placeholder:text-slate-400"
+              className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
             />
-            <button type="button" onClick={() => setShow((v) => !v)} className="text-slate-400">
+            <Button variant="ghost" type="button" aria-label={show ? "Hide password" : "Show password"} onClick={() => setShow((v) => !v)} className="text-muted-foreground">
               {show ? <Eye size={20} /> : <EyeOff size={20} />}
-            </button>
+            </Button>
           </div>
 
-          <button
+          <Button variant="ghost"
             type="button"
             onClick={() => setRemember((v) => !v)}
-            className="flex items-center gap-2 text-slate-800"
+            className="flex items-center gap-2 text-foreground"
           >
-            <span className={`flex h-5 w-5 items-center justify-center rounded-full ${remember ? "bg-red-500" : "bg-white border border-slate-300"}`}>
-              {remember && <Check size={14} className="text-white" strokeWidth={3} />}
+            <span className={`flex h-5 w-5 items-center justify-center rounded-full ${remember ? "bg-primary" : "bg-card border border-border"}`}>
+              {remember && <Check size={14} className="text-primary-foreground" strokeWidth={3} />}
             </span>
             <span className="text-sm">{t("remember")}</span>
-          </button>
+          </Button>
 
-          <button
+          <Button 
             type="submit"
             disabled={busy}
-            className="mt-4 w-full rounded-full bg-sky-400 py-4 text-lg font-medium text-white shadow-md active:scale-[0.99] transition disabled:opacity-60"
+            className="mt-4 w-full rounded-lg bg-primary py-4 text-lg font-medium text-primary-foreground shadow-md active:scale-[0.99] transition disabled:opacity-60"
           >
             {busy ? t("signing_in") : t("login_now")}
-          </button>
+          </Button>
 
           <Link
             to="/register"
-            className="block w-full rounded-full bg-white py-4 text-center text-lg font-medium text-slate-800 shadow-md"
+            className="block w-full rounded-lg border border-border bg-card py-4 text-center text-lg font-medium text-foreground shadow-md"
           >
             {t("register_now")}
           </Link>
@@ -140,10 +140,10 @@ function Login() {
         rel="noopener noreferrer"
         className="fixed bottom-6 right-4 z-20 flex flex-col items-center"
       >
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-500 shadow-lg">
-          <Headphones className="text-white" size={26} />
+        <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-primary shadow-lg">
+          <Headphones className="text-primary-foreground" size={26} />
         </div>
-        <span className="mt-1 text-xs font-bold text-slate-900 leading-tight text-center">Online<br />Service</span>
+        <span className="mt-1 text-xs font-bold text-foreground leading-tight text-center">Online<br />Service</span>
       </a>
     </div>
   );

@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { MobileShell } from "@/components/MobileShell";
@@ -16,10 +17,10 @@ function effectiveDeposit(tier: string, deposits: number) {
 
 export const Route = createFileRoute("/team")({
   head: () => ({ meta: [
-    { title: "GIC | Team Reports" },
-    { name: "description", content: "GIC team reports: access your employee account, tasks and earnings." },
-    { property: "og:title", content: "GIC | Team Reports" },
-    { property: "og:description", content: "GIC team reports: access your employee account, tasks and earnings." },
+    { title: "Valnix | Team Reports" },
+    { name: "description", content: "Valnix team reports: access your employee account, work items and earnings." },
+    { property: "og:title", content: "Valnix | Team Reports" },
+    { property: "og:description", content: "Valnix team reports: access your employee account, work items and earnings." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -90,17 +91,17 @@ function Team() {
 
   return (
     <div>
-      <div className="bg-hero-gradient px-5 pt-12 pb-10 text-white rounded-b-[2rem]">
+      <div className="bg-hero-gradient px-5 pt-12 pb-10 text-primary-foreground rounded-b-[2rem]">
         <h1 className="text-2xl font-black">My Team</h1>
-        <p className="text-sm text-white/80">Build your downline, earn lifetime commissions</p>
+        <p className="text-sm text-primary-foreground/80">Build your downline, earn lifetime commissions</p>
 
-        <div className="mt-5 rounded-2xl bg-white/15 p-5 backdrop-blur-sm">
+        <div className="mt-5 rounded-2xl bg-card/15 p-5 backdrop-blur-sm">
           <div className="flex items-center gap-3">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/20">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-card/20">
               <Users size={22} />
             </span>
             <div>
-              <p className="text-xs uppercase tracking-widest text-white/70">Team Size</p>
+              <p className="text-xs uppercase tracking-normal text-primary-foreground/70">Team Size</p>
               <p className="text-3xl font-black">{members.length}</p>
             </div>
           </div>
@@ -115,18 +116,18 @@ function Team() {
             const activeCount = levelMembers.filter(isActive).length;
             const earned = levelMembers.reduce((s, m) => s + Number(m.commission_earned || 0), 0);
             return (
-              <button
+              <Button variant="ghost"
                 key={l.key}
                 onClick={() => setTab(l.key)}
                 className={`rounded-xl p-3 text-left shadow-card transition ${
-                  tab === l.key ? "bg-primary-gradient text-white" : "bg-card"
+                  tab === l.key ? "bg-primary-gradient text-primary-foreground" : "bg-card"
                 }`}
               >
                 <p className="text-[11px] opacity-80">{l.name}</p>
                 <p className="text-2xl font-black">{activeOnly ? activeCount : levelMembers.length}</p>
                 <p className="text-[10px] opacity-75">Comm {l.commission}</p>
                 <p className="mt-1 text-[11px] font-bold">${earned.toFixed(2)}</p>
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -135,17 +136,17 @@ function Team() {
           <h2 className="text-base font-bold">
             {levels.find((l) => l.key === tab)?.name} Members
           </h2>
-          <button
+          <Button variant="ghost"
             onClick={() => setActiveOnly((v) => !v)}
             className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
               activeOnly
-                ? "bg-primary-gradient text-white"
+                ? "bg-primary-gradient text-primary-foreground"
                 : "bg-muted text-muted-foreground"
             }`}
           >
             <Filter size={14} />
             {activeOnly ? "Active only" : "All members"}
-          </button>
+          </Button>
         </div>
 
         {loading ? (
@@ -160,7 +161,7 @@ function Team() {
                     {activeOnly ? `No active ${tab}-level members.` : `No ${tab}-level members yet.`}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    {activeOnly ? "Active members have a product or task earnings." : "Share your invite code to grow your team."}
+                    {activeOnly ? "Active members have a product or work earnings." : "Share your invite code to grow your team."}
                   </p>
                 </div>
               );
@@ -179,7 +180,7 @@ function Team() {
                       Joined {new Date(m.joined_at).toLocaleDateString()}
                     </p>
                   </div>
-                  <span className="rounded-full bg-primary-gradient px-3 py-1 text-xs font-bold text-white">
+                  <span className="rounded-full bg-primary-gradient px-3 py-1 text-xs font-bold text-primary-foreground">
                     {m.tier}
                   </span>
                 </div>
@@ -189,10 +190,10 @@ function Team() {
                     <p className="text-[12px] font-bold">${effectiveDeposit(m.tier, m.deposits_total).toFixed(2)}</p>
                   </div>
                   <div className="rounded-lg bg-secondary px-1 py-1">
-                    <p className="text-[9px] uppercase text-muted-foreground">Tasks</p>
+                    <p className="text-[9px] uppercase text-muted-foreground">Work</p>
                     <p className="text-[12px] font-bold">${Number(m.task_rewards_total).toFixed(2)}</p>
                   </div>
-                  <div className="rounded-lg bg-primary-gradient px-1 py-1 text-white">
+                  <div className="rounded-lg bg-primary-gradient px-1 py-1 text-primary-foreground">
                     <p className="text-[9px] uppercase opacity-90">You earned</p>
                     <p className="text-[12px] font-bold">${Number(m.commission_earned).toFixed(2)}</p>
                   </div>

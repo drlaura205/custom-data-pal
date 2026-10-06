@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Headphones } from "lucide-react";
@@ -12,10 +13,10 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 
 export const Route = createFileRoute("/withdraw")({
   head: () => ({ meta: [
-    { title: "GIC | Withdraw" },
-    { name: "description", content: "GIC withdraw: access your employee account, tasks and earnings." },
-    { property: "og:title", content: "GIC | Withdraw" },
-    { property: "og:description", content: "GIC withdraw: access your employee account, tasks and earnings." },
+    { title: "Valnix | Withdraw" },
+    { name: "description", content: "Valnix withdraw: access your employee account, work items and earnings." },
+    { property: "og:title", content: "Valnix | Withdraw" },
+    { property: "og:description", content: "Valnix withdraw: access your employee account, work items and earnings." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -109,94 +110,94 @@ function Withdraw() {
   };
 
   return (
-    <div className="mx-auto min-h-screen w-full max-w-md bg-[#f3f4f6] pb-24">
+    <div className="mx-auto min-h-screen w-full max-w-md bg-background pb-24">
       {/* Header */}
-      <div className="bg-white px-4 pt-3 pb-4 flex items-center justify-between">
-        <button onClick={() => nav({ to: "/account" })} className="p-1">
-          <ChevronLeft className="text-gray-500" size={26} />
-        </button>
-        <h1 className="text-lg font-bold text-gray-800">Withdrawal</h1>
-        <Link to="/history" className="text-sm text-gray-600">Withdrawal record</Link>
+      <div className="bg-card px-4 pt-3 pb-4 flex items-center justify-between">
+        <Button variant="ghost" onClick={() => nav({ to: "/account" })} className="p-1">
+          <ChevronLeft className="text-muted-foreground" size={26} />
+        </Button>
+        <h1 className="text-lg font-bold text-foreground">Withdrawal</h1>
+        <Link to="/history" className="text-sm text-foreground">Withdrawal record</Link>
       </div>
 
       <div className="p-3 space-y-3">
 
 
-        <div className="bg-white rounded-xl px-5 py-4">
-          <div className="py-3 border-b border-gray-100 text-base text-gray-800">
+        <div className="bg-card rounded-xl px-5 py-4">
+          <div className="py-3 border-b border-border text-base text-foreground">
             Main Wallet: {mainBal.toFixed(2)}
           </div>
-          <div className="py-3 text-base text-gray-800">
+          <div className="py-3 text-base text-foreground">
             Commission Wallet: {commissionBal.toFixed(2)}
           </div>
         </div>
 
         {hasPending && (
-          <div className="bg-amber-50 border border-amber-200 text-amber-800 rounded-xl px-4 py-3 text-sm">
+          <div className="bg-secondary border border-primary text-primary rounded-xl px-4 py-3 text-sm">
             You have a pending withdrawal in progress. New withdrawals on either network are blocked until it's processed.
           </div>
         )}
 
         {/* Wallet Type + Network + Method */}
-        <div className="bg-white rounded-xl px-5 py-2">
-          <button
+        <div className="bg-card rounded-xl px-5 py-2">
+          <Button variant="ghost"
             type="button"
             onClick={() => setWalletPickerOpen(true)}
-            className="w-full flex items-center justify-between py-4 border-b border-gray-100"
+            className="w-full flex items-center justify-between py-4 border-b border-border"
           >
-            <span className="text-gray-800">Wallet Type</span>
-            <div className="flex items-center gap-1 text-gray-500">
+            <span className="text-foreground">Wallet Type</span>
+            <div className="flex items-center gap-1 text-muted-foreground">
               <span>{walletType} Wallet</span>
               <ChevronRight size={18} />
             </div>
-          </button>
-          <button
+          </Button>
+          <Button variant="ghost"
             type="button"
             onClick={() => setNetworkPickerOpen(true)}
-            className="w-full flex items-center justify-between py-4 border-b border-gray-100"
+            className="w-full flex items-center justify-between py-4 border-b border-border"
           >
-            <span className="text-gray-800">Network</span>
-            <div className="flex items-center gap-1 text-gray-500">
+            <span className="text-foreground">Network</span>
+            <div className="flex items-center gap-1 text-muted-foreground">
               <span>{network} USDT</span>
               <ChevronRight size={18} />
             </div>
-          </button>
+          </Button>
           <div className="flex items-start justify-between py-4 gap-3">
-            <span className="text-gray-800 pt-1">Withdrawal address</span>
+            <span className="text-foreground pt-1">Withdrawal address</span>
             <div className="flex items-start gap-1 flex-1 justify-end">
-              <div className="text-right text-gray-700 leading-6">
+              <div className="text-right text-foreground leading-6">
                 <div>{network === "BEP-20" ? "BEP-20 (BSC) USDT" : "TRC-20 (TRON) USDT"}</div>
                 {wallet ? (
                   <pre className="font-sans text-sm whitespace-pre-wrap break-all text-right">{walletDisplay}</pre>
                 ) : (
-                  <Link to={network === "BEP-20" ? "/wallet-address-bep20" : "/wallet-address"} className="text-sky-500 text-sm">Set wallet</Link>
+                  <Link to={network === "BEP-20" ? "/wallet-address-bep20" : "/wallet-address"} className="text-primary text-sm">Set wallet</Link>
                 )}
               </div>
-              <ChevronRight size={18} className="text-gray-400 mt-1" />
+              <ChevronRight size={18} className="text-muted-foreground mt-1" />
             </div>
           </div>
         </div>
 
 
         {/* Amount grid */}
-        <div className="bg-white rounded-xl px-5 pt-5 pb-5">
-          <p className="text-slate-500 mb-4">Withdrawal amount</p>
+        <div className="bg-card rounded-xl px-5 pt-5 pb-5">
+          <p className="text-muted-foreground mb-4">Withdrawal amount</p>
           <div className="grid grid-cols-4 gap-3">
             {PRESETS.map((p) => {
               const active = amount === p;
               return (
-                <button
+                <Button variant="ghost"
                   key={p}
                   type="button"
                   onClick={() => setAmount(p)}
                   className={`rounded-lg border py-3 text-base font-bold transition ${
                     active
-                      ? "border-sky-400 bg-sky-50 text-sky-600"
-                      : "border-gray-200 bg-white text-gray-800"
+                      ? "border-primary bg-secondary text-primary"
+                      : "border-border bg-card text-foreground"
                   }`}
                 >
                   {p}
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -204,28 +205,28 @@ function Withdraw() {
 
         {/* Fund password */}
         <form onSubmit={submit} className="space-y-3">
-          <div className="bg-white rounded-xl px-5 py-5 flex items-start justify-between gap-4">
-            <span className="text-gray-800 whitespace-nowrap">Fund<br/>password</span>
+          <div className="bg-card rounded-xl px-5 py-5 flex items-start justify-between gap-4">
+            <span className="text-foreground whitespace-nowrap">Fund<br/>password</span>
             {user.fundPassword ? (
               <input
                 type="password" inputMode="numeric" maxLength={6}
                 value={pwd} onChange={(e) => setPwd(e.target.value.replace(/\D/g, ""))}
                 placeholder="Please input fund password"
-                className="flex-1 text-right outline-none text-gray-700 placeholder:text-gray-500 bg-transparent"
+                className="flex-1 text-right outline-none text-foreground placeholder:text-muted-foreground bg-transparent"
               />
             ) : (
-              <Link to="/fund-password" className="text-sky-500 text-sm">Set 6-digit fund password</Link>
+              <Link to="/fund-password" className="text-primary text-sm">Set 6-digit fund password</Link>
             )}
           </div>
 
-          <button
+          <Button variant="ghost"
             type="submit"
-            className="w-full rounded-md bg-sky-400 hover:bg-sky-500 py-3.5 text-base font-medium text-white transition"
+            className="w-full rounded-md bg-primary hover:bg-primary py-3.5 text-base font-medium text-primary-foreground transition"
           >
             Submit
-          </button>
+          </Button>
 
-          <p className="text-center text-[11px] text-gray-400">
+          <p className="text-center text-[11px] text-muted-foreground">
             Minimum ${MIN_WITHDRAWAL} · Mon–Fri · Processing 1–72 hours · TRC-20 / BEP-20
           </p>
         </form>
@@ -233,10 +234,10 @@ function Withdraw() {
 
       {/* Online Service bubble */}
       <div className="fixed bottom-24 right-3 flex flex-col items-center">
-        <div className="w-12 h-12 rounded-full bg-sky-400 flex items-center justify-center shadow-lg">
-          <Headphones className="text-white" size={22} />
+        <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center shadow-lg">
+          <Headphones className="text-primary-foreground" size={22} />
         </div>
-        <span className="text-[11px] font-bold text-gray-700 mt-0.5 leading-tight text-center">Online<br/>Service</span>
+        <span className="text-[11px] font-bold text-foreground mt-0.5 leading-tight text-center">Online<br/>Service</span>
       </div>
 
       <BottomNav />
@@ -247,12 +248,12 @@ function Withdraw() {
             <DialogTitle className="text-center">Please contact the hiring manager</DialogTitle>
           </DialogHeader>
           <DialogFooter>
-            <button
+            <Button variant="ghost"
               onClick={() => setContactOpen(false)}
-              className="w-full rounded-md bg-sky-400 hover:bg-sky-500 py-2.5 text-sm font-semibold text-white"
+              className="w-full rounded-md bg-primary hover:bg-primary py-2.5 text-sm font-semibold text-primary-foreground"
             >
               OK
-            </button>
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -262,16 +263,16 @@ function Withdraw() {
           <DialogHeader>
             <DialogTitle className="text-center">Confirm your wallet address</DialogTitle>
           </DialogHeader>
-          <p className="text-sm text-gray-600 text-center px-2">
-            Your previous withdrawal was refunded. To confirm your wallet address is correct, please withdraw the minimum amount of <span className="font-bold text-sky-600">$2</span> first. After it's paid, you can withdraw normally.
+          <p className="text-sm text-foreground text-center px-2">
+            Your previous withdrawal was refunded. To confirm your wallet address is correct, please withdraw the minimum amount of <span className="font-bold text-primary">$2</span> first. After it's paid, you can withdraw normally.
           </p>
           <DialogFooter>
-            <button
+            <Button variant="ghost"
               onClick={() => { setAmount(2); setConfirmAddrOpen(false); }}
-              className="w-full rounded-md bg-sky-400 hover:bg-sky-500 py-2.5 text-sm font-semibold text-white"
+              className="w-full rounded-md bg-primary hover:bg-primary py-2.5 text-sm font-semibold text-primary-foreground"
             >
               Use $2
-            </button>
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -287,19 +288,19 @@ function Withdraw() {
               const bal = w === "Commission" ? commissionBal : mainBal;
               const active = walletType === w;
               return (
-                <button
+                <Button variant="ghost"
                   key={w}
                   onClick={() => { setWalletType(w); setWalletPickerOpen(false); }}
                   className={`w-full flex items-center justify-between rounded-lg border px-4 py-3 text-left ${
-                    active ? "border-sky-400 bg-sky-50" : "border-gray-200 bg-white"
+                    active ? "border-primary bg-secondary" : "border-border bg-card"
                   }`}
                 >
-                  <span className="font-semibold text-gray-800">{w} Wallet</span>
-                  <span className="text-sm text-gray-600">{bal.toFixed(2)} USDT</span>
-                </button>
+                  <span className="font-semibold text-foreground">{w} Wallet</span>
+                  <span className="text-sm text-foreground">{bal.toFixed(2)} USDT</span>
+                </Button>
               );
             })}
-            <p className="text-[11px] text-gray-400 text-center pt-1">
+            <p className="text-[11px] text-muted-foreground text-center pt-1">
               One withdrawal per wallet per day
             </p>
           </div>
@@ -316,22 +317,22 @@ function Withdraw() {
               const active = network === n;
               const addr = n === "BEP-20" ? user.walletAddressBep20 : user.walletAddress;
               return (
-                <button
+                <Button variant="ghost"
                   key={n}
                   onClick={() => { setNetwork(n); setNetworkPickerOpen(false); }}
                   className={`w-full flex items-center justify-between rounded-lg border px-4 py-3 text-left ${
-                    active ? "border-sky-400 bg-sky-50" : "border-gray-200 bg-white"
+                    active ? "border-primary bg-secondary" : "border-border bg-card"
                   }`}
                 >
                   <div>
-                    <div className="font-semibold text-gray-800">{n} USDT</div>
-                    <div className="text-[11px] text-gray-500">{n === "BEP-20" ? "Binance Smart Chain" : "TRON"}</div>
+                    <div className="font-semibold text-foreground">{n} USDT</div>
+                    <div className="text-[11px] text-muted-foreground">{n === "BEP-20" ? "Binance Smart Chain" : "TRON"}</div>
                   </div>
-                  <span className="text-[11px] text-gray-500 max-w-[120px] truncate">{addr || "Not set"}</span>
-                </button>
+                  <span className="text-[11px] text-muted-foreground max-w-[120px] truncate">{addr || "Not set"}</span>
+                </Button>
               );
             })}
-            <p className="text-[11px] text-gray-400 text-center pt-1">
+            <p className="text-[11px] text-muted-foreground text-center pt-1">
               Pending withdrawals on either network block new requests.
             </p>
           </div>
