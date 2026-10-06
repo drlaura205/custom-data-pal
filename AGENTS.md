@@ -6,3 +6,6 @@
 - Render hash-routed content behind ClientOnly because URL fragments are unavailable to server rendering; public pages still define their own metadata.
 - Derive completed work from the account's daily counter, not browser storage; refresh the counter before crediting and keep credit requests serialized to avoid stale allowances.
 - Keep machine animation presentation separate from credit confirmation; only successful account credit moves a run to Completed.
+- Use shared PhotoIcons for photo-backed destinations and retain Lucide utility symbols for clear controls; shared dimensional styling keeps the app consistent.
+- Store self-declared personal details in authenticated user metadata, never identity-verification status; this preserves the connected provider without requiring new profile columns.
+- Change login passwords through authenticated auth APIs after verifying the current password; preserve synthetic login emails and never replace them with contact email.
