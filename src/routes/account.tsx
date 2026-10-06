@@ -33,19 +33,6 @@ const TIER_DAYS: Record<string, number> = {
   Intern: 2, C1: 365, C2: 365, C3: 365, C4: 365, C5: 365,
 };
 
-const AVATAR_ICONS = [
-  { bg: "bg-foreground", el: <span className="text-foreground text-2xl">♪</span> }, // TikTok
-  { bg: "bg-primary", el: <span className="text-foreground text-2xl">💬</span> }, // WhatsApp
-  { bg: "bg-gradient-to-tr from-primary via-primary to-primary", el: <span className="text-foreground text-xl">📷</span> }, // Instagram
-  { bg: "bg-foreground", el: <span className="text-primary text-2xl">♫</span> }, // Spotify
-  { bg: "bg-primary", el: <span className="text-foreground text-xl">🛍</span> }, // Shopee
-  { bg: "bg-primary", el: <span className="text-foreground font-black text-xl">f</span> }, // Facebook
-  { bg: "bg-primary", el: <span className="text-foreground text-xl">✈</span> }, // Telegram
-  { bg: "bg-destructive", el: <span className="text-foreground text-xl">▶</span> }, // YouTube
-  { bg: "bg-gradient-to-br from-primary to-primary", el: <span className="h-6 w-6 rounded-full bg-card" /> },
-  { bg: "bg-card", el: <span className="text-primary font-display italic text-3xl">e</span> },
-];
-
 function Account() {
   const { user, logout } = useApp();
   const nav = useNavigate();
@@ -112,8 +99,6 @@ function Account() {
 
   if (!user) return null;
 
-  // Stable per-user random icon
-  const seed = (user.id || user.phone || "x").split("").reduce((a, c) => a + c.charCodeAt(0), 0);
 
   return (
     <div className="space-y-4 px-4 pt-4 pb-6">
@@ -179,7 +164,7 @@ function Account() {
         </div>
       </Section>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid gap-3">
         <Button asChild variant="outline" className="h-14 gap-3"><Link to="/kyc"><IdCard size={30} />KYC</Link></Button>
         <Button asChild variant="outline" className="h-14 gap-3"><Link to="/personal-info"><Lock size={30} />Personal information</Link></Button>
       </div>

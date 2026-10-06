@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { useApp } from "@/context/AppContext";
 import { toast } from "sonner";
 import { QRCodeSVG } from "qrcode.react";
-import { Copy, AlertTriangle, ChevronRight, Camera, ArrowLeft, X } from "lucide-react";
+import { Copy, AlertTriangle, ChevronRight, Camera, ArrowLeft, X } from "@/components/PhotoIcons";
 
 export const Route = createFileRoute("/recharge")({
   head: () => ({ meta: [
