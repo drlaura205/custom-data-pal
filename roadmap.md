@@ -1,3 +1,10 @@
+# Profile and KYC updates
+- [x] Replace profile address shortcuts with Personal information and KYC while preserving address settings.
+- [x] Replace KYC email with identification document type and number.
+- [x] Update earnings labels and verify the changed screens.
+
+Build OK. Isolated browser checks passed the updated shortcuts, preserved withdrawal-address settings, earnings labels, and identification type/number save-readback with no page errors. Signed-out KYC redirects to login. Real employee saving remains unverified with the external identity provider; no real employee data changed.
+
 # Profile and photo icons
 - [x] Introduce dimensional photo icons across employee pages while retaining recognizable controls.
 - [x] Preserve personal information and both address/transaction-password settings; make login password settings functional.
