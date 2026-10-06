@@ -3,7 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const personalDetailsSchema = z.object({
   fullName: z.string().trim().min(2, "Enter your full name").max(80),
-  email: z.string().trim().email("Enter a valid email address").max(255),
+  identificationDocument: z.enum(["National ID", "Passport", "Driver's license", "Residence permit"], { message: "Select your identification document" }),
+  identificationNumber: z.string().trim().min(3, "Enter your identification number").max(50, "Identification number must be 50 characters or fewer").regex(/^[\p{L}\p{N} -]+$/u, "Use only letters, numbers, spaces or hyphens for your identification number"),
   country: z.string().trim().min(2, "Select your country").max(80),
   dateOfBirth: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Enter your date of birth").refine(value => {
     const date = new Date(`${value}T00:00:00Z`);
@@ -18,7 +19,8 @@ export async function loadPersonalDetails() {
   if (!data.user) throw new Error("Please sign in again");
   const metadata = data.user.user_metadata;
   return { details: {
-    fullName: metadata.full_name ?? "", email: metadata.contact_email ?? "",
+    fullName: metadata.full_name ?? "", identificationDocument: metadata.identification_document ?? "",
+    identificationNumber: metadata.identification_number ?? "",
     country: metadata.country ?? "", dateOfBirth: metadata.date_of_birth ?? "",
   } as PersonalDetails, submitted: Boolean(metadata.personal_details_submitted_at) };
 }
@@ -26,7 +28,8 @@ export async function loadPersonalDetails() {
 export async function savePersonalDetails(input: PersonalDetails) {
   const details = personalDetailsSchema.parse(input);
   const { error } = await supabase.auth.updateUser({ data: {
-    full_name: details.fullName, contact_email: details.email,
+    full_name: details.fullName, identification_document: details.identificationDocument,
+    identification_number: details.identificationNumber,
     country: details.country, date_of_birth: details.dateOfBirth,
     personal_details_submitted_at: new Date().toISOString(),
   } });

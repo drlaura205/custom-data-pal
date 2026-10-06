@@ -134,10 +134,10 @@ function Account() {
       {/* Earnings */}
       <Section title="Earnings">
         <div className="grid grid-cols-2 gap-3">
-          <StatBox label="Today" value={earn.today} />
-          <StatBox label="Yesterday" value={earn.yesterday} />
-          <StatBox label="This week" value={earn.week} />
-          <StatBox label="This month" value={earn.month} />
+           <StatBox label="Today's earnings" value={earn.today} />
+           <StatBox label="Yesterday's earnings" value={earn.yesterday} />
+           <StatBox label="This week's earnings" value={earn.week} />
+           <StatBox label="This month's earnings" value={earn.month} />
           <StatBox label="Total revenue" value={user.totalEarnings} />
           <StatBox label="Team commission" value={user.taskRewards * 0.1} />
         </div>
@@ -155,8 +155,8 @@ function Account() {
       <Section title="Security center">
         <div className="grid grid-cols-4 gap-y-5">
           <MenuIcon to="/fund-password" icon={Lock} label={<>Transaction<br/>Password</>} />
-          <MenuIcon to="/wallet-address" icon={ShieldCheck} label={<>TRC20<br/>Address</>} />
-          <MenuIcon to="/wallet-address-bep20" icon={ShieldCheck} label={<>BEP20<br/>Address</>} />
+           <MenuIcon to="/personal-info" icon={IdCard} label={<>Personal<br/>information</>} />
+           <MenuIcon to="/kyc" icon={ShieldCheck} label="KYC" />
            <Button variant="ghost" type="button" onClick={() => setInstallOpen(true)} className="flex h-auto flex-col items-center gap-1.5 p-0 active:scale-95 transition">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent"><Download size={24} /></span>
             <span className="text-center text-[11px] font-medium leading-tight text-foreground">Get the<br/>App</span>

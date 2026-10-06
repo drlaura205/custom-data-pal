@@ -18,7 +18,7 @@ export const Route = createFileRoute("/kyc")({
 
 function Kyc() {
   const nav = useNavigate();
-  const [details, setDetails] = useState<PersonalDetails>({ fullName: "", email: "", country: "", dateOfBirth: "" });
+  const [details, setDetails] = useState<PersonalDetails>({ fullName: "", identificationDocument: "National ID", identificationNumber: "", country: "", dateOfBirth: "" });
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -51,9 +51,11 @@ function Kyc() {
       <div className="mb-6 flex items-center gap-4"><IdCard size={48} /><div><h2 className="font-semibold">Personal information</h2><p className="text-sm text-muted-foreground">{submitted ? "Details saved · Identity not verified" : "Identity not verified"}</p></div></div>
       {loading ? <p role="status">Loading personal details…</p> : loadError ? <p role="alert" className="text-destructive">{loadError}</p> :
         <form onSubmit={submit} className="space-y-5">
-          {([{ key: "fullName", label: "Full name", type: "text", auto: "name", max: 80 }, { key: "email", label: "Email address", type: "email", auto: "email", max: 255 }, { key: "dateOfBirth", label: "Date of birth", type: "date", auto: "bday", max: undefined }] as const).map(field =>
+          {([{ key: "fullName", label: "Full name", type: "text", auto: "name", max: 80 }, { key: "dateOfBirth", label: "Date of birth", type: "date", auto: "bday", max: undefined }] as const).map(field =>
             <label key={field.key} className="block text-sm font-semibold">{field.label}<input required type={field.type} autoComplete={field.auto} maxLength={field.max} value={details[field.key]} onChange={e => setDetails(prev => ({ ...prev, [field.key]: e.target.value }))} className="mt-2 block h-12 w-full rounded-lg border border-input bg-card px-3 font-normal outline-none focus:ring-2 focus:ring-ring" /></label>)}
           <label className="block text-sm font-semibold">Country<select aria-label="Country" required value={details.country} onChange={e => setDetails(prev => ({ ...prev, country: e.target.value }))} className="mt-2 block h-12 w-full rounded-lg border border-input bg-card px-3 font-normal"><option value="">Select country</option>{countryOptions.map(c => <option key={c.code} value={c.name}>{c.name}</option>)}{details.country && !countryOptions.some(c => c.name === details.country) && <option value={details.country}>{details.country}</option>}</select></label>
+          <label className="block text-sm font-semibold">Identification document<select aria-label="Identification document" required value={details.identificationDocument} onChange={e => { const parsed = personalDetailsSchema.shape.identificationDocument.safeParse(e.target.value); if (parsed.success) setDetails(prev => ({ ...prev, identificationDocument: parsed.data })); }} className="mt-2 block h-12 w-full rounded-lg border border-input bg-card px-3 font-normal"><option value="">Select document</option>{["National ID", "Passport", "Driver's license", "Residence permit"].map(document => <option key={document} value={document}>{document}</option>)}</select></label>
+          <label className="block text-sm font-semibold">Identification number<input required type="text" autoComplete="off" maxLength={50} value={details.identificationNumber} onChange={e => setDetails(prev => ({ ...prev, identificationNumber: e.target.value }))} className="mt-2 block h-12 w-full rounded-lg border border-input bg-card px-3 font-normal outline-none focus:ring-2 focus:ring-ring" /></label>
           <Button type="submit" disabled={busy} className="h-12 w-full">{busy ? "Saving…" : "Save personal details"}</Button>
         </form>}
     </div>
