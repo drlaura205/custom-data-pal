@@ -4,3 +4,10 @@
 - [x] Verify home, sign-in, registration, and shared styling without changing account or payment rules.
 
 Visual checks passed for sign-in, registration, home, and Work, including loaded photos and scrolling announcements. Authenticated account/payment checks are unavailable for the external identity provider; no payment rules changed.
+
+# Machine work
+- [x] Cap all levels at three daily runs in the app and keep displayed earnings consistent with per-run rewards.
+- [x] Replace audit tabs with Available and Completed; animate machine work through its one-minute stages.
+- [x] Verify simulated completion handling and daily cap, plus the real public sign-in screen.
+
+Build OK. Isolated browser simulation passed all progress stages, three completions, no fourth run, and failed-credit handling with no page errors. Real credit and atomic cross-device cap verification remain unavailable: the connected external database's complete_task function is not managed by this project, and no authenticated external test session is available. No real balances were changed.

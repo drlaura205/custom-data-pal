@@ -142,3 +142,24 @@
   .home-work-grid a { padding: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .home-marquee { animation-duration: 60s; } }
+
+@keyframes machine-cycle {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+}
+@keyframes machine-spin { to { transform: rotate(360deg); } }
+@keyframes machine-belt {
+  0%, 100% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+}
+.machine-operating { animation: machine-cycle 1.2s ease-in-out infinite; transform-origin: bottom center; }
+.machine-gear { animation: machine-spin 3s linear infinite; }
+.machine-conveyor { animation: machine-belt 1.5s linear infinite; }
+.machine-progress { background: var(--secondary); accent-color: var(--accent); }
+.machine-progress::-webkit-progress-bar { background: var(--secondary); }
+.machine-progress::-webkit-progress-value { background: var(--accent); transition: width 1s linear; }
+.machine-progress::-moz-progress-bar { background: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .machine-operating, .machine-gear, .machine-conveyor { animation: none; }
+  .machine-progress::-webkit-progress-value { transition: none; }
+}
