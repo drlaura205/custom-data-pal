@@ -4,6 +4,7 @@
 - Keep home slideshow imagery local to its presentation component; equipment catalog and account behavior remain independent of promotional images.
 - Derive employee home task and earnings figures from AppContext; never replace them with sample balances or totals.
 - Apply the shared brand through semantic global tokens; retain legacy auth identifiers and support destinations so rebranding cannot break existing accounts or links.
+- Keep decorative background motion in a shared non-interactive backdrop outside page entrances; animate content separately so fixed navigation and support stay anchored.
 - Render hash-routed content behind ClientOnly because URL fragments are unavailable to server rendering; public pages still define their own metadata.
 - Derive completed work from the account's daily counter, not browser storage; refresh the counter before crediting and keep credit requests serialized to avoid stale allowances.
 - Keep machine animation presentation separate from credit confirmation; only successful account credit moves a run to Completed.

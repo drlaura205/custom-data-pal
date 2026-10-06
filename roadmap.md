@@ -1,3 +1,10 @@
+# Mint and rose breeze
+- [x] Apply selected palette and fonts without rearranging employee screens.
+- [x] Add shared floating strands and reduced-motion-safe page entrances.
+- [x] Verify public navigation, visuals, support controls and current app health.
+
+Public login-to-registration navigation passed; Sora/Manrope, three animated strand groups, reachable support, no horizontal overflow, and reduced-motion disabling were confirmed. Screenshots reviewed; no runtime errors and build OK. Authenticated home viewing remains unverified without an external employee session; account and payment behavior was unchanged.
+
 # Profile and KYC updates
 - [x] Replace profile address shortcuts with Personal information and KYC while preserving address settings.
 - [x] Replace KYC email with identification document type and number.

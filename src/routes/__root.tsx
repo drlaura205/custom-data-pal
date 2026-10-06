@@ -3,6 +3,7 @@ import { Toaster } from "sonner";
 import { AppProvider } from "@/context/AppContext";
 import { AdminProvider } from "@/context/AdminContext";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { AppBackdrop } from "@/components/AppBackdrop";
 
 import appCss from "../styles.css?url";
 
@@ -33,7 +34,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#163D30" },
+      { name: "theme-color", content: "#EDF7F1" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { name: "apple-mobile-web-app-title", content: "Valnix" },
@@ -51,7 +52,7 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "icon", type: "image/png", sizes: "192x192", href: "/app-icon-192.png" },
@@ -81,7 +82,8 @@ function RootComponent() {
     <LanguageProvider>
       <AppProvider>
         <AdminProvider>
-          <ClientOnly fallback={null}><Outlet /></ClientOnly>
+          <AppBackdrop />
+          <div className="app-route"><ClientOnly fallback={null}><Outlet /></ClientOnly></div>
           <Toaster position="top-center" richColors />
         </AdminProvider>
       </AppProvider>
