@@ -207,7 +207,7 @@ function Job() {
   const listLimit = dailyLimit;
   const machine = MACHINES[user.tier];
   const visible = Array.from({ length: listLimit }, (_, i) => ({
-    t: { name: machine.duties[i % machine.duties.length], short: `Run ${i + 1} · +$${tierInfo.rewardPerTask.toFixed(2)}`, downloads: 0, icon: <div className={`${ICON_BASE} bg-secondary`}>{machine.emoji}</div> },
+    t: { name: machine.duties[i % machine.duties.length], short: `Run ${i + 1} · +$${tierInfo.rewardPerTask.toFixed(2)}`, downloads: 0, icon: <img src={machine.image} alt={machine.name} className="h-full w-full bg-card object-contain p-1" /> },
     i,
   }))
     .filter(({ i }) => {
@@ -230,7 +230,7 @@ function Job() {
       {/* Machine */}
       <div className="m-4 rounded-2xl border border-border bg-card p-4 shadow-sm">
         <div className="flex items-center gap-3">
-          <span className="text-5xl">{machine.emoji}</span>
+          <img src={machine.image} alt={machine.name} className="h-20 w-20 object-contain" />
           <div>
             <p className="text-xs text-muted-foreground">Your machine · Level {user.tier}</p>
             <p className="text-lg font-black text-foreground">{machine.name}</p>
