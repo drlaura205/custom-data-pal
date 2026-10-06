@@ -4,7 +4,7 @@ import { AuthGate } from "@/components/AuthGate";
 import { CompanyPhotoSlider } from "@/components/CompanyPhotoSlider";
 import { LiveMembershipList } from "@/components/LiveMembershipList";
 import { TIERS, useApp } from "@/context/AppContext";
-import { Building2, Wallet, Banknote, Users, Bell, Headphones, ArrowUpRight, ChevronRight, ListChecks, Play, CircleDollarSign } from "lucide-react";
+import { Building2, Wallet, Banknote, Users, Bell, Headphones, ArrowUpRight, ChevronRight, ListChecks, Play, CircleDollarSign } from "@/components/PhotoIcons";
 import logo from "@/assets/valnix-logo.svg";
 import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";

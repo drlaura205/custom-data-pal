@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { MobileShell } from "@/components/MobileShell";
 import { AuthGate } from "@/components/AuthGate";
-import { Bot, Zap, TrendingUp, Activity } from "lucide-react";
+import { Bot, Zap, TrendingUp, Activity } from "@/components/PhotoIcons";
 
 export const Route = createFileRoute("/robot")({
   head: () => ({ meta: [

@@ -1,4 +1,4 @@
-import { Check, Clock, Loader2, Wallet, XCircle } from "lucide-react";
+import { Check, Clock, Loader2, Wallet, XCircle } from "@/components/PhotoIcons";
 
 export type WStatus = "Pending" | "Processing" | "Paid" | "Rejected";
 
