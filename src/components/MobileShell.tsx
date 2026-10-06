@@ -4,8 +4,8 @@ import { ServiceMascot } from "./ServiceMascot";
 
 export function MobileShell({ children, hideNav, homeStyle = false }: { children: ReactNode; hideNav?: boolean; homeStyle?: boolean }) {
   return (
-    <div className={`mx-auto min-h-screen w-full max-w-md pb-24 ${homeStyle ? "employee-home" : "bg-app-gradient"}`}>
-      {children}
+    <div className={`mx-auto min-h-screen w-full max-w-md pb-24 ${homeStyle ? "employee-home" : "bg-transparent"}`}>
+      <div className="page-open">{children}</div>
       {!hideNav && !homeStyle && <ServiceMascot />}
       {!hideNav && <BottomNav homeStyle={homeStyle} />}
     </div>

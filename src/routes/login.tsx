@@ -63,11 +63,11 @@ function Login() {
   };
 
   return (
-    <div className="valnix-auth relative mx-auto min-h-screen w-full max-w-md overflow-hidden bg-background">
+    <div className="valnix-auth relative mx-auto min-h-screen w-full max-w-md overflow-hidden">
       
       
 
-      <div className="relative z-10 flex min-h-screen flex-col px-6 pt-4 pb-10">
+      <div className="page-open relative z-10 flex min-h-screen flex-col px-6 pt-4 pb-10">
         <div className="flex items-center justify-between">
           <Button variant="ghost" onClick={() => history.back()} className="p-2 -ml-2 text-foreground/80">
             <ChevronLeft size={26} />
