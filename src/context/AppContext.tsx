@@ -1,9 +1,10 @@
-import { createContext, useContext, useEffect, useState, ReactNode, useCallback } from "react";
+import { createContext, useContext, useEffect, useState, useRef, ReactNode, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { Session } from "@supabase/supabase-js";
 
 
 export type Tier = "Intern" | "C1" | "C2" | "C3" | "C4" | "C5";
+export const DAILY_WORK_LIMIT = 3;
 
 export interface TierInfo {
   name: Tier;
@@ -19,10 +20,10 @@ export interface TierInfo {
 export const TIERS: TierInfo[] = [
   { name: "Intern", price: 0, tasksPerDay: "3", rewardPerTask: 0.4, dailyIncome: 1.2, durationDays: 2, color: "from-primary to-primary" },
   { name: "C1", price: 40, tasksPerDay: "3", rewardPerTask: 0.4, dailyIncome: 1.2, durationDays: 365, color: "from-primary to-primary" },
-  { name: "C2", price: 75, tasksPerDay: "5", rewardPerTask: 0.5, dailyIncome: 2.5, durationDays: 365, color: "from-primary to-primary" },
-  { name: "C3", price: 120, tasksPerDay: "5", rewardPerTask: 0.8, dailyIncome: 4, durationDays: 365, color: "from-primary to-primary" },
-  { name: "C4", price: 250, tasksPerDay: "5", rewardPerTask: 1.6, dailyIncome: 8, durationDays: 365, color: "from-primary to-primary" },
-  { name: "C5", price: 500, tasksPerDay: "5", rewardPerTask: 3.2, dailyIncome: 16, durationDays: 365, color: "from-primary to-primary" },
+  { name: "C2", price: 75, tasksPerDay: "3", rewardPerTask: 0.5, dailyIncome: 1.5, durationDays: 365, color: "from-primary to-primary" },
+  { name: "C3", price: 120, tasksPerDay: "3", rewardPerTask: 0.8, dailyIncome: 2.4, durationDays: 365, color: "from-primary to-primary" },
+  { name: "C4", price: 250, tasksPerDay: "3", rewardPerTask: 1.6, dailyIncome: 4.8, durationDays: 365, color: "from-primary to-primary" },
+  { name: "C5", price: 500, tasksPerDay: "3", rewardPerTask: 3.2, dailyIncome: 9.6, durationDays: 365, color: "from-primary to-primary" },
 ];
 
 // UI shape kept compatible with existing pages
@@ -99,6 +100,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const creditInFlight = useRef(false);
 
   const loadProfile = useCallback(async (uid: string) => {
     const { data, error } = await supabase.from("profiles").select("*").eq("id", uid).maybeSingle();
@@ -196,10 +198,28 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
   const completeTask: AppState["completeTask"] = async (reward) => {
-    const { error } = await supabase.rpc("complete_task", { _reward: reward });
-    if (error) return { ok: false, msg: error.message };
-    await refresh();
-    return { ok: true, msg: `+$${reward.toFixed(2)} earned` };
+    if (!user) return { ok: false, msg: "Not logged in" };
+    if (creditInFlight.current) return { ok: false, msg: "Your work is still being credited." };
+    creditInFlight.current = true;
+    try {
+      const { data: profile, error: profileError } = await supabase.from("profiles")
+        .select("tasks_completed_today, last_task_date, tier").eq("id", user.id).maybeSingle();
+      if (profileError) return { ok: false, msg: profileError.message };
+      if (!profile) return { ok: false, msg: "Profile not found" };
+      const today = new Date().toISOString().slice(0, 10);
+      const done = profile.last_task_date === today ? Number(profile.tasks_completed_today || 0) : 0;
+      if (done >= DAILY_WORK_LIMIT) return { ok: false, msg: "All three daily runs are complete. Come back tomorrow." };
+      const info = TIERS.find((tier) => tier.name === profile.tier);
+      if (!info) return { ok: false, msg: "Machine level not found" };
+      const { error } = await supabase.rpc("complete_task", { _reward: info.rewardPerTask });
+      if (error) return { ok: false, msg: error.message };
+      await refresh();
+      return { ok: true, msg: `+$${info.rewardPerTask.toFixed(2)} earned` };
+    } catch {
+      return { ok: false, msg: "Could not confirm credit. Refresh your account before trying again." };
+    } finally {
+      creditInFlight.current = false;
+    }
   };
 
   const withdraw: AppState["withdraw"] = async (amount, fundPwd, walletType = "Main", network = "TRC-20") => {
