@@ -1,3 +1,8 @@
+# Mint and rose breeze
+- [ ] Apply selected palette and fonts without rearranging employee screens.
+- [ ] Add shared floating strands and reduced-motion-safe page entrances.
+- [ ] Verify public navigation, visuals, support controls and current app health.
+
 # Profile and KYC updates
 - [x] Replace profile address shortcuts with Personal information and KYC while preserving address settings.
 - [x] Replace KYC email with identification document type and number.
