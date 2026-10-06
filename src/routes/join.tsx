@@ -4,7 +4,7 @@ import { MobileShell } from "@/components/MobileShell";
 import { AuthGate } from "@/components/AuthGate";
 import { TIERS, useApp, type Tier } from "@/context/AppContext";
 import { toast } from "sonner";
-import { Gem } from "lucide-react";
+import { MACHINES } from "@/lib/machines";
 
 export const Route = createFileRoute("/join")({
   head: () => ({ meta: [
@@ -58,9 +58,10 @@ function Join() {
             )}
 
             <div className="relative flex gap-4">
-              <div className="flex w-24 flex-col items-center">
-                <Gem size={44} className="text-primary drop-shadow" strokeWidth={1.5} />
-                <p className="mt-2 text-base font-black text-foreground">{t.name}</p>
+              <div className="flex w-24 flex-col items-center text-center">
+                <span className="text-4xl drop-shadow">{MACHINES[t.name].emoji}</span>
+                <p className="mt-1 text-sm font-black leading-tight text-foreground">{MACHINES[t.name].name}</p>
+                <p className="text-[10px] font-bold text-muted-foreground">Level {t.name}</p>
                 {t.name === "Intern" && (
                   <p className="text-[10px] font-bold text-primary">FREE</p>
                 )}
@@ -91,7 +92,7 @@ function Join() {
                       : "bg-gradient-to-r from-primary to-primary"
                   }`}
                 >
-                  {locked ? "Locked" : "Join now"}
+                  {locked ? "Locked" : "Buy machine"}
                 </Button>
               )}
             </div>
