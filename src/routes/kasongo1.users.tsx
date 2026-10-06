@@ -8,6 +8,15 @@ import { useServerFn } from "@tanstack/react-start";
 import { adminResetUserPassword } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/kasongo1/users")({
+  head: () => ({ meta: [
+    { title: "GIC | User Management" },
+    { name: "description", content: "GIC user management: manage your employee platform." },
+    { property: "og:title", content: "GIC | User Management" },
+    { property: "og:description", content: "GIC user management: manage your employee platform." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (<AdminGate><UsersPage /></AdminGate>),
 });
 

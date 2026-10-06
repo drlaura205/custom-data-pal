@@ -8,6 +8,15 @@ import { ChevronLeft } from "lucide-react";
 import { isTaskDayOpen, taskDaysLabel } from "@/lib/withdrawWindow";
 
 export const Route = createFileRoute("/job")({
+  head: () => ({ meta: [
+    { title: "GIC | Task Area" },
+    { name: "description", content: "GIC task area: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | Task Area" },
+    { property: "og:description", content: "GIC task area: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (
     <AuthGate>
       <MobileShell><Job /></MobileShell>

@@ -4,6 +4,15 @@ import { AuthGate } from "@/components/AuthGate";
 import { useApp } from "@/context/AppContext";
 
 export const Route = createFileRoute("/personal-info")({
+  head: () => ({ meta: [
+    { title: "GIC | Personal Information" },
+    { name: "description", content: "GIC personal information: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | Personal Information" },
+    { property: "og:description", content: "GIC personal information: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (<AuthGate><PersonalInfo /></AuthGate>),
 });
 

@@ -6,6 +6,15 @@ import { useApp } from "@/context/AppContext";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/wallet-address-bep20")({
+  head: () => ({ meta: [
+    { title: "GIC | BEP-20 Wallet Address" },
+    { name: "description", content: "GIC bep-20 wallet address: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | BEP-20 Wallet Address" },
+    { property: "og:description", content: "GIC bep-20 wallet address: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (<AuthGate><WalletAddressBep20 /></AuthGate>),
 });
 

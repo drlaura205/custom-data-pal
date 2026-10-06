@@ -8,6 +8,10 @@ export const Route = createFileRoute("/company-profile")({
     meta: [
       { title: "Company Profile — GIC" },
       { name: "description", content: "GIC — a Spain-based global investment and technology company." },
+      { property: "og:title", content: "Company Profile — GIC" },
+      { property: "og:description", content: "GIC company profile and worldwide regional branches." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: () => (

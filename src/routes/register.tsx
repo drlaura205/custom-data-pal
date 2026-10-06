@@ -10,7 +10,16 @@ import { ChevronLeft, Smartphone, Lock, ShieldCheck, Heart, Headphones } from "l
 import bg from "@/assets/asm-login-bg.jpg";
 import logo from "@/assets/gic-logo.png";
 
-export const Route = createFileRoute("/register")({ component: Register });
+export const Route = createFileRoute("/register")({
+  head: () => ({ meta: [
+    { title: "GIC | Registration" },
+    { name: "description", content: "GIC registration: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | Registration" },
+    { property: "og:description", content: "GIC registration: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+  component: Register });
 
 function Register() {
   const { register, login } = useApp();

@@ -48,8 +48,6 @@ export const Route = createRootRoute({
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "your online partner" },
       { name: "twitter:description", content: "Improve your income through tasks, AI trading and team referrals on the GIC platform." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/eb690e98-3317-4125-8940-f61ac796ffe8/id-preview-f92f5b96--8a8972df-2ea7-49db-a5dd-0bc6dd01cf82.lovable.app-1780939597087.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/eb690e98-3317-4125-8940-f61ac796ffe8/id-preview-f92f5b96--8a8972df-2ea7-49db-a5dd-0bc6dd01cf82.lovable.app-1780939597087.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

@@ -9,10 +9,10 @@ const items = [
   { to: "/account", label: "My", icon: User },
 ] as const;
 
-export function BottomNav() {
+export function BottomNav({ homeStyle = false }: { homeStyle?: boolean }) {
   const loc = useLocation();
   return (
-    <nav className="fixed bottom-0 left-1/2 z-40 w-full max-w-md -translate-x-1/2 border-t border-border bg-card/95 backdrop-blur-md shadow-card">
+    <nav className={`fixed bottom-0 left-1/2 z-40 w-full max-w-md -translate-x-1/2 border-t border-border bg-card/95 backdrop-blur-md shadow-card ${homeStyle ? "home-bottom-nav" : ""}`}>
       <ul className="grid grid-cols-5">
         {items.map(({ to, label, icon: Icon }) => {
           const active = loc.pathname === to;
@@ -24,12 +24,12 @@ export function BottomNav() {
               >
                 <Icon
                   size={22}
-                  className={active ? "text-teal-500" : "text-muted-foreground"}
+                  className={active ? "text-primary" : "text-muted-foreground"}
                   strokeWidth={active ? 2.5 : 2}
                 />
                 <span
                   className={`text-[11px] font-medium ${
-                    active ? "text-teal-500" : "text-muted-foreground"
+                    active ? "text-primary" : "text-muted-foreground"
                   }`}
                 >
                   {label}

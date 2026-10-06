@@ -4,7 +4,16 @@ import { ShieldCheck } from "lucide-react";
 import { useAdmin } from "@/context/AdminContext";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/kasongo1/login")({ component: AdminLogin });
+export const Route = createFileRoute("/kasongo1/login")({
+  head: () => ({ meta: [
+    { title: "GIC | Admin Sign In" },
+    { name: "description", content: "GIC admin sign in: manage your employee platform." },
+    { property: "og:title", content: "GIC | Admin Sign In" },
+    { property: "og:description", content: "GIC admin sign in: manage your employee platform." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+  component: AdminLogin });
 
 function AdminLogin() {
   const { login } = useAdmin();

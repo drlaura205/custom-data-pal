@@ -6,6 +6,15 @@ import { useAdmin } from "@/context/AdminContext";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/kasongo1/withdrawals")({
+  head: () => ({ meta: [
+    { title: "GIC | Withdrawal Requests" },
+    { name: "description", content: "GIC withdrawal requests: manage your employee platform." },
+    { property: "og:title", content: "GIC | Withdrawal Requests" },
+    { property: "og:description", content: "GIC withdrawal requests: manage your employee platform." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (<AdminGate><Withdrawals /></AdminGate>),
 });
 

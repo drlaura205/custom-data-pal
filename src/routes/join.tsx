@@ -6,6 +6,15 @@ import { toast } from "sonner";
 import { Gem } from "lucide-react";
 
 export const Route = createFileRoute("/join")({
+  head: () => ({ meta: [
+    { title: "GIC | Membership Packages" },
+    { name: "description", content: "GIC membership packages: access your employee account, tasks and earnings." },
+    { property: "og:title", content: "GIC | Membership Packages" },
+    { property: "og:description", content: "GIC membership packages: access your employee account, tasks and earnings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
+ 
   component: () => (
     <AuthGate>
       <MobileShell><Join /></MobileShell>
