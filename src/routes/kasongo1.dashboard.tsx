@@ -5,10 +5,10 @@ import { useAdmin } from "@/context/AdminContext";
 
 export const Route = createFileRoute("/kasongo1/dashboard")({
   head: () => ({ meta: [
-    { title: "GIC | Admin Dashboard" },
-    { name: "description", content: "GIC admin dashboard: manage your employee platform." },
-    { property: "og:title", content: "GIC | Admin Dashboard" },
-    { property: "og:description", content: "GIC admin dashboard: manage your employee platform." },
+    { title: "Valnix | Admin Dashboard" },
+    { name: "description", content: "Valnix admin dashboard: manage your employee platform." },
+    { property: "og:title", content: "Valnix | Admin Dashboard" },
+    { property: "og:description", content: "Valnix admin dashboard: manage your employee platform." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -24,10 +24,10 @@ function Dashboard() {
   const pending = deposits.filter((d) => d.status === "Pending").length + withdrawals.filter((w) => w.status === "Pending").length;
 
   const cards = [
-    { label: "Total Members", value: users.length.toString(), icon: Users, accent: "from-cyan-500/20 to-cyan-500/5", iconClr: "text-cyan-400" },
-    { label: "Active Investments", value: `$${activeInvest.toLocaleString()}`, icon: TrendingUp, accent: "from-emerald-500/20 to-emerald-500/5", iconClr: "text-emerald-400" },
-    { label: "System Balance (USDT)", value: `$${sysBal.toFixed(2)}`, icon: Wallet, accent: "from-blue-500/20 to-blue-500/5", iconClr: "text-blue-400" },
-    { label: "Pending Requests", value: pending.toString(), icon: AlertCircle, accent: "from-red-500/30 to-red-500/5", iconClr: "text-red-400", danger: pending > 0 },
+    { label: "Total Members", value: users.length.toString(), icon: Users, accent: "from-primary/20 to-primary/5", iconClr: "text-primary" },
+    { label: "Active Investments", value: `$${activeInvest.toLocaleString()}`, icon: TrendingUp, accent: "from-primary/20 to-primary/5", iconClr: "text-primary" },
+    { label: "System Balance (USDT)", value: `$${sysBal.toFixed(2)}`, icon: Wallet, accent: "from-primary/20 to-primary/5", iconClr: "text-primary" },
+    { label: "Pending Requests", value: pending.toString(), icon: AlertCircle, accent: "from-primary/30 to-primary/5", iconClr: "text-destructive", danger: pending > 0 },
   ];
 
   const recent = [...deposits.slice(0, 3).map((d) => ({ ...d, type: "Deposit" as const })), ...withdrawals.slice(0, 3).map((w) => ({ ...w, type: "Withdrawal" as const }))]
@@ -36,26 +36,26 @@ function Dashboard() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-bold text-slate-100">Dashboard</h1>
-        <p className="text-sm text-slate-400 mt-1">Real-time platform metrics & activity</p>
+        <h1 className="text-2xl font-bold text-muted-foreground">Dashboard</h1>
+        <p className="text-sm text-muted-foreground mt-1">Real-time platform metrics & activity</p>
       </header>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {cards.map((c) => (
-          <div key={c.label} className={`relative rounded-2xl border border-slate-800 bg-gradient-to-br ${c.accent} p-5 overflow-hidden`}>
-            {c.danger && <span className="absolute top-3 right-3 h-2 w-2 rounded-full bg-red-500 animate-pulse" />}
+          <div key={c.label} className={`relative rounded-2xl border border-border bg-gradient-to-br ${c.accent} p-5 overflow-hidden`}>
+            {c.danger && <span className="absolute top-3 right-3 h-2 w-2 rounded-full bg-destructive animate-pulse" />}
             <c.icon className={c.iconClr} size={20} />
-            <p className="mt-3 text-xs uppercase tracking-wider text-slate-400">{c.label}</p>
-            <p className="mt-1 text-2xl font-black text-slate-100">{c.value}</p>
+            <p className="mt-3 text-xs uppercase tracking-normal text-muted-foreground">{c.label}</p>
+            <p className="mt-1 text-2xl font-black text-muted-foreground">{c.value}</p>
           </div>
         ))}
       </div>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
-        <h2 className="text-sm font-bold text-slate-200 mb-4">Recent Activity</h2>
+      <div className="rounded-2xl border border-border bg-secondary/60 p-5">
+        <h2 className="text-sm font-bold text-muted-foreground mb-4">Recent Activity</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-xs uppercase text-slate-500 border-b border-slate-800">
+            <thead className="text-xs uppercase text-muted-foreground border-b border-border">
               <tr>
                 <th className="text-left py-2 px-2">Type</th>
                 <th className="text-left py-2 px-2">User</th>
@@ -66,11 +66,11 @@ function Dashboard() {
             </thead>
             <tbody>
               {recent.map((r) => (
-                <tr key={`${r.type}-${r.id}`} className="border-b border-slate-800/60">
-                  <td className="py-2.5 px-2"><span className={`text-xs px-2 py-0.5 rounded-md ${r.type === "Deposit" ? "bg-emerald-500/15 text-emerald-300" : "bg-amber-500/15 text-amber-300"}`}>{r.type}</span></td>
+                <tr key={`${r.type}-${r.id}`} className="border-b border-border/60">
+                  <td className="py-2.5 px-2"><span className={`text-xs px-2 py-0.5 rounded-md ${r.type === "Deposit" ? "bg-primary/15 text-primary" : "bg-primary/15 text-primary"}`}>{r.type}</span></td>
                   <td className="py-2.5 px-2 font-mono text-xs">{r.userId}</td>
                   <td className="py-2.5 px-2 font-semibold">${r.amount}</td>
-                  <td className="py-2.5 px-2 text-slate-400 text-xs">{r.date}</td>
+                  <td className="py-2.5 px-2 text-muted-foreground text-xs">{r.date}</td>
                   <td className="py-2.5 px-2"><StatusBadge status={r.status} /></td>
                 </tr>
               ))}
@@ -84,10 +84,10 @@ function Dashboard() {
 
 function StatusBadge({ status }: { status: string }) {
   const map: Record<string, string> = {
-    Pending: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-    Approved: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-    Paid: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-    Rejected: "bg-red-500/15 text-red-300 border-red-500/30",
+    Pending: "bg-primary/15 text-primary border-primary/30",
+    Approved: "bg-primary/15 text-primary border-primary/30",
+    Paid: "bg-primary/15 text-primary border-primary/30",
+    Rejected: "bg-destructive/15 text-destructive border-destructive/30",
   };
-  return <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${map[status] || ""}`}>{status}</span>;
+  return <span className={`text-[10px] font-bold uppercase tracking-normal px-2 py-0.5 rounded border ${map[status] || ""}`}>{status}</span>;
 }

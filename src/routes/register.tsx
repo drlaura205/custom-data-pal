@@ -1,5 +1,6 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useApp } from "@/context/AppContext";
 import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
@@ -7,15 +8,14 @@ import { checkInviteCode } from "@/lib/invite.functions";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { ChevronLeft, Smartphone, Lock, ShieldCheck, Heart, Headphones } from "lucide-react";
-import bg from "@/assets/asm-login-bg.jpg";
-import logo from "@/assets/gic-logo.png";
+import logo from "@/assets/valnix-logo.svg";
 
 export const Route = createFileRoute("/register")({
   head: () => ({ meta: [
-    { title: "GIC | Registration" },
-    { name: "description", content: "GIC registration: access your employee account, tasks and earnings." },
-    { property: "og:title", content: "GIC | Registration" },
-    { property: "og:description", content: "GIC registration: access your employee account, tasks and earnings." },
+    { title: "Valnix | Registration" },
+    { name: "description", content: "Valnix registration: access your employee account, work items and earnings." },
+    { property: "og:title", content: "Valnix | Registration" },
+    { property: "og:description", content: "Valnix registration: access your employee account, work items and earnings." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -86,7 +86,8 @@ function Register() {
     { code: "+64", name: "New Zealand", flag: "🇳🇿" },
   ];
 
-  const captcha = useMemo(() => String(Math.floor(1000 + Math.random() * 9000)), []);
+  const [captcha, setCaptcha] = useState("");
+  useEffect(() => { setCaptcha(String(Math.floor(1000 + Math.random() * 9000))); }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -122,23 +123,23 @@ function Register() {
   };
 
   return (
-    <div className="relative mx-auto min-h-screen w-full max-w-md overflow-hidden">
-      <img src={bg} alt="" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-b from-sky-400/30 via-sky-400/20 to-sky-500/40" />
+    <div className="valnix-auth relative mx-auto min-h-screen w-full max-w-md overflow-hidden bg-background">
+      
+      
 
       <div className="relative z-10 flex min-h-screen flex-col px-6 pt-4 pb-10">
         <div className="flex items-center justify-between">
-          <Link to="/login" className="p-2 -ml-2 text-slate-800/80">
+          <Link to="/login" className="p-2 -ml-2 text-foreground/80">
             <ChevronLeft size={26} />
           </Link>
           <LanguageMenu />
         </div>
 
-        <img src={logo} alt="GIC" className="mt-6 mx-auto h-20 object-contain" />
+        <div className="mt-10 flex flex-col items-center text-center"><img src={logo} alt="" className="h-16 w-16" /><h1 className="mt-4 text-4xl font-semibold text-foreground">Valnix</h1><p className="mt-2 text-sm text-muted-foreground">Partner Ecosystem</p></div>
 
         <form onSubmit={submit} className="mt-10 space-y-3">
-          <div className="flex items-center gap-2 rounded-full bg-white px-3 py-2 shadow-sm">
-            <Smartphone size={20} className="text-sky-500 ml-2" />
+          <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 shadow-sm">
+            <Smartphone size={20} className="text-primary ml-2" />
             <Select value={dialCode} onValueChange={setDialCode}>
               <SelectTrigger className="w-[110px] h-10 border-0 shadow-none focus:ring-0 bg-transparent px-2">
                 <SelectValue />
@@ -151,51 +152,51 @@ function Register() {
                 ))}
               </SelectContent>
             </Select>
-            <span className="h-4 w-px bg-slate-200" />
+            <span className="h-4 w-px bg-secondary" />
             <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={t("phone_ph")}
-              className="w-full bg-transparent text-base outline-none placeholder:text-slate-500 py-2" />
+              className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground py-2" />
           </div>
 
-          <div className="flex items-center gap-3 rounded-full bg-white px-5 py-4 shadow-sm">
-            <Lock size={20} className="text-slate-700" />
+          <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
+            <Lock size={20} className="text-foreground" />
             <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("password_ph")}
-              className="w-full bg-transparent text-base outline-none placeholder:text-slate-500" />
+              className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
           </div>
 
-          <div className="flex items-center gap-3 rounded-full bg-white px-5 py-4 shadow-sm">
-            <Lock size={20} className="text-slate-700" />
+          <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
+            <Lock size={20} className="text-foreground" />
             <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={t("confirm_ph")}
-              className="w-full bg-transparent text-base outline-none placeholder:text-slate-500" />
+              className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
           </div>
 
-          <div className="flex items-center gap-3 rounded-full bg-white px-5 py-4 shadow-sm">
-            <ShieldCheck size={20} className="text-sky-500" />
+          <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
+            <ShieldCheck size={20} className="text-primary" />
             <input value={verify} onChange={(e) => setVerify(e.target.value)} placeholder={t("captcha_ph")}
-              className="w-full bg-transparent text-base outline-none placeholder:text-slate-500" />
-            <span className="text-slate-700 font-medium tracking-widest">{captcha}</span>
+              className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
+            <span className="text-foreground font-medium tracking-normal">{captcha}</span>
           </div>
 
-          <div className="flex items-center gap-3 rounded-full bg-white px-5 py-4 shadow-sm">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-rose-100">
-              <Heart size={14} className="text-rose-400 fill-rose-400" />
+          <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-secondary">
+              <Heart size={14} className="text-destructive fill-primary" />
             </span>
             <input value={code} onChange={(e) => setCode(e.target.value)} placeholder={t("invite_ph")}
-              className="w-full bg-transparent text-base outline-none placeholder:text-slate-500" />
+              className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
           </div>
 
-          <button type="submit" disabled={busy}
-            className="mt-4 w-full rounded-full bg-sky-400 py-4 text-lg font-medium text-white shadow-md active:scale-[0.99] transition disabled:opacity-60">
+          <Button type="submit" disabled={busy}
+            className="mt-4 w-full rounded-lg bg-primary py-4 text-lg font-medium text-primary-foreground shadow-md active:scale-[0.99] transition disabled:opacity-60">
             {busy ? t("creating") : t("register_now")}
-          </button>
+          </Button>
 
-          <button type="button"
-            className="w-full rounded-full bg-white py-4 text-lg font-medium text-slate-800 shadow-md">
+          <Button variant="ghost" type="button"
+            className="w-full rounded-lg border border-border bg-card py-4 text-lg font-medium text-foreground shadow-md">
             {t("download_app")}
-          </button>
+          </Button>
 
-          <p className="pt-2 text-sm text-white">
+          <p className="pt-2 text-sm text-muted-foreground">
             {t("have_account")}{" "}
-            <Link to="/login" className="text-blue-700 font-medium">{t("login")}</Link>
+            <Link to="/login" className="text-primary font-medium">{t("login")}</Link>
           </p>
         </form>
 
@@ -208,10 +209,10 @@ function Register() {
         rel="noopener noreferrer"
         className="fixed bottom-6 right-4 z-20 flex flex-col items-center"
       >
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-500 shadow-lg">
-          <Headphones className="text-white" size={26} />
+        <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-primary shadow-lg">
+          <Headphones className="text-primary-foreground" size={26} />
         </div>
-        <span className="mt-1 text-xs font-bold text-slate-900 leading-tight text-center">Online<br />Service</span>
+        <span className="mt-1 text-xs font-bold text-foreground leading-tight text-center">Online<br />Service</span>
       </a>
     </div>
   );

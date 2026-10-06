@@ -69,7 +69,7 @@ export function LiveMembershipList() {
 
   return (
     <div className="mt-6">
-      <h2 className="text-3xl font-black text-slate-900">Membership list</h2>
+      <h2 className="text-3xl font-black text-foreground">Membership list</h2>
       <ul className="mt-3 space-y-4">
         {items.map((m) => (
           <li
@@ -80,17 +80,17 @@ export function LiveMembershipList() {
               src={m.avatar}
               alt=""
               loading="lazy"
-              className="h-12 w-12 rounded-full object-cover ring-2 ring-white shadow"
+              className="h-12 w-12 rounded-full object-cover ring-2 ring-border shadow"
             />
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-slate-800">
+              <p className="text-sm font-semibold text-foreground">
                 Congratulations ****{m.id}
               </p>
-              <p className="text-xs text-sky-500">
-                Complete {m.tasks} task today
+              <p className="text-xs text-primary">
+                Complete {m.tasks} work items today
               </p>
             </div>
-            <span className="text-base font-black text-sky-500">
+            <span className="text-base font-black text-primary">
               {m.usdt}USDT
             </span>
           </li>

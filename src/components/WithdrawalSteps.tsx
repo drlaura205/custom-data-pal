@@ -24,7 +24,7 @@ export function WithdrawalSteps({
 }) {
   if (status === "Rejected") {
     return (
-      <div className="flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-emerald-600">
+      <div className="flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-primary">
         <Check size={16} />
         <span className="text-sm font-semibold">Refund</span>
       </div>
@@ -44,14 +44,14 @@ export function WithdrawalSteps({
             <div className="flex flex-col items-center">
               <div
                 className={`flex ${compact ? "h-6 w-6" : "h-8 w-8"} items-center justify-center rounded-full transition-all
-                  ${done ? "bg-emerald-500 text-white" : active ? "bg-sky-500 text-white shadow-md scale-110" : "bg-slate-200 text-slate-400"}
+                  ${done ? "bg-primary text-primary-foreground" : active ? "bg-primary text-primary-foreground shadow-md scale-110" : "bg-secondary text-muted-foreground"}
                 `}
               >
                 <Icon size={compact ? 12 : 14} className={active && i === 1 ? "animate-spin" : ""} />
               </div>
               <span
                 className={`mt-1 ${compact ? "text-[10px]" : "text-[11px]"} font-semibold whitespace-nowrap
-                  ${done ? "text-emerald-600" : active ? "text-sky-600" : "text-slate-400"}
+                  ${done ? "text-primary" : active ? "text-primary" : "text-muted-foreground"}
                 `}
               >
                 {step.label}
@@ -59,7 +59,7 @@ export function WithdrawalSteps({
             </div>
             {i < STEPS.length - 1 && (
               <div
-                className={`flex-1 h-0.5 mx-1 -mt-4 rounded ${i < activeIdx ? "bg-emerald-500" : "bg-slate-200"}`}
+                className={`flex-1 h-0.5 mx-1 -mt-4 rounded ${i < activeIdx ? "bg-primary" : "bg-secondary"}`}
               />
             )}
           </div>

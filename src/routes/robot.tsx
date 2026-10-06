@@ -6,10 +6,10 @@ import { Bot, Zap, TrendingUp, Activity } from "lucide-react";
 
 export const Route = createFileRoute("/robot")({
   head: () => ({ meta: [
-    { title: "GIC | AI Trading Robot" },
-    { name: "description", content: "GIC ai trading robot: access your employee account, tasks and earnings." },
-    { property: "og:title", content: "GIC | AI Trading Robot" },
-    { property: "og:description", content: "GIC ai trading robot: access your employee account, tasks and earnings." },
+    { title: "Valnix | AI Trading Robot" },
+    { name: "description", content: "Valnix ai trading robot: access your employee account, work items and earnings." },
+    { property: "og:title", content: "Valnix | AI Trading Robot" },
+    { property: "og:description", content: "Valnix ai trading robot: access your employee account, work items and earnings." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -30,20 +30,20 @@ function Robot() {
 
   return (
     <div>
-      <div className="bg-hero-gradient px-5 pt-12 pb-12 text-white rounded-b-[2rem]">
+      <div className="bg-hero-gradient px-5 pt-12 pb-12 text-primary-foreground rounded-b-[2rem]">
         <h1 className="text-2xl font-black">AI Trading Robot</h1>
-        <p className="text-sm text-white/80">Automated returns 24/7</p>
+        <p className="text-sm text-primary-foreground/80">Automated returns 24/7</p>
       </div>
 
       <div className="-mt-8 px-5">
         <div className="rounded-3xl bg-card p-6 shadow-elevated text-center">
           <div className="relative mx-auto h-32 w-32">
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-300 to-blue-500 opacity-20 animate-pulse" />
+            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-secondary to-primary opacity-20 animate-pulse" />
             <div className="absolute inset-2 flex items-center justify-center rounded-full bg-primary-gradient shadow-glow">
-              <Bot size={56} className="text-white" />
+              <Bot size={56} className="text-primary-foreground" />
             </div>
           </div>
-          <p className="mt-4 text-base font-bold">Robot Status: <span className="text-emerald-500">Active</span></p>
+          <p className="mt-4 text-base font-bold">Robot Status: <span className="text-primary">Active</span></p>
           <p className="text-xs text-muted-foreground">Scanning markets…</p>
 
           <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-secondary">
@@ -63,7 +63,7 @@ function Robot() {
             {["BTC/USDT — Long", "ETH/USDT — Short", "BNB/USDT — Long", "SOL/USDT — Long"].map((s, i) => (
               <li key={s} className="flex items-center justify-between rounded-lg bg-secondary px-3 py-2">
                 <span className="font-medium">{s}</span>
-                <span className={`text-xs font-bold ${i % 2 ? "text-destructive" : "text-emerald-500"}`}>
+                <span className={`text-xs font-bold ${i % 2 ? "text-destructive" : "text-primary"}`}>
                   {i % 2 ? "-" : "+"}{(Math.random() * 2 + 0.1).toFixed(2)}%
                 </span>
               </li>
@@ -78,7 +78,7 @@ function Robot() {
 function RobotStat({ icon: Icon, label, value }: { icon: any; label: string; value: string }) {
   return (
     <div className="rounded-xl bg-card p-3 text-center shadow-card">
-      <Icon size={18} className="mx-auto text-[var(--blue-brand)]" />
+      <Icon size={18} className="mx-auto text-primary" />
       <p className="mt-1 text-base font-bold">{value}</p>
       <p className="text-[10px] uppercase text-muted-foreground">{label}</p>
     </div>

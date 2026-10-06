@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Check, X, Copy } from "lucide-react";
@@ -7,10 +8,10 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/kasongo1/deposits")({
   head: () => ({ meta: [
-    { title: "GIC | Deposit Approvals" },
-    { name: "description", content: "GIC deposit approvals: manage your employee platform." },
-    { property: "og:title", content: "GIC | Deposit Approvals" },
-    { property: "og:description", content: "GIC deposit approvals: manage your employee platform." },
+    { title: "Valnix | Deposit Approvals" },
+    { name: "description", content: "Valnix deposit approvals: manage your employee platform." },
+    { property: "og:title", content: "Valnix | Deposit Approvals" },
+    { property: "og:description", content: "Valnix deposit approvals: manage your employee platform." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -29,19 +30,19 @@ function Deposits() {
     <div className="space-y-5">
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-100">Deposit Approvals</h1>
-          <p className="text-sm text-slate-400 mt-1">Review and credit incoming USDT deposits</p>
+          <h1 className="text-2xl font-bold text-muted-foreground">Deposit Approvals</h1>
+          <p className="text-sm text-muted-foreground mt-1">Review and credit incoming USDT deposits</p>
         </div>
-        <label className="flex items-center gap-2 text-sm text-slate-300">
-          <input type="checkbox" checked={pendingOnly} onChange={(e) => setPendingOnly(e.target.checked)} className="accent-cyan-500" />
+        <label className="flex items-center gap-2 text-sm text-muted-foreground">
+          <input type="checkbox" checked={pendingOnly} onChange={(e) => setPendingOnly(e.target.checked)} className="accent-primary" />
           Pending only
         </label>
       </header>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden">
+      <div className="rounded-2xl border border-border bg-secondary/60 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-xs uppercase text-slate-500 bg-slate-900/80">
+            <thead className="text-xs uppercase text-muted-foreground bg-secondary/80">
               <tr>
                 <th className="text-left py-3 px-4">User</th>
                 <th className="text-left py-3 px-4">Phone</th>
@@ -54,39 +55,39 @@ function Deposits() {
             </thead>
             <tbody>
               {list.map((d) => (
-                <tr key={d.id} className="border-t border-slate-800/60 hover:bg-slate-800/30">
+                <tr key={d.id} className="border-t border-border/60 hover:bg-secondary/30">
                   <td className="py-3 px-4 font-mono text-xs">{d.userId}</td>
-                  <td className="py-3 px-4 text-slate-300">{d.phone}</td>
-                  <td className="py-3 px-4 font-bold text-emerald-300">${d.amount}</td>
+                  <td className="py-3 px-4 text-muted-foreground">{d.phone}</td>
+                  <td className="py-3 px-4 font-bold text-primary">${d.amount}</td>
                   <td className="py-3 px-4">
-                    <button onClick={() => copy(d.txid)} className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-300 hover:text-cyan-300">
+                    <Button variant="ghost" onClick={() => copy(d.txid)} className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-primary">
                       {d.txid} <Copy size={12} />
-                    </button>
+                    </Button>
                   </td>
-                  <td className="py-3 px-4 text-xs text-slate-400">{d.date}</td>
+                  <td className="py-3 px-4 text-xs text-muted-foreground">{d.date}</td>
                   <td className="py-3 px-4"><StatusBadge status={d.status} /></td>
                   <td className="py-3 px-4">
                     <div className="flex justify-end gap-2">
-                      <button
+                      <Button variant="ghost"
                         disabled={d.status !== "Pending"}
                         onClick={() => { approveDeposit(d.id); toast.success(`Approved ${d.id}`); }}
-                        className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 text-xs font-semibold hover:bg-emerald-500/25 disabled:opacity-30"
+                        className="inline-flex items-center gap-1 rounded-md bg-primary/15 text-primary border border-primary/30 px-2.5 py-1 text-xs font-semibold hover:bg-primary/25 disabled:opacity-30"
                       >
                         <Check size={12} /> Approve
-                      </button>
-                      <button
+                      </Button>
+                      <Button variant="ghost"
                         disabled={d.status !== "Pending"}
                         onClick={() => { rejectDeposit(d.id); toast.error(`Rejected ${d.id}`); }}
-                        className="inline-flex items-center gap-1 rounded-md bg-red-500/15 text-red-300 border border-red-500/30 px-2.5 py-1 text-xs font-semibold hover:bg-red-500/25 disabled:opacity-30"
+                        className="inline-flex items-center gap-1 rounded-md bg-destructive/15 text-destructive border border-destructive/30 px-2.5 py-1 text-xs font-semibold hover:bg-destructive/25 disabled:opacity-30"
                       >
                         <X size={12} /> Reject
-                      </button>
+                      </Button>
                     </div>
                   </td>
                 </tr>
               ))}
               {list.length === 0 && (
-                <tr><td colSpan={7} className="py-12 text-center text-sm text-slate-500">No deposits to display</td></tr>
+                <tr><td colSpan={7} className="py-12 text-center text-sm text-muted-foreground">No deposits to display</td></tr>
               )}
             </tbody>
           </table>
@@ -98,9 +99,9 @@ function Deposits() {
 
 function StatusBadge({ status }: { status: string }) {
   const map: Record<string, string> = {
-    Pending: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-    Approved: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-    Rejected: "bg-red-500/15 text-red-300 border-red-500/30",
+    Pending: "bg-primary/15 text-primary border-primary/30",
+    Approved: "bg-primary/15 text-primary border-primary/30",
+    Rejected: "bg-destructive/15 text-destructive border-destructive/30",
   };
-  return <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${map[status] || ""}`}>{status}</span>;
+  return <span className={`text-[10px] font-bold uppercase tracking-normal px-2 py-0.5 rounded border ${map[status] || ""}`}>{status}</span>;
 }

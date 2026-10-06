@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { MobileShell } from "@/components/MobileShell";
@@ -9,10 +10,10 @@ import { isTaskDayOpen, taskDaysLabel } from "@/lib/withdrawWindow";
 
 export const Route = createFileRoute("/job")({
   head: () => ({ meta: [
-    { title: "GIC | Task Area" },
-    { name: "description", content: "GIC task area: access your employee account, tasks and earnings." },
-    { property: "og:title", content: "GIC | Task Area" },
-    { property: "og:description", content: "GIC task area: access your employee account, tasks and earnings." },
+    { title: "Valnix | Work" },
+    { name: "description", content: "Valnix work: access your employee account, work items and earnings." },
+    { property: "og:title", content: "Valnix | Work" },
+    { property: "og:description", content: "Valnix work: access your employee account, work items and earnings." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -39,8 +40,8 @@ const TASKS: AppTask[] = [
     short: "AutoExpreso Móvil",
     downloads: 5026,
     icon: (
-      <div className={`${ICON_BASE} bg-white text-emerald-500`}>
-        <span className="font-serif italic text-4xl">e</span>
+      <div className={`${ICON_BASE} bg-card text-primary`}>
+        <span className="font-display italic text-4xl">e</span>
       </div>
     ),
   },
@@ -49,8 +50,8 @@ const TASKS: AppTask[] = [
     short: "Control Center: Control Styles",
     downloads: 4928,
     icon: (
-      <div className={`${ICON_BASE} bg-gradient-to-br from-violet-500 to-fuchsia-500`}>
-        <span className="h-7 w-7 rounded-full bg-white shadow-inner" />
+      <div className={`${ICON_BASE} bg-gradient-to-br from-primary to-primary`}>
+        <span className="h-7 w-7 rounded-full bg-card shadow-inner" />
       </div>
     ),
   },
@@ -59,7 +60,7 @@ const TASKS: AppTask[] = [
     short: "Direct Express® Mobile",
     downloads: 5092,
     icon: (
-      <div className={`${ICON_BASE} bg-orange-500 text-green-800 tracking-tighter`}>
+      <div className={`${ICON_BASE} bg-primary text-primary-foreground tracking-normal`}>
         DX
       </div>
     ),
@@ -68,14 +69,14 @@ const TASKS: AppTask[] = [
     name: "iScanner - PDF Scanner App",
     short: "iScanner - PDF Scanner App",
     downloads: 74814,
-    icon: <div className={`${ICON_BASE} bg-white text-slate-900 text-3xl`}>🖨</div>,
+    icon: <div className={`${ICON_BASE} bg-card text-foreground text-3xl`}>🖨</div>,
   },
   {
     name: "mewt - business QR 2x pro…",
     short: "mewt - business QR 2x profits",
     downloads: 5017,
     icon: (
-      <div className={`${ICON_BASE} bg-black text-white text-sm tracking-tight`}>
+      <div className={`${ICON_BASE} bg-foreground text-primary-foreground text-sm tracking-normal`}>
         SuperPe
       </div>
     ),
@@ -84,14 +85,14 @@ const TASKS: AppTask[] = [
     name: "TikTok - Videos & Music",
     short: "TikTok",
     downloads: 88210,
-    icon: <div className={`${ICON_BASE} bg-black text-white text-3xl`}>♪</div>,
+    icon: <div className={`${ICON_BASE} bg-foreground text-primary-foreground text-3xl`}>♪</div>,
   },
   {
     name: "Instagram",
     short: "Instagram",
     downloads: 64203,
     icon: (
-      <div className={`${ICON_BASE} bg-gradient-to-tr from-yellow-400 via-pink-500 to-violet-600 text-white text-2xl`}>
+      <div className={`${ICON_BASE} bg-gradient-to-tr from-primary via-primary to-primary text-primary-foreground text-2xl`}>
         📷
       </div>
     ),
@@ -100,19 +101,19 @@ const TASKS: AppTask[] = [
     name: "WhatsApp Messenger",
     short: "WhatsApp",
     downloads: 99231,
-    icon: <div className={`${ICON_BASE} bg-emerald-500 text-white text-3xl`}>💬</div>,
+    icon: <div className={`${ICON_BASE} bg-primary text-primary-foreground text-3xl`}>💬</div>,
   },
   {
     name: "Spotify: Music & Podcasts",
     short: "Spotify",
     downloads: 41880,
-    icon: <div className={`${ICON_BASE} bg-black text-emerald-400 text-3xl`}>♫</div>,
+    icon: <div className={`${ICON_BASE} bg-foreground text-primary text-3xl`}>♫</div>,
   },
   {
     name: "Shopee",
     short: "Shopee",
     downloads: 30221,
-    icon: <div className={`${ICON_BASE} bg-orange-500 text-white text-2xl`}>🛍</div>,
+    icon: <div className={`${ICON_BASE} bg-primary text-primary-foreground text-2xl`}>🛍</div>,
   },
 ];
 
@@ -159,7 +160,7 @@ function Job() {
   const handleInstall = (idx: number) => {
     if (installing !== null) return;
     if (!isTaskDayOpen(user.tier)) {
-      toast.error(`Tasks for ${user.tier} are only available ${taskDaysLabel(user.tier)}.`);
+      toast.error(`Work for ${user.tier} is only available ${taskDaysLabel(user.tier)}.`);
       return;
     }
     if (user.tier === "Intern") {
@@ -172,7 +173,7 @@ function Job() {
     } else {
       const doneToday = user.lastTaskDate === todayKey ? user.tasksCompletedToday : 0;
       if (doneToday >= dailyLimit) {
-        toast.error("Daily task limit reached. Upgrade your plan to earn more.");
+        toast.error("Daily work limit reached. Upgrade your plan to earn more.");
         return;
       }
     }
@@ -195,7 +196,7 @@ function Job() {
             setCompleted((s) => new Set(s).add(idx));
             toast.success(`+$${tierInfo.rewardPerTask.toFixed(2)} credited`);
           } else {
-            toast.error(r.msg || "Could not credit task");
+            toast.error(r.msg || "Could not credit work");
           }
         })();
       }
@@ -214,41 +215,41 @@ function Job() {
   return (
     <div className="pb-6">
       {/* Header */}
-      <div className="relative flex items-center justify-between bg-slate-400/70 px-4 py-3.5">
-        <ChevronLeft size={22} className="text-slate-700/70" />
-        <h1 className="absolute left-1/2 -translate-x-1/2 text-lg font-bold text-slate-900">
-          Task list
+      <div className="relative flex items-center justify-between bg-secondary/70 px-4 py-3.5">
+        <ChevronLeft size={22} className="text-foreground/70" />
+        <h1 className="absolute left-1/2 -translate-x-1/2 text-lg font-bold text-foreground">
+          Work
         </h1>
-        <Link to="/account" className="text-base text-slate-800">My</Link>
+        <Link to="/account" className="text-base text-foreground">My</Link>
       </div>
 
       {/* Tabs */}
-      <div className="grid grid-cols-3 bg-sky-100">
+      <div className="grid grid-cols-3 bg-secondary">
         {TABS.map((t) => {
           const active = tab === t;
           return (
-            <button
+            <Button variant="ghost"
               key={t}
               onClick={() => setTab(t)}
               className="relative py-3.5 text-base font-semibold"
             >
-              <span className={active ? "text-slate-900 font-bold" : "text-slate-500"}>
+              <span className={active ? "text-foreground font-bold" : "text-muted-foreground"}>
                 {t}
               </span>
               {active && (
-                <span className="absolute bottom-2 left-1/2 h-0.5 w-10 -translate-x-1/2 rounded-full bg-slate-900" />
+                <span className="absolute bottom-2 left-1/2 h-0.5 w-10 -translate-x-1/2 rounded-full bg-secondary" />
               )}
-            </button>
+            </Button>
           );
         })}
       </div>
 
       {/* List */}
-      <div className="bg-gradient-to-b from-sky-50 via-white to-pink-100 min-h-[60vh]">
+      <div className="bg-gradient-to-b from-secondary via-card to-secondary min-h-[60vh]">
         {visible.length === 0 ? (
-          <p className="py-20 text-center text-sm text-slate-400">No more data</p>
+          <p className="py-20 text-center text-sm text-muted-foreground">No more data</p>
         ) : (
-          <ul className="divide-y divide-slate-200/60">
+          <ul className="divide-y divide-border/60">
             {visible.map(({ t, i }) => (
               <li key={i} className="px-4 py-3.5">
                 <div className="flex items-center gap-3">
@@ -256,45 +257,45 @@ function Job() {
                     {t.icon}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="truncate text-base font-semibold text-slate-900">
+                    <p className="truncate text-base font-semibold text-foreground">
                       {t.name}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-500">
+                    <p className="mt-0.5 text-xs text-muted-foreground">
                       {t.downloads.toLocaleString()} downloads
                     </p>
-                    <p className="text-xs text-slate-500 truncate">{t.short}</p>
+                    <p className="text-xs text-muted-foreground truncate">{t.short}</p>
                   </div>
                   {installing !== i && (
-                    <button
+                    <Button variant="ghost"
                       onClick={() => tab === "Doing" && handleInstall(i)}
                       disabled={tab !== "Doing"}
-                      className="rounded-md bg-teal-400 px-5 py-2 text-sm font-semibold text-white shadow active:scale-95 disabled:opacity-70"
+                      className="rounded-md bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow active:scale-95 disabled:opacity-70"
                     >
                       {tab === "Completed"
                         ? "Done"
                         : tab === "Audit"
                         ? "Auditing"
                         : "Install"}
-                    </button>
+                    </Button>
                   )}
                 </div>
                 {installing === i && (
                   <div className="mt-3">
-                    <p className="text-center text-sm font-semibold text-sky-500">Downloading</p>
+                    <p className="text-center text-sm font-semibold text-primary">Downloading</p>
                     <div className="mt-1.5 flex items-center gap-2">
-                      <div className="relative h-2 flex-1 overflow-hidden rounded-full bg-slate-200">
+                      <div className="relative h-2 flex-1 overflow-hidden rounded-full bg-secondary">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-orange-500 via-orange-400 to-slate-200 transition-all duration-1000 ease-linear"
+                          className="h-full rounded-full bg-gradient-to-r from-primary via-primary to-secondary transition-all duration-1000 ease-linear"
                           style={{ width: `${progress}%` }}
                         />
                       </div>
-                      <span className="w-10 text-right text-xs text-slate-500">{progress}%</span>
+                      <span className="w-10 text-right text-xs text-muted-foreground">{progress}%</span>
                     </div>
                   </div>
                 )}
               </li>
             ))}
-            <li className="py-6 text-center text-sm text-slate-400">No more data</li>
+            <li className="py-6 text-center text-sm text-muted-foreground">No more data</li>
           </ul>
         )}
       </div>

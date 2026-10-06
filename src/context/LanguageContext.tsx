@@ -74,7 +74,7 @@ const DICT: Dict = {
   recharge: { es: "Recargar", en: "Recharge", ar: "إعادة الشحن", fr: "Recharger" },
   withdrawal: { es: "Retirar", en: "Withdrawal", ar: "سحب", fr: "Retrait" },
   join: { es: "Unirse", en: "Join", ar: "انضم", fr: "Rejoindre" },
-  music: { es: "GIC Música", en: "GIC Music", ar: "GIC موسيقى", fr: "GIC Musique" },
+  music: { es: "Valnix Música", en: "Valnix Music", ar: "Valnix موسيقى", fr: "Valnix Musique" },
   handbook: { es: "Manual del empleado", en: "Employee Handbook", ar: "دليل الموظف", fr: "Manuel employé" },
   invite_friends: { es: "Invitar amigos", en: "Invite Friends", ar: "دعوة الأصدقاء", fr: "Inviter des amis" },
   membership_list: { es: "Lista de miembros", en: "Membership list", ar: "قائمة الأعضاء", fr: "Liste des membres" },

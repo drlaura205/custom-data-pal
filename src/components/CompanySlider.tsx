@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 
 const SLIDES = [
@@ -39,19 +40,19 @@ export function CompanySlider() {
         >
           <img src={s.url} alt={s.title} className="h-full w-full object-cover" loading="lazy" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-          <div className="absolute bottom-3 left-4 right-4 text-white">
+          <div className="absolute bottom-3 left-4 right-4 text-primary-foreground">
             <p className="text-base font-black drop-shadow">{s.title}</p>
-            <p className="text-xs text-white/85">{s.subtitle}</p>
+            <p className="text-xs text-primary-foreground/85">{s.subtitle}</p>
           </div>
         </div>
       ))}
       <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
         {SLIDES.map((_, idx) => (
-          <button
+          <Button variant="ghost"
             key={idx}
             onClick={() => setI(idx)}
             aria-label={`Slide ${idx + 1}`}
-            className={`h-1.5 rounded-full transition-all ${idx === i ? "w-5 bg-white" : "w-1.5 bg-white/50"}`}
+            className={`h-1.5 rounded-full transition-all ${idx === i ? "w-5 bg-card" : "w-1.5 bg-card/50"}`}
           />
         ))}
       </div>

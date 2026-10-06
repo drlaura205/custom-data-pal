@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { AuthGate } from "@/components/AuthGate";
@@ -7,10 +8,10 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/fund-password")({
   head: () => ({ meta: [
-    { title: "GIC | Fund Password" },
-    { name: "description", content: "GIC fund password: access your employee account, tasks and earnings." },
-    { property: "og:title", content: "GIC | Fund Password" },
-    { property: "og:description", content: "GIC fund password: access your employee account, tasks and earnings." },
+    { title: "Valnix | Fund Password" },
+    { name: "description", content: "Valnix fund password: access your employee account, work items and earnings." },
+    { property: "og:title", content: "Valnix | Fund Password" },
+    { property: "og:description", content: "Valnix fund password: access your employee account, work items and earnings." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -46,9 +47,9 @@ function FundPwd() {
           </p>
           <Pin label="New PIN" value={pwd} onChange={setPwd} />
           <Pin label="Confirm PIN" value={conf} onChange={setConf} />
-          <button type="submit" className="w-full rounded-full bg-primary-gradient py-3.5 text-base font-bold text-white shadow-elevated active:scale-[0.98] transition-transform">
+          <Button variant="ghost" type="submit" className="w-full rounded-full bg-primary-gradient py-3.5 text-base font-bold text-primary-foreground shadow-elevated active:scale-[0.98] transition-transform">
             Save Fund Password
-          </button>
+          </Button>
         </form>
       </div>
     </div>
@@ -58,12 +59,12 @@ function FundPwd() {
 function Pin({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</label>
+      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-normal text-muted-foreground">{label}</label>
       <input
         type="password" inputMode="numeric" maxLength={6}
         value={value} onChange={(e) => onChange(e.target.value.replace(/\D/g, ""))}
         placeholder="••••••"
-        className="w-full rounded-xl border border-input bg-background px-4 py-3 text-base tracking-[0.5em] outline-none focus:ring-2 focus:ring-ring"
+        className="w-full rounded-xl border border-input bg-background px-4 py-3 text-base tracking-normal outline-none focus:ring-2 focus:ring-ring"
       />
     </div>
   );

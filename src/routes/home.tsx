@@ -5,17 +5,17 @@ import { CompanyPhotoSlider } from "@/components/CompanyPhotoSlider";
 import { LiveMembershipList } from "@/components/LiveMembershipList";
 import { TIERS, useApp } from "@/context/AppContext";
 import { Building2, Wallet, Banknote, Users, Bell, Headphones, ArrowUpRight, ChevronRight, ListChecks, Play, CircleDollarSign } from "lucide-react";
-import logo from "@/assets/gic-logo.png";
+import logo from "@/assets/valnix-logo.svg";
 import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/home")({
   head: () => ({ meta: [
-    { title: "GIC | Employee Home" },
-    { name: "description", content: "Your GIC employee home: daily tasks, team income, announcements and wallet shortcuts." },
-    { property: "og:title", content: "GIC | Employee Home" },
-    { property: "og:description", content: "Daily tasks, team income and employee updates in one place." },
+    { title: "Valnix | Employee Home" },
+    { name: "description", content: "Your Valnix employee home: daily work, team income, announcements and wallet shortcuts." },
+    { property: "og:title", content: "Valnix | Employee Home" },
+    { property: "og:description", content: "Daily work, team income and employee updates in one place." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -32,17 +32,17 @@ function Home() {
 
   return (
     <div className="home-content px-4 pb-5">
-      <header className="home-header flex items-center justify-between gap-2 py-5">
+      <header className="home-header sticky top-0 z-30 bg-background flex items-center justify-between gap-2 py-5">
         <Link to="/home" className="flex min-w-0 items-center gap-2.5">
-          <span className="home-logo flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-card p-1">
-            <img src={logo} alt="GIC" className="h-full w-full object-contain" />
+          <span className="home-logo flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg p-0">
+            <img src={logo} alt="Valnix" className="h-full w-full object-contain" />
           </span>
-          <span className="min-w-0"><span className="block text-2xl font-bold">GIC</span><span className="block text-xs text-muted-foreground">Your online partner</span></span>
+          <span className="min-w-0"><span className="block text-2xl font-bold">Valnix</span><span className="block text-xs text-muted-foreground">Partner Ecosystem</span></span>
         </Link>
         <div className="flex shrink-0 items-center gap-0.5">
           <LanguageMenu variant="icon" className="home-language" />
           <Button asChild variant="ghost" size="icon" title="Online service"><a href="https://t.me/gicsupp" target="_blank" rel="noopener noreferrer" aria-label="Online service"><Headphones /></a></Button>
-          <Button asChild variant="ghost" size="icon" title="Announcements"><a href="#home-announcements" aria-label="Announcements"><Bell /></a></Button>
+          <Button asChild variant="ghost" size="icon" title="Announcements"><a href="#/home" onClick={(event) => { event.preventDefault(); document.getElementById("home-announcements")?.scrollIntoView({ behavior: "smooth" }); }} aria-label="Announcements"><Bell /></a></Button>
         </div>
       </header>
 
@@ -68,17 +68,17 @@ function Home() {
         <Bell size={15} className="shrink-0 text-primary" />
       </section>
 
-      <section className="home-task-grid mt-4 grid grid-cols-2 gap-3">
+      <section className="home-work-grid mt-4 grid grid-cols-2 gap-3">
         <Link to="/job" className="home-start relative flex min-h-48 flex-col overflow-hidden rounded-lg p-4 text-primary-foreground">
-          <div className="flex items-center justify-between gap-1"><h2 className="text-xl font-bold">Start tasks</h2><ArrowUpRight size={18} /></div>
+          <div className="flex items-center justify-between gap-1"><h2 className="text-xl font-bold">Start work</h2><ArrowUpRight size={18} /></div>
           <p className="mt-2 text-sm text-primary-foreground/85">Daily earnings</p>
           <p className="mt-1 text-lg font-semibold">{(tier?.dailyIncome ?? 0).toFixed(2)} USDT</p>
-          <span className="relative z-10 mt-auto flex h-9 w-20 items-center justify-center gap-1.5 rounded-full border border-primary-foreground/30 bg-primary-foreground/15 text-sm font-semibold"><Play size={12} />Start</span>
-          <ListChecks className="home-task-watermark" aria-hidden="true" />
+          <span className="relative z-10 mt-auto flex h-10 w-28 items-center justify-center gap-1.5 rounded-md bg-card text-primary text-sm font-semibold"><Play size={12} />Start now</span>
+          <ListChecks className="home-work-watermark" aria-hidden="true" />
         </Link>
         <div className="grid grid-rows-2 gap-3">
           <Link to="/job" className="flex flex-col justify-center rounded-lg bg-card/85 p-4">
-            <h2 className="text-base font-semibold">Daily tasks</h2>
+            <h2 className="text-base font-semibold">Daily work</h2>
             <p className="mt-3 flex items-center gap-2 text-lg text-muted-foreground"><ListChecks size={21} className="text-primary" />{completed}/{tier?.tasksPerDay ?? "0"}</p>
           </Link>
           <Link to="/team" className="flex flex-col justify-center rounded-lg bg-card/85 p-4">

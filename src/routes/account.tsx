@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { MobileShell } from "@/components/MobileShell";
@@ -12,10 +13,10 @@ import {
 
 export const Route = createFileRoute("/account")({
   head: () => ({ meta: [
-    { title: "GIC | My Account" },
-    { name: "description", content: "GIC my account: access your employee account, tasks and earnings." },
-    { property: "og:title", content: "GIC | My Account" },
-    { property: "og:description", content: "GIC my account: access your employee account, tasks and earnings." },
+    { title: "Valnix | My Account" },
+    { name: "description", content: "Valnix my account: access your employee account, work items and earnings." },
+    { property: "og:title", content: "Valnix | My Account" },
+    { property: "og:description", content: "Valnix my account: access your employee account, work items and earnings." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -33,16 +34,16 @@ const TIER_DAYS: Record<string, number> = {
 };
 
 const AVATAR_ICONS = [
-  { bg: "bg-black", el: <span className="text-white text-2xl">♪</span> }, // TikTok
-  { bg: "bg-emerald-500", el: <span className="text-white text-2xl">💬</span> }, // WhatsApp
-  { bg: "bg-gradient-to-tr from-yellow-400 via-pink-500 to-violet-600", el: <span className="text-white text-xl">📷</span> }, // Instagram
-  { bg: "bg-black", el: <span className="text-emerald-400 text-2xl">♫</span> }, // Spotify
-  { bg: "bg-orange-500", el: <span className="text-white text-xl">🛍</span> }, // Shopee
-  { bg: "bg-blue-600", el: <span className="text-white font-black text-xl">f</span> }, // Facebook
-  { bg: "bg-sky-500", el: <span className="text-white text-xl">✈</span> }, // Telegram
-  { bg: "bg-red-600", el: <span className="text-white text-xl">▶</span> }, // YouTube
-  { bg: "bg-gradient-to-br from-violet-500 to-fuchsia-500", el: <span className="h-6 w-6 rounded-full bg-white" /> },
-  { bg: "bg-white", el: <span className="text-emerald-500 font-serif italic text-3xl">e</span> },
+  { bg: "bg-foreground", el: <span className="text-foreground text-2xl">♪</span> }, // TikTok
+  { bg: "bg-primary", el: <span className="text-foreground text-2xl">💬</span> }, // WhatsApp
+  { bg: "bg-gradient-to-tr from-primary via-primary to-primary", el: <span className="text-foreground text-xl">📷</span> }, // Instagram
+  { bg: "bg-foreground", el: <span className="text-primary text-2xl">♫</span> }, // Spotify
+  { bg: "bg-primary", el: <span className="text-foreground text-xl">🛍</span> }, // Shopee
+  { bg: "bg-primary", el: <span className="text-foreground font-black text-xl">f</span> }, // Facebook
+  { bg: "bg-primary", el: <span className="text-foreground text-xl">✈</span> }, // Telegram
+  { bg: "bg-destructive", el: <span className="text-foreground text-xl">▶</span> }, // YouTube
+  { bg: "bg-gradient-to-br from-primary to-primary", el: <span className="h-6 w-6 rounded-full bg-card" /> },
+  { bg: "bg-card", el: <span className="text-primary font-display italic text-3xl">e</span> },
 ];
 
 function Account() {
@@ -118,33 +119,33 @@ function Account() {
   return (
     <div className="pb-6">
       {/* Header with avatar + ID + tier */}
-      <div className="bg-gradient-to-b from-slate-300 to-slate-200 px-5 pt-6 pb-4">
+      <div className="bg-gradient-to-b from-secondary to-secondary px-5 pt-6 pb-4">
         <div className="flex flex-col items-center">
           <span className={`flex h-14 w-14 items-center justify-center rounded-2xl shadow overflow-hidden ${avatar.bg}`}>
             {avatar.el}
           </span>
-          <p className="mt-2 text-lg font-black text-slate-900">{user.myCode || user.phone}</p>
+          <p className="mt-2 text-lg font-black text-foreground">{user.myCode || user.phone}</p>
         </div>
 
 
         <div className="mt-3 flex items-start justify-between">
           <div>
-            <p className="text-sm text-slate-700">Main Wallet(USDT)</p>
-            <p className="text-3xl font-black text-sky-500">{user.balance.toFixed(2)}</p>
+            <p className="text-sm text-foreground">Main Wallet(USDT)</p>
+            <p className="text-3xl font-black text-primary">{user.balance.toFixed(2)}</p>
           </div>
-          <p className="text-3xl font-black text-sky-500">{user.tier}</p>
+          <p className="text-3xl font-black text-primary">{user.tier}</p>
         </div>
 
         <div className="mt-2">
-          <p className="text-sm text-slate-700">Commission Wallet(USDT)</p>
-          <p className="text-3xl font-black text-sky-500">{user.referralRewards.toFixed(2)}</p>
+          <p className="text-sm text-foreground">Commission Wallet(USDT)</p>
+          <p className="text-3xl font-black text-primary">{user.referralRewards.toFixed(2)}</p>
 
-          <p className="mt-1 text-xs text-slate-600">Effective date:{purchase ? `${fmtDay(purchase.start)}~${fmtDay(purchase.end)}` : " —"}</p>
+          <p className="mt-1 text-xs text-foreground">Effective date:{purchase ? `${fmtDay(purchase.start)}~${fmtDay(purchase.end)}` : " —"}</p>
         </div>
       </div>
 
       {/* Stats + cards section */}
-      <div className="bg-gradient-to-b from-slate-200 via-slate-100 to-pink-100 px-4 pt-4">
+      <div className="bg-gradient-to-b from-secondary via-secondary to-secondary px-4 pt-4">
         {/* 2x2 earnings */}
         <div className="grid grid-cols-2 gap-3">
           <StatBox label="Yesterday's earnings" value={earn.yesterday} />
@@ -163,28 +164,28 @@ function Account() {
 
         {/* 3x3 icon menu */}
         <div className="mt-6 grid grid-cols-3 gap-y-5">
-          <MenuIcon to="/invite" icon={Users} label={<>Invite<br/>friends</>} tint="from-sky-400 to-blue-500" />
-          <MenuIcon to="/personal-info" icon={IdCard} label={<>Personal<br/>information</>} tint="from-amber-400 to-orange-500" />
-          <MenuIcon to="/recharge" icon={Wallet} label="Recharge" tint="from-blue-400 to-indigo-500" />
-          <MenuIcon to="/withdraw" icon={Banknote} label="Withdrawal" tint="from-emerald-400 to-green-500" />
-          <MenuIcon to="/history" icon={FileText} label={<>Financial<br/>Records</>} tint="from-rose-400 to-red-500" />
-          <MenuIcon to="/history" icon={ClipboardList} label={<>Daily<br/>statement</>} tint="from-cyan-400 to-sky-500" />
-          <MenuIcon to="/team" icon={Network} label={<>Team<br/>Reports</>} tint="from-fuchsia-400 to-pink-500" />
+          <MenuIcon to="/invite" icon={Users} label={<>Invite<br/>friends</>} tint="from-primary to-primary" />
+          <MenuIcon to="/personal-info" icon={IdCard} label={<>Personal<br/>information</>} tint="from-primary to-primary" />
+          <MenuIcon to="/recharge" icon={Wallet} label="Recharge" tint="from-primary to-primary" />
+          <MenuIcon to="/withdraw" icon={Banknote} label="Withdrawal" tint="from-primary to-primary" />
+          <MenuIcon to="/history" icon={FileText} label={<>Financial<br/>Records</>} tint="from-primary to-primary" />
+          <MenuIcon to="/history" icon={ClipboardList} label={<>Daily<br/>statement</>} tint="from-primary to-primary" />
+          <MenuIcon to="/team" icon={Network} label={<>Team<br/>Reports</>} tint="from-primary to-primary" />
           
-          <button onClick={() => setInstallOpen(true)} className="flex flex-col items-center gap-1.5 active:scale-95 transition">
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-400 to-emerald-500 text-white shadow-md">
+          <Button variant="ghost" onClick={() => setInstallOpen(true)} className="flex flex-col items-center gap-1.5 active:scale-95 transition">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary text-foreground shadow-md">
               <Download size={26} />
             </span>
-            <span className="text-[11px] font-medium text-slate-700 text-center leading-tight">App<br/>Download</span>
-          </button>
+            <span className="text-[11px] font-medium text-foreground text-center leading-tight">App<br/>Download</span>
+          </Button>
         </div>
 
-        <button
+        <Button variant="ghost"
           onClick={() => { logout(); nav({ to: "/login" }); }}
-          className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-white/70 py-3 text-sm font-bold text-rose-600 shadow active:scale-95"
+          className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-card/70 py-3 text-sm font-bold text-destructive shadow active:scale-95"
         >
           <LogOut size={18} /> Log out
-        </button>
+        </Button>
       </div>
 
       <InstallAppDialog open={installOpen} onOpenChange={setInstallOpen} />
@@ -194,18 +195,18 @@ function Account() {
 
 function StatBox({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-2xl bg-slate-500/40 backdrop-blur p-4 shadow-card">
-      <p className="text-xs text-white/90">{label}</p>
-      <p className="mt-3 text-2xl font-bold text-white">{value.toFixed(2)}</p>
+    <div className="rounded-2xl bg-secondary/40 backdrop-blur p-4 shadow-card">
+      <p className="text-xs text-foreground/90">{label}</p>
+      <p className="mt-3 text-2xl font-bold text-foreground">{value.toFixed(2)}</p>
     </div>
   );
 }
 
 function WideBox({ label, value }: { label: React.ReactNode; value: string }) {
   return (
-    <div className="rounded-2xl bg-slate-500/40 backdrop-blur p-3 shadow-card min-h-[120px] flex flex-col">
-      <p className="text-xs text-white/90 leading-tight">{label}</p>
-      <p className="mt-auto text-xl font-bold text-white">{value}</p>
+    <div className="rounded-2xl bg-secondary/40 backdrop-blur p-3 shadow-card min-h-[120px] flex flex-col">
+      <p className="text-xs text-foreground/90 leading-tight">{label}</p>
+      <p className="mt-auto text-xl font-bold text-foreground">{value}</p>
     </div>
   );
 }
@@ -213,10 +214,10 @@ function WideBox({ label, value }: { label: React.ReactNode; value: string }) {
 function MenuIcon({ to, icon: Icon, label, tint }: { to: string; icon: any; label: React.ReactNode; tint: string }) {
   return (
     <Link to={to} className="flex flex-col items-center gap-1.5 active:scale-95 transition">
-      <span className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${tint} text-white shadow-md`}>
+      <span className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${tint} text-foreground shadow-md`}>
         <Icon size={26} />
       </span>
-      <span className="text-[11px] font-medium text-slate-700 text-center leading-tight">{label}</span>
+      <span className="text-[11px] font-medium text-foreground text-center leading-tight">{label}</span>
     </Link>
   );
 }

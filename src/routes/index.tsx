@@ -3,10 +3,10 @@ import { useApp } from "@/context/AppContext";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "GIC | Welcome" },
-    { name: "description", content: "GIC welcome: access your employee account, tasks and earnings." },
-    { property: "og:title", content: "GIC | Welcome" },
-    { property: "og:description", content: "GIC welcome: access your employee account, tasks and earnings." },
+    { title: "Valnix | Welcome" },
+    { name: "description", content: "Valnix welcome: access your employee account, work items and earnings." },
+    { property: "og:title", content: "Valnix | Welcome" },
+    { property: "og:description", content: "Valnix welcome: access your employee account, work items and earnings." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),

@@ -17,12 +17,12 @@ export interface TierInfo {
 }
 
 export const TIERS: TierInfo[] = [
-  { name: "Intern", price: 0, tasksPerDay: "3", rewardPerTask: 0.4, dailyIncome: 1.2, durationDays: 2, color: "from-emerald-400 to-teal-500" },
-  { name: "C1", price: 40, tasksPerDay: "3", rewardPerTask: 0.4, dailyIncome: 1.2, durationDays: 365, color: "from-slate-300 to-slate-500" },
-  { name: "C2", price: 75, tasksPerDay: "5", rewardPerTask: 0.5, dailyIncome: 2.5, durationDays: 365, color: "from-amber-300 to-yellow-500" },
-  { name: "C3", price: 120, tasksPerDay: "5", rewardPerTask: 0.8, dailyIncome: 4, durationDays: 365, color: "from-cyan-300 to-blue-500" },
-  { name: "C4", price: 250, tasksPerDay: "5", rewardPerTask: 1.6, dailyIncome: 8, durationDays: 365, color: "from-fuchsia-400 to-pink-500" },
-  { name: "C5", price: 500, tasksPerDay: "5", rewardPerTask: 3.2, dailyIncome: 16, durationDays: 365, color: "from-indigo-400 to-purple-600" },
+  { name: "Intern", price: 0, tasksPerDay: "3", rewardPerTask: 0.4, dailyIncome: 1.2, durationDays: 2, color: "from-primary to-primary" },
+  { name: "C1", price: 40, tasksPerDay: "3", rewardPerTask: 0.4, dailyIncome: 1.2, durationDays: 365, color: "from-primary to-primary" },
+  { name: "C2", price: 75, tasksPerDay: "5", rewardPerTask: 0.5, dailyIncome: 2.5, durationDays: 365, color: "from-primary to-primary" },
+  { name: "C3", price: 120, tasksPerDay: "5", rewardPerTask: 0.8, dailyIncome: 4, durationDays: 365, color: "from-primary to-primary" },
+  { name: "C4", price: 250, tasksPerDay: "5", rewardPerTask: 1.6, dailyIncome: 8, durationDays: 365, color: "from-primary to-primary" },
+  { name: "C5", price: 500, tasksPerDay: "5", rewardPerTask: 3.2, dailyIncome: 16, durationDays: 365, color: "from-primary to-primary" },
 ];
 
 // UI shape kept compatible with existing pages
