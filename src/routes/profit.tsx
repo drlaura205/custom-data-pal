@@ -39,13 +39,13 @@ function TierBadge({ name }: { name: string }) {
 
 function Profit() {
   const rows = TIERS.map((t) => {
-    const work items = parseInt(t.tasksPerDay, 10);
+    const tasks = parseInt(t.tasksPerDay, 10);
     const monthly = t.dailyIncome * 30;
     const annual = t.dailyIncome * 365;
     return {
       name: t.name,
       deposit: t.price,
-      work items,
+      tasks,
       perTask: t.rewardPerTask,
       daily: t.dailyIncome,
       monthly,
@@ -55,10 +55,10 @@ function Profit() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-primary via-secondary to-secondary pb-8">
+    <div className="min-h-screen bg-background pb-8">
       {/* Hero */}
       <div className="px-4 pt-6 pb-4 text-center">
-        <h1 className="text-5xl font-black tracking-normal bg-gradient-to-b from-card via-secondary to-secondary text-foreground drop-shadow">
+        <h1 className="text-5xl font-black tracking-normal  text-foreground drop-shadow">
           Valnix
         </h1>
         <p className="mt-2 text-sm font-semibold text-foreground/90">
@@ -107,7 +107,7 @@ function Profit() {
         {rows.map((r) => (
           <div key={r.name}>
             <TierBadge name={r.name} />
-            <div className="rounded-lg bg-gradient-to-br from-primary to-primary p-3 text-[12px] leading-relaxed text-foreground/95 shadow-md">
+            <div className="rounded-lg bg-secondary p-3 text-[12px] leading-relaxed text-foreground/95 shadow-md">
               {r.name === "Intern" ? (
                 <>
                   Interns do not require a work deposit. The internship lasts {r.duration} days.
@@ -172,7 +172,7 @@ function Profit() {
         </div>
       </div>
 
-      <div className="mx-3 mt-4 rounded-lg bg-gradient-to-br from-primary to-primary p-3 text-[12px] leading-relaxed text-foreground/95 shadow-md">
+      <div className="mx-3 mt-4 rounded-lg bg-secondary p-3 text-[12px] leading-relaxed text-foreground/95 shadow-md">
         <p className="text-primary">
           Your subordinates are called your A-level. Your subordinates' subordinates are called
           your B-level, and your B-level's subordinates are called your C-level.
@@ -212,7 +212,7 @@ function Profit() {
         </table>
       </div>
 
-      <div className="mx-3 mt-3 rounded-lg bg-gradient-to-br from-primary to-primary p-3 text-[12px] leading-relaxed text-foreground/95 shadow-md space-y-2">
+      <div className="mx-3 mt-3 rounded-lg bg-secondary p-3 text-[12px] leading-relaxed text-foreground/95 shadow-md space-y-2">
         <p>
           When you guide your subordinates to become regular employees, you earn an additional
           management bonus when they complete their daily work.

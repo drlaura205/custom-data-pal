@@ -39,19 +39,19 @@ type Member = {
   key: number;
   id: string;
   avatar: string;
-  work items: number;
+  tasks: number;
   usdt: number;
 };
 
 const TASK_PRESETS = [3, 5, 8, 12, 16, 20, 25, 30, 35, 50, 60, 80, 100];
 
 function rand(seed: number): Member {
-  const work items = TASK_PRESETS[Math.floor(Math.random() * TASK_PRESETS.length)];
+  const tasks = TASK_PRESETS[Math.floor(Math.random() * TASK_PRESETS.length)];
   const perTask = [1, 1.5, 2, 3, 4, 7, 15][Math.floor(Math.random() * 7)];
   const usdt = Math.round(tasks * perTask);
   const id = String(Math.floor(1000 + Math.random() * 8999));
   const avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
-  return { key: seed, id, avatar, work items, usdt };
+  return { key: seed, id, avatar, tasks, usdt };
 }
 
 export function LiveMembershipList() {
