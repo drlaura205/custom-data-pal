@@ -1,3 +1,8 @@
+# Profile and KYC updates
+- [ ] Replace profile address shortcuts with Personal information and KYC while preserving address settings.
+- [ ] Replace KYC email with identification document type and number.
+- [ ] Update earnings labels and verify the changed screens.
+
 # Profile and photo icons
 - [x] Introduce dimensional photo icons across employee pages while retaining recognizable controls.
 - [x] Preserve personal information and both address/transaction-password settings; make login password settings functional.
