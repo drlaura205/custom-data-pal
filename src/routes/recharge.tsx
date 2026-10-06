@@ -25,7 +25,7 @@ type Network = "TRC-20" | "BEP-20";
 // Official deposit addresses (hardcoded anti-tamper source of truth).
 const ADDRESSES: Record<Network, string> = {
   "TRC-20": "TJQWue5JDTkKtjthKzT5BkvF4weZXA8qBG",
-  "BEP-20": "", // TODO: set the official BEP-20 address
+  "BEP-20": "0xa29948dFe42b6FA02887B5aCCF3B4df020D6ACdE",
 };
 
 const CHANNELS: { network: Network; label: string; chain: string }[] = [
