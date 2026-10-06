@@ -60,7 +60,7 @@ const TASKS: AppTask[] = [
     short: "Direct Express® Mobile",
     downloads: 5092,
     icon: (
-      <div className={`${ICON_BASE} bg-primary text-primary tracking-normal`}>
+      <div className={`${ICON_BASE} bg-primary text-primary-foreground tracking-normal`}>
         DX
       </div>
     ),
@@ -160,7 +160,7 @@ function Job() {
   const handleInstall = (idx: number) => {
     if (installing !== null) return;
     if (!isTaskDayOpen(user.tier)) {
-      toast.error(`Work for ${user.tier} are only available ${taskDaysLabel(user.tier)}.`);
+      toast.error(`Work for ${user.tier} is only available ${taskDaysLabel(user.tier)}.`);
       return;
     }
     if (user.tier === "Intern") {

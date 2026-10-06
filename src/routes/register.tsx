@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useApp } from "@/context/AppContext";
 import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
@@ -86,7 +86,8 @@ function Register() {
     { code: "+64", name: "New Zealand", flag: "🇳🇿" },
   ];
 
-  const captcha = useMemo(() => String(Math.floor(1000 + Math.random() * 9000)), []);
+  const [captcha, setCaptcha] = useState("");
+  useEffect(() => { setCaptcha(String(Math.floor(1000 + Math.random() * 9000))); }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;

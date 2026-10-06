@@ -1,4 +1,4 @@
-import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { Outlet, ClientOnly, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { Toaster } from "sonner";
 import { AppProvider } from "@/context/AppContext";
 import { AdminProvider } from "@/context/AdminContext";
@@ -81,7 +81,7 @@ function RootComponent() {
     <LanguageProvider>
       <AppProvider>
         <AdminProvider>
-          <Outlet />
+          <ClientOnly fallback={null}><Outlet /></ClientOnly>
           <Toaster position="top-center" richColors />
         </AdminProvider>
       </AppProvider>

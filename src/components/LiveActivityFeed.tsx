@@ -52,10 +52,10 @@ export function LiveActivityFeed() {
     <div className="rounded-2xl bg-card p-4 shadow-card">
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-base font-bold">Live Activity</h2>
-        <span className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600">
+        <span className="flex items-center gap-1.5 text-[11px] font-semibold text-primary">
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
           </span>
           LIVE
         </span>
@@ -70,8 +70,8 @@ export function LiveActivityFeed() {
               className="flex items-center gap-3 rounded-xl bg-secondary/60 px-3 py-2 animate-in fade-in slide-in-from-top-1 duration-300"
             >
               <span
-                className={`flex h-8 w-8 items-center justify-center rounded-full text-white ${
-                  isDep ? "bg-emerald-500" : "bg-cyan-500"
+                className={`flex h-8 w-8 items-center justify-center rounded-full text-primary-foreground ${
+                  isDep ? "bg-primary" : "bg-primary"
                 }`}
               >
                 <Icon size={14} />
@@ -82,7 +82,7 @@ export function LiveActivityFeed() {
                 </p>
                 <p className="text-[10px] text-muted-foreground">{it.time} • TRC-20</p>
               </div>
-              <p className={`text-sm font-bold ${isDep ? "text-emerald-600" : "text-cyan-600"}`}>
+              <p className={`text-sm font-bold ${isDep ? "text-primary" : "text-primary"}`}>
                 {isDep ? "+" : "-"}${it.amount}
               </p>
             </li>
