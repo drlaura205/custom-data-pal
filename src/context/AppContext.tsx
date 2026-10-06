@@ -52,14 +52,14 @@ interface AppState {
   user: User | null;
   isAuthed: boolean;
   loading: boolean;
-  register: (data: { phone: string; password: string; invitationCode: string }) => Promise<{ ok: boolean; msg: string }>;
+  register: (data: { phone: string; password: string; invitationCode: string; name?: string; email?: string; dialCode?: string }) => Promise<{ ok: boolean; msg: string }>;
   login: (phone: string, password: string) => Promise<{ ok: boolean; msg: string }>;
   logout: () => Promise<void>;
   updateUser: (patch: Partial<User>) => Promise<void>;
   upgradeTier: (tier: Tier) => Promise<{ ok: boolean; msg: string }>;
   completeTask: (reward: number) => Promise<{ ok: boolean; msg: string }>;
   withdraw: (amount: number, fundPwd: string, walletType?: "Main" | "Commission", network?: "TRC-20" | "BEP-20") => Promise<{ ok: boolean; msg: string }>;
-  submitDeposit: (amount: number, txid: string) => Promise<{ ok: boolean; msg: string }>;
+  submitDeposit: (amount: number, txid: string, network?: "TRC-20" | "BEP-20", screenshot?: File | null) => Promise<{ ok: boolean; msg: string }>;
   refresh: () => Promise<void>;
 }
 
@@ -134,14 +134,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => sub.subscription.unsubscribe();
   }, [loadProfile]);
 
-  const register: AppState["register"] = async ({ phone, password, invitationCode }) => {
+  const register: AppState["register"] = async ({ phone, password, invitationCode, name, email: contactEmail, dialCode }) => {
     const email = phoneToEmail(phone);
     const { error } = await supabase.auth.signUp({
       email,
       password,
       options: {
         emailRedirectTo: typeof window !== "undefined" ? window.location.origin : undefined,
-        data: { phone, invitation_code: invitationCode },
+        data: { phone, invitation_code: invitationCode, full_name: name, contact_email: contactEmail, dial_code: dialCode },
       },
     });
     if (error) return { ok: false, msg: error.message };
@@ -282,11 +282,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
 
 
-  const submitDeposit: AppState["submitDeposit"] = async (amount, txid) => {
+  const submitDeposit: AppState["submitDeposit"] = async (amount, txid, network = "TRC-20", screenshot = null) => {
     if (!user) return { ok: false, msg: "Not logged in" };
-    const { error } = await supabase.from("deposits").insert({
-      user_id: user.id, amount, txid, network: "TRC-20",
-    });
+    let screenshotUrl: string | null = null;
+    if (screenshot) {
+      const ext = (screenshot.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const path = `${user.id}/${Date.now()}.${ext}`;
+      const { error: upErr } = await supabase.storage.from("deposit-proofs").upload(path, screenshot, { contentType: screenshot.type });
+      if (!upErr) screenshotUrl = supabase.storage.from("deposit-proofs").getPublicUrl(path).data.publicUrl;
+      else console.warn("screenshot upload failed", upErr.message);
+    }
+    const base: Record<string, unknown> = { user_id: user.id, amount, txid, network };
+    let { error } = await (supabase as any).from("deposits").insert(screenshotUrl ? { ...base, screenshot_url: screenshotUrl } : base);
+    if (error && screenshotUrl && /screenshot_url/.test(error.message)) {
+      ({ error } = await (supabase as any).from("deposits").insert(base));
+    }
     if (error) return { ok: false, msg: error.message };
     return { ok: true, msg: "Deposit submitted for review" };
   };
