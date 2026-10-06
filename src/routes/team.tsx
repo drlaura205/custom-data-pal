@@ -5,7 +5,7 @@ import { MobileShell } from "@/components/MobileShell";
 import { AuthGate } from "@/components/AuthGate";
 import { useApp, TIERS } from "@/context/AppContext";
 import { supabase } from "@/integrations/supabase/client";
-import { Users, Filter } from "lucide-react";
+import { Users, Filter } from "@/components/PhotoIcons";
 
 function effectiveDeposit(tier: string, deposits: number) {
   const d = Number(deposits) || 0;

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft } from "@/components/PhotoIcons";
 
 export function PageHeader({ title, gradient = true, back = "/account" }: { title: string; gradient?: boolean; back?: string }) {
   return (

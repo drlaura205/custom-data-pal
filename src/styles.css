@@ -71,6 +71,7 @@
   --shadow-card: 0 2px 8px color-mix(in srgb, #163D30 5%, transparent);
   --shadow-elevated: 0 8px 24px color-mix(in srgb, #163D30 10%, transparent);
   --shadow-glow: 0 0 0 transparent;
+  --shadow-icon: 0 2px 0 var(--secondary), 0 4px 7px color-mix(in srgb, var(--foreground) 22%, transparent), inset 0 1px 1px var(--card);
 }
 
 .dark {
@@ -131,6 +132,13 @@
 .home-bottom-nav { box-shadow: var(--shadow-card); }
 .home-bottom-nav li:nth-child(3) a { position: relative; padding-top: 39px; }
 .home-bottom-nav li:nth-child(3) svg { position: absolute; top: -22px; width: 60px; height: 60px; padding: 15px; border: 4px solid var(--card); border-radius: 50%; color: var(--primary-foreground); background: var(--primary); }
+.photo-icon { position: relative; display: inline-flex; flex: none; isolation: isolate; vertical-align: middle; border: 1px solid var(--card); border-radius: 7px; background: var(--secondary); box-shadow: var(--shadow-icon); transform: perspective(250px) rotateX(5deg); }
+.photo-icon > img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.photo-icon-symbol { position: absolute; bottom: -3px; right: -3px; display: flex; align-items: center; justify-content: center; width: 55%; height: 55%; min-width: 12px; min-height: 12px; background: var(--primary); color: var(--primary-foreground); border: 1px solid var(--card); border-radius: 4px; box-shadow: var(--shadow-card); }
+.photo-icon .photo-icon-symbol > svg { position: static; width: 75%; height: 75%; padding: 0; border: 0; border-radius: 0; color: inherit; background: none; filter: none; }
+.home-bottom-nav li:nth-child(3) > a > .photo-icon { position: absolute; top: -22px; width: 60px !important; height: 60px !important; border: 4px solid var(--card); border-radius: 50%; }
+.home-work-watermark.photo-icon { width: 94px !important; height: 94px !important; }
+svg.lucide { filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--foreground) 24%, transparent)); }
 .valnix-auth form > div { border-radius: 8px; }
 .valnix-auth form > button, .valnix-auth form > a { min-height: 52px; }
 @media (max-width: 360px) {

@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight, Headphones } from "lucide-react";
+import { ChevronLeft, ChevronRight, Headphones, IdCard } from "@/components/PhotoIcons";
 import { AuthGate } from "@/components/AuthGate";
 import { useApp } from "@/context/AppContext";
 
@@ -36,14 +36,12 @@ function PersonalInfo() {
 
       <div className="flex-1 bg-background">
         <Row label="Head portrait" to="/personal-info">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-primary via-primary to-primary text-primary-foreground text-xs font-black">
-            {phoneDigits.slice(-2) || "V"}
-          </span>
+           <IdCard size={36} />
         </Row>
         <Row label="Mobile number">
           <span className="text-foreground">{phoneDigits}</span>
         </Row>
-        <Row label="Name" to="/personal-info"><span className="text-muted-foreground">Click Settings</span></Row>
+         <Row label="Name" to="/kyc"><span className="text-muted-foreground">Click Settings</span></Row>
         <Row label="Wallet address (TRC-20)" to="/wallet-address">
           <span className={user.walletAddress ? "text-foreground max-w-[160px] truncate" : "text-muted-foreground"}>
             {user.walletAddress || "Click Settings"}
@@ -54,13 +52,14 @@ function PersonalInfo() {
             {user.walletAddressBep20 || "Click Settings"}
           </span>
         </Row>
-        <Row label="Login password" to="/personal-info"><span className="text-muted-foreground">Click Settings</span></Row>
+         <Row label="Login password" to="/login-password"><span className="text-muted-foreground">Click Settings</span></Row>
         <Row label="Fund password" to="/fund-password">
           <span className={user.fundPassword ? "text-foreground" : "text-muted-foreground"}>
             {user.fundPassword ? "••••••" : "Click Settings"}
           </span>
         </Row>
         <Row label={<span className="text-muted-foreground">Empty the cache</span>} to="/personal-info" />
+         <Row label="KYC · Personal details" to="/kyc"><span className="text-muted-foreground">Click Settings</span></Row>
       </div>
 
       {/* Online Service floating */}

@@ -1,0 +1,61 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { AuthGate } from "@/components/AuthGate";
+import { Button } from "@/components/ui/button";
+import { ChevronLeft, IdCard } from "@/components/PhotoIcons";
+import { loadPersonalDetails, savePersonalDetails, personalDetailsSchema, type PersonalDetails } from "@/lib/personal-details";
+
+export const Route = createFileRoute("/kyc")({
+  head: () => ({ meta: [
+    { title: "Valnix | KYC Personal Details" },
+    { name: "description", content: "Save your Valnix personal details securely in your employee account." },
+    { property: "og:title", content: "Valnix | KYC Personal Details" },
+    { property: "og:description", content: "Your personal details and contact information at Valnix." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  ] }), component: () => <AuthGate><Kyc /></AuthGate>,
+});
+
+function Kyc() {
+  const nav = useNavigate();
+  const [details, setDetails] = useState<PersonalDetails>({ fullName: "", email: "", country: "", dateOfBirth: "" });
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  useEffect(() => {
+    let active = true;
+    loadPersonalDetails().then(saved => { if (active) { setDetails(saved.details); setSubmitted(saved.submitted); } })
+      .catch(error => { if (active) setLoadError(error instanceof Error ? error.message : "Could not load personal details"); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    const parsed = personalDetailsSchema.safeParse(details);
+    if (!parsed.success) { toast.error(parsed.error.issues[0]?.message ?? "Check your details"); return; }
+    setBusy(true);
+    try { const saved = await savePersonalDetails(parsed.data); setDetails(saved.details); setSubmitted(saved.submitted); toast.success("Personal details saved"); }
+    catch (error) { toast.error(error instanceof Error ? error.message : "Could not save your details"); }
+    finally { setBusy(false); }
+  }
+  const countries = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
+  const countryOptions = "AR AU BD BE BO BR CA CH CL CN CO DE DK EC EG ES FI FR GB ID IN IT JP KE KR MA MX MY NG NL NO NZ PE PH PK PL PT PY RU SA SE SG TH TR UA US UY VE VN ZA AE".split(" ")
+    .map(code => ({ code, name: countries?.of(code) ?? code })).sort((a,b) => a.name.localeCompare(b.name));
+  return <main className="mx-auto min-h-screen max-w-md bg-background">
+    <header className="relative flex h-20 items-center justify-center border-b border-border bg-card">
+      <Button variant="ghost" size="icon" aria-label="Back to profile" onClick={() => nav({ to: "/account" })} className="absolute left-3"><ChevronLeft /></Button>
+      <h1 className="text-lg font-bold">KYC · Personal details</h1>
+    </header>
+    <div className="px-5 py-7">
+      <div className="mb-6 flex items-center gap-4"><IdCard size={48} /><div><h2 className="font-semibold">Personal information</h2><p className="text-sm text-muted-foreground">{submitted ? "Details saved · Identity not verified" : "Identity not verified"}</p></div></div>
+      {loading ? <p role="status">Loading personal details…</p> : loadError ? <p role="alert" className="text-destructive">{loadError}</p> :
+        <form onSubmit={submit} className="space-y-5">
+          {([{ key: "fullName", label: "Full name", type: "text", auto: "name", max: 80 }, { key: "email", label: "Email address", type: "email", auto: "email", max: 255 }, { key: "dateOfBirth", label: "Date of birth", type: "date", auto: "bday", max: undefined }] as const).map(field =>
+            <label key={field.key} className="block text-sm font-semibold">{field.label}<input required type={field.type} autoComplete={field.auto} maxLength={field.max} value={details[field.key]} onChange={e => setDetails(prev => ({ ...prev, [field.key]: e.target.value }))} className="mt-2 block h-12 w-full rounded-lg border border-input bg-card px-3 font-normal outline-none focus:ring-2 focus:ring-ring" /></label>)}
+          <label className="block text-sm font-semibold">Country<select aria-label="Country" required value={details.country} onChange={e => setDetails(prev => ({ ...prev, country: e.target.value }))} className="mt-2 block h-12 w-full rounded-lg border border-input bg-card px-3 font-normal"><option value="">Select country</option>{countryOptions.map(c => <option key={c.code} value={c.name}>{c.name}</option>)}{details.country && !countryOptions.some(c => c.name === details.country) && <option value={details.country}>{details.country}</option>}</select></label>
+          <Button type="submit" disabled={busy} className="h-12 w-full">{busy ? "Saving…" : "Save personal details"}</Button>
+        </form>}
+    </div>
+  </main>;
+}

@@ -1,4 +1,4 @@
-import { Headphones } from "lucide-react";
+import { Headphones } from "@/components/PhotoIcons";
 
 export function ServiceMascot() {
   return (

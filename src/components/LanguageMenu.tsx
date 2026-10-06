@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState } from "react";
-import { Globe, Check } from "lucide-react";
+import { Globe, Check } from "@/components/PhotoIcons";
 import { LANGS, useLang } from "@/context/LanguageContext";
 
 interface Props {

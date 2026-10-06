@@ -7,7 +7,7 @@ import { LanguageMenu } from "@/components/LanguageMenu";
 import { checkInviteCode } from "@/lib/invite.functions";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { toast } from "sonner";
-import { ChevronLeft, Smartphone, Lock, ShieldCheck, Heart, Headphones, User, Mail, ChevronDown, Search } from "lucide-react";
+import { ChevronLeft, Smartphone, Lock, ShieldCheck, Heart, Headphones, User, Mail, ChevronDown, Search } from "@/components/PhotoIcons";
 import logo from "@/assets/valnix-logo.svg";
 
 export const Route = createFileRoute("/register")({

@@ -1,3 +1,11 @@
+# Profile and photo icons
+- [x] Introduce dimensional photo icons across employee pages while retaining recognizable controls.
+- [x] Preserve personal information and both address/transaction-password settings; make login password settings functional.
+- [x] Add a KYC personal-details form with persistent saving and accurate submission status.
+- [x] Verify navigation, saving behavior and app status; report external-account verification limits.
+
+Real stock photographs back destination icons; utility symbols retain their meaning with depth styling. Public sign-in icons loaded and KYC redirected signed-out visitors. Isolated browser checks passed profile navigation, preserved address/PIN destinations, personal-detail save/readback/reload, save failure messaging, and current-password rejection/success, with no runtime errors. Build OK. Real authenticated saving/password changes remain unverified because an external-provider test session is unavailable; no real account data changed. KYC is self-declared personal details only, not identity verification.
+
 # Valnix refresh
 - [x] Apply selected Forest dashboard identity and Work labels across the app.
 - [x] Replace old logos and install icons; update fonts and page titles.

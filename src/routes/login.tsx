@@ -5,7 +5,7 @@ import { useApp } from "@/context/AppContext";
 import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { toast } from "sonner";
-import { ChevronLeft, Smartphone, Lock, Eye, EyeOff, Check, Headphones } from "lucide-react";
+import { ChevronLeft, Smartphone, Lock, Eye, EyeOff, Check, Headphones } from "@/components/PhotoIcons";
 import logo from "@/assets/valnix-logo.svg";
 
 export const Route = createFileRoute("/login")({

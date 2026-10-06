@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { ChevronLeft, Headphones } from "lucide-react";
+import { ChevronLeft, Headphones } from "@/components/PhotoIcons";
 import { AuthGate } from "@/components/AuthGate";
 import { useApp } from "@/context/AppContext";
 import { toast } from "sonner";

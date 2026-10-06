@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Smartphone, Apple, Download, Share, Plus, ArrowLeft } from "lucide-react";
+import { Smartphone, Apple, Download, Share, Plus, ArrowLeft } from "@/components/PhotoIcons";
 
 type BIPEvent = Event & {
   prompt: () => Promise<void>;

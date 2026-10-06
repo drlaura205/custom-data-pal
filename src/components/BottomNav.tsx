@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Home, LayoutGrid, Crown, TrendingUp, User } from "lucide-react";
+import { Home, LayoutGrid, Crown, TrendingUp, User } from "@/components/PhotoIcons";
 
 const items = [
   { to: "/home", label: "Home", icon: Home },

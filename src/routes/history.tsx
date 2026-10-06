@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { AuthGate } from "@/components/AuthGate";
 import { useApp, TIERS } from "@/context/AppContext";
 import { supabase } from "@/integrations/supabase/client";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft } from "@/components/PhotoIcons";
 import { WithdrawalSteps, normalizeWithdrawStatus } from "@/components/WithdrawalSteps";
 
 export const Route = createFileRoute("/history")({

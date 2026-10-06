@@ -18,7 +18,9 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RechargeRouteImport } from './routes/recharge'
 import { Route as ProfitRouteImport } from './routes/profit'
 import { Route as PersonalInfoRouteImport } from './routes/personal-info'
+import { Route as LoginPasswordRouteImport } from './routes/login-password'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as KycRouteImport } from './routes/kyc'
 import { Route as JoinRouteImport } from './routes/join'
 import { Route as JobRouteImport } from './routes/job'
 import { Route as InviteRouteImport } from './routes/invite'
@@ -81,9 +83,19 @@ const PersonalInfoRoute = PersonalInfoRouteImport.update({
   path: '/personal-info',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginPasswordRoute = LoginPasswordRouteImport.update({
+  id: '/login-password',
+  path: '/login-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KycRoute = KycRouteImport.update({
+  id: '/kyc',
+  path: '/kyc',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JoinRoute = JoinRouteImport.update({
@@ -177,7 +189,9 @@ export interface FileRoutesByFullPath {
   '/invite': typeof InviteRoute
   '/job': typeof JobRoute
   '/join': typeof JoinRoute
+  '/kyc': typeof KycRoute
   '/login': typeof LoginRoute
+  '/login-password': typeof LoginPasswordRoute
   '/personal-info': typeof PersonalInfoRoute
   '/profit': typeof ProfitRoute
   '/recharge': typeof RechargeRoute
@@ -205,7 +219,9 @@ export interface FileRoutesByTo {
   '/invite': typeof InviteRoute
   '/job': typeof JobRoute
   '/join': typeof JoinRoute
+  '/kyc': typeof KycRoute
   '/login': typeof LoginRoute
+  '/login-password': typeof LoginPasswordRoute
   '/personal-info': typeof PersonalInfoRoute
   '/profit': typeof ProfitRoute
   '/recharge': typeof RechargeRoute
@@ -234,7 +250,9 @@ export interface FileRoutesById {
   '/invite': typeof InviteRoute
   '/job': typeof JobRoute
   '/join': typeof JoinRoute
+  '/kyc': typeof KycRoute
   '/login': typeof LoginRoute
+  '/login-password': typeof LoginPasswordRoute
   '/personal-info': typeof PersonalInfoRoute
   '/profit': typeof ProfitRoute
   '/recharge': typeof RechargeRoute
@@ -264,7 +282,9 @@ export interface FileRouteTypes {
     | '/invite'
     | '/job'
     | '/join'
+    | '/kyc'
     | '/login'
+    | '/login-password'
     | '/personal-info'
     | '/profit'
     | '/recharge'
@@ -292,7 +312,9 @@ export interface FileRouteTypes {
     | '/invite'
     | '/job'
     | '/join'
+    | '/kyc'
     | '/login'
+    | '/login-password'
     | '/personal-info'
     | '/profit'
     | '/recharge'
@@ -320,7 +342,9 @@ export interface FileRouteTypes {
     | '/invite'
     | '/job'
     | '/join'
+    | '/kyc'
     | '/login'
+    | '/login-password'
     | '/personal-info'
     | '/profit'
     | '/recharge'
@@ -349,7 +373,9 @@ export interface RootRouteChildren {
   InviteRoute: typeof InviteRoute
   JobRoute: typeof JobRoute
   JoinRoute: typeof JoinRoute
+  KycRoute: typeof KycRoute
   LoginRoute: typeof LoginRoute
+  LoginPasswordRoute: typeof LoginPasswordRoute
   PersonalInfoRoute: typeof PersonalInfoRoute
   ProfitRoute: typeof ProfitRoute
   RechargeRoute: typeof RechargeRoute
@@ -433,11 +459,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PersonalInfoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login-password': {
+      id: '/login-password'
+      path: '/login-password'
+      fullPath: '/login-password'
+      preLoaderRoute: typeof LoginPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kyc': {
+      id: '/kyc'
+      path: '/kyc'
+      fullPath: '/kyc'
+      preLoaderRoute: typeof KycRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/join': {
@@ -565,7 +605,9 @@ const rootRouteChildren: RootRouteChildren = {
   InviteRoute: InviteRoute,
   JobRoute: JobRoute,
   JoinRoute: JoinRoute,
+  KycRoute: KycRoute,
   LoginRoute: LoginRoute,
+  LoginPasswordRoute: LoginPasswordRoute,
   PersonalInfoRoute: PersonalInfoRoute,
   ProfitRoute: ProfitRoute,
   RechargeRoute: RechargeRoute,
