@@ -1,3 +1,8 @@
+# Join and form cleanup
+- [x] Replace the Join crown with an equipment symbol and remove decorative form icons.
+- [x] Integrate equipment details and purchase controls in each equipment item without changing purchase rules.
+- [ ] Verify public forms, equipment presentation and purchase feedback; report real-account verification limits.
+
 # Mint and rose breeze
 - [x] Apply selected palette and fonts without rearranging employee screens.
 - [x] Add shared floating strands and reduced-motion-safe page entrances.

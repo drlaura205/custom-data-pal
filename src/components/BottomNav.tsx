@@ -1,10 +1,10 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Home, LayoutGrid, Crown, TrendingUp, User } from "@/components/PhotoIcons";
+import { Home, LayoutGrid, Factory, TrendingUp, User } from "@/components/PhotoIcons";
 
 const items = [
   { to: "/home", label: "Home", icon: Home },
   { to: "/job", label: "Work", icon: LayoutGrid },
-  { to: "/join", label: "Join", icon: Crown },
+  { to: "/join", label: "Join", icon: Factory },
   { to: "/profit", label: "Profit", icon: TrendingUp },
   { to: "/account", label: "My", icon: User },
 ] as const;

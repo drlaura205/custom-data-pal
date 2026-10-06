@@ -5,7 +5,7 @@ import { useApp } from "@/context/AppContext";
 import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { toast } from "sonner";
-import { ChevronLeft, Smartphone, Lock, Eye, EyeOff, Check, Headphones } from "@/components/PhotoIcons";
+import { ChevronLeft, Eye, EyeOff, Check, Headphones } from "@/components/PhotoIcons";
 import logo from "@/assets/valnix-logo.svg";
 
 export const Route = createFileRoute("/login")({
@@ -79,7 +79,6 @@ function Login() {
 
         <form onSubmit={submit} className="mt-10 space-y-4">
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <Smartphone size={20} className="text-primary" />
             <span className="text-foreground">+591</span>
             <span className="h-4 w-px bg-secondary" />
             <input
@@ -91,7 +90,6 @@ function Login() {
           </div>
 
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <Lock size={20} className="text-foreground" />
             <input
               type={show ? "text" : "password"}
               value={password}
