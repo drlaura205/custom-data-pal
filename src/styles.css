@@ -41,8 +41,8 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.966 0.015 157);
-  --foreground: oklch(0.395 0.065 160);
+  --background: oklch(0.96698521 0.01319237 159.91780754);
+  --foreground: oklch(0.39526553 0.06292295 163.65065380);
   --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
   --popover: var(--card);
@@ -53,7 +53,7 @@
   --secondary-foreground: var(--foreground);
   --muted: var(--secondary);
   --muted-foreground: color-mix(in oklab, var(--foreground) 78%, var(--background));
-  --rose: oklch(0.776 0.072 354);
+  --rose: oklch(0.77490670 0.07240956 355.01293857);
   --accent: var(--rose);
   --accent-foreground: var(--foreground);
   --destructive: oklch(0.52 0.18 25);
