@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 
 // Group/event photo sets - each "slide" is a 3x2 grid of 6 photos
 const PHOTO_SETS: string[][] = [
@@ -28,7 +29,7 @@ const PHOTO_SETS: string[][] = [
   ],
 ];
 
-export function CompanyPhotoSlider() {
+export function CompanyPhotoSlider({ collage = false }: { collage?: boolean }) {
   const [i, setI] = useState(0);
   useEffect(() => {
     const t = setInterval(() => setI((v) => (v + 1) % PHOTO_SETS.length), 4000);
@@ -36,16 +37,16 @@ export function CompanyPhotoSlider() {
   }, []);
 
   return (
-    <div className="relative w-full overflow-hidden">
+    <div className={`relative w-full overflow-hidden ${collage ? "home-photo-collage" : ""}`}>
       {PHOTO_SETS.map((set, idx) => (
         <div
           key={idx}
-          className={`grid grid-cols-3 gap-0.5 transition-opacity duration-700 ${
+          className={`grid grid-cols-3 gap-0.5 transition-opacity duration-700 motion-reduce:transition-none ${
             idx === i ? "opacity-100 relative" : "opacity-0 absolute inset-0"
           }`}
         >
-          {set.map((src, j) => (
-            <div key={j} className="aspect-square overflow-hidden bg-slate-200">
+          {set.slice(0, collage ? 5 : 6).map((src, j) => (
+            <div key={j} className="aspect-square overflow-hidden bg-muted">
               <img src={src} alt="Company event" className="h-full w-full object-cover" loading="lazy" />
             </div>
           ))}
@@ -53,11 +54,13 @@ export function CompanyPhotoSlider() {
       ))}
       <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
         {PHOTO_SETS.map((_, idx) => (
-          <button
+          <Button
+            variant="ghost"
             key={idx}
             onClick={() => setI(idx)}
             aria-label={`Photo set ${idx + 1}`}
-            className={`h-1.5 rounded-full transition-all ${idx === i ? "w-5 bg-white" : "w-1.5 bg-white/60"}`}
+            aria-pressed={idx === i}
+            className={`h-2 min-h-0 p-0 rounded-full transition-all ${idx === i ? "w-5 bg-card hover:bg-card" : "w-2 bg-card/60 hover:bg-card"}`}
           />
         ))}
       </div>
