@@ -8,8 +8,8 @@ import { useApp } from "@/context/AppContext";
 import { supabase } from "@/integrations/supabase/client";
 import {
   Users, IdCard, Wallet, Banknote, Factory, Lock, ShieldCheck,
-  FileText, ClipboardList, Network, LogOut, Download,
-} from "lucide-react";
+   FileText, ClipboardList, Network, LogOut, Download,
+} from "@/components/PhotoIcons";
 
 export const Route = createFileRoute("/account")({
   head: () => ({ meta: [
@@ -114,13 +114,12 @@ function Account() {
 
   // Stable per-user random icon
   const seed = (user.id || user.phone || "x").split("").reduce((a, c) => a + c.charCodeAt(0), 0);
-  const avatar = AVATAR_ICONS[seed % AVATAR_ICONS.length];
 
   return (
     <div className="space-y-4 px-4 pt-4 pb-6">
       {/* Identity */}
       <div className="flex items-center gap-3">
-        <span className={`flex h-12 w-12 items-center justify-center overflow-hidden rounded-full shadow ${avatar.bg}`}>{avatar.el}</span>
+        <IdCard size={48} />
         <div>
           <p className="text-base font-black text-foreground">{user.myCode || user.phone}</p>
           <p className="text-xs text-muted-foreground">Level {user.tier} · {purchase ? `${fmtDay(purchase.start)} ~ ${fmtDay(purchase.end)}` : "—"}</p>
@@ -173,12 +172,17 @@ function Account() {
           <MenuIcon to="/fund-password" icon={Lock} label={<>Transaction<br/>Password</>} />
           <MenuIcon to="/wallet-address" icon={ShieldCheck} label={<>TRC20<br/>Address</>} />
           <MenuIcon to="/wallet-address-bep20" icon={ShieldCheck} label={<>BEP20<br/>Address</>} />
-          <button type="button" onClick={() => setInstallOpen(true)} className="flex flex-col items-center gap-1.5 active:scale-95 transition">
+           <Button variant="ghost" type="button" onClick={() => setInstallOpen(true)} className="flex h-auto flex-col items-center gap-1.5 p-0 active:scale-95 transition">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent"><Download size={24} /></span>
             <span className="text-center text-[11px] font-medium leading-tight text-foreground">Get the<br/>App</span>
-          </button>
+           </Button>
         </div>
       </Section>
+
+      <div className="grid grid-cols-2 gap-3">
+        <Button asChild variant="outline" className="h-14 gap-3"><Link to="/kyc"><IdCard size={30} />KYC</Link></Button>
+        <Button asChild variant="outline" className="h-14 gap-3"><Link to="/personal-info"><Lock size={30} />Personal information</Link></Button>
+      </div>
 
       <Button variant="ghost"
         onClick={() => { logout(); nav({ to: "/login" }); }}
