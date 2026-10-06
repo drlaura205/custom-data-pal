@@ -1,3 +1,10 @@
+# Join and form cleanup
+- [x] Replace the Join crown with an equipment symbol and remove decorative form icons.
+- [x] Integrate equipment details and purchase controls in each equipment item without changing purchase rules.
+- [x] Verify public forms, equipment presentation and purchase feedback; report real-account verification limits.
+
+Public form checks passed: decorative icons removed, password visibility and country flags/selection preserved. Isolated equipment checks passed six machine items, exact totals, integrated purchase buttons, pending-state protection and failure recovery, loaded images and mobile fit. Build OK; no page errors. Real purchases remain unverified without an authenticated external employee test account; no money or account data changed.
+
 # Mint and rose breeze
 - [x] Apply selected palette and fonts without rearranging employee screens.
 - [x] Add shared floating strands and reduced-motion-safe page entrances.

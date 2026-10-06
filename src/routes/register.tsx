@@ -7,7 +7,7 @@ import { LanguageMenu } from "@/components/LanguageMenu";
 import { checkInviteCode } from "@/lib/invite.functions";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { toast } from "sonner";
-import { ChevronLeft, Smartphone, Lock, ShieldCheck, Heart, Headphones, User, Mail, ChevronDown, Search } from "@/components/PhotoIcons";
+import { ChevronLeft, Headphones, ChevronDown, Search } from "@/components/PhotoIcons";
 import logo from "@/assets/valnix-logo.svg";
 
 export const Route = createFileRoute("/register")({
@@ -149,52 +149,43 @@ function Register() {
 
         <form onSubmit={submit} className="mt-10 space-y-3">
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <User size={20} className="text-primary" />
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" maxLength={80} autoComplete="name"
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
           </div>
 
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <Mail size={20} className="text-primary" />
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email address" maxLength={255} autoComplete="email"
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
           </div>
 
           <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 shadow-sm">
-            <Smartphone size={20} className="text-primary ml-2" />
-            <button type="button" onClick={() => setPickerOpen(true)} className="flex h-10 items-center gap-1.5 px-2 text-base">
+            <Button variant="ghost" type="button" aria-label="Select country" onClick={() => setPickerOpen(true)} className="flex h-10 items-center gap-1.5 px-2 text-base">
               {selected && <Flag iso={selected.iso} />}
               <span>{dialCode}</span>
               <ChevronDown size={16} className="text-muted-foreground" />
-            </button>
+            </Button>
             <span className="h-4 w-px bg-secondary" />
             <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={t("phone_ph")}
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground py-2" />
           </div>
 
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <Lock size={20} className="text-foreground" />
             <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("password_ph")}
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
           </div>
 
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <Lock size={20} className="text-foreground" />
             <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={t("confirm_ph")}
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
           </div>
 
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <ShieldCheck size={20} className="text-primary" />
             <input value={verify} onChange={(e) => setVerify(e.target.value)} placeholder={t("captcha_ph")}
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
             <span className="text-foreground font-medium tracking-normal">{captcha}</span>
           </div>
 
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-secondary">
-              <Heart size={14} className="text-destructive fill-primary" />
-            </span>
             <input value={code} onChange={(e) => setCode(e.target.value)} placeholder={t("invite_ph")}
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
           </div>
@@ -233,12 +224,12 @@ function Register() {
           <ul className="max-h-[60vh] overflow-y-auto pb-6">
             {filtered.map((c) => (
               <li key={c.code}>
-                <button type="button" onClick={() => { setDialCode(c.code); setPickerOpen(false); setQuery(""); }}
-                  className={"flex w-full items-center gap-4 px-5 py-3.5 text-left hover:bg-secondary " + (c.code === dialCode ? "bg-secondary" : "")}>
+                 <Button variant="ghost" type="button" onClick={() => { setDialCode(c.code); setPickerOpen(false); setQuery(""); }}
+                   className={"flex h-auto w-full justify-start rounded-none items-center gap-4 px-5 py-3.5 text-left hover:bg-secondary " + (c.code === dialCode ? "bg-secondary" : "")}>
                   <Flag iso={c.iso} />
                   <span className="flex-1 text-base">{c.name}</span>
                   <span className="font-medium text-muted-foreground">{c.code}</span>
-                </button>
+                 </Button>
               </li>
             ))}
             {filtered.length === 0 && <li className="px-5 py-6 text-center text-sm text-muted-foreground">No country found</li>}
