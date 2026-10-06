@@ -6,6 +6,7 @@ import { AuthGate } from "@/components/AuthGate";
 import { TIERS, useApp } from "@/context/AppContext";
 import { toast } from "sonner";
 import { ChevronLeft } from "lucide-react";
+import { MACHINES } from "@/lib/machines";
 import { isTaskDayOpen, taskDaysLabel } from "@/lib/withdrawWindow";
 
 export const Route = createFileRoute("/job")({
@@ -180,7 +181,7 @@ function Job() {
     setInstalling(idx);
     setProgress(0);
     // Fixed timings — identical for every task regardless of tier or index
-    const DURATION = 30000; // 30s download
+    const DURATION = 60000; // machine runs ~1 minute
     const STEP = 1000;
     const started = Date.now();
     const timer = setInterval(() => {
@@ -204,8 +205,11 @@ function Job() {
   };
 
   const listLimit = dailyLimit;
-  const visible = TASKS.slice(0, listLimit)
-    .map((t, i) => ({ t, i }))
+  const machine = MACHINES[user.tier];
+  const visible = Array.from({ length: listLimit }, (_, i) => ({
+    t: { name: machine.duties[i % machine.duties.length], short: `Run ${i + 1} · +$${tierInfo.rewardPerTask.toFixed(2)}`, downloads: 0, icon: <div className={`${ICON_BASE} bg-secondary`}>{machine.emoji}</div> },
+    i,
+  }))
     .filter(({ i }) => {
       if (tab === "Doing") return !audit.has(i) && !completed.has(i);
       if (tab === "Audit") return audit.has(i);
@@ -221,6 +225,21 @@ function Job() {
           Work
         </h1>
         <Link to="/account" className="text-base text-foreground">My</Link>
+      </div>
+
+      {/* Machine */}
+      <div className="m-4 rounded-2xl border border-border bg-card p-4 shadow-sm">
+        <div className="flex items-center gap-3">
+          <span className="text-5xl">{machine.emoji}</span>
+          <div>
+            <p className="text-xs text-muted-foreground">Your machine · Level {user.tier}</p>
+            <p className="text-lg font-black text-foreground">{machine.name}</p>
+          </div>
+        </div>
+        <p className="mt-3 text-xs font-semibold text-muted-foreground">Duties</p>
+        <ul className="mt-1 list-disc pl-5 text-sm text-foreground">
+          {machine.duties.map((d) => <li key={d}>{d}</li>)}
+        </ul>
       </div>
 
       {/* Tabs */}
@@ -261,7 +280,7 @@ function Job() {
                       {t.name}
                     </p>
                     <p className="mt-0.5 text-xs text-muted-foreground">
-                      {t.downloads.toLocaleString()} downloads
+                      {machine.name}
                     </p>
                     <p className="text-xs text-muted-foreground truncate">{t.short}</p>
                   </div>
@@ -275,13 +294,13 @@ function Job() {
                         ? "Done"
                         : tab === "Audit"
                         ? "Auditing"
-                        : "Install"}
+                        : "Work"}
                     </Button>
                   )}
                 </div>
                 {installing === i && (
                   <div className="mt-3">
-                    <p className="text-center text-sm font-semibold text-primary">Downloading</p>
+                    <p className="text-center text-sm font-semibold text-primary">Performing: {t.name}…</p>
                     <div className="mt-1.5 flex items-center gap-2">
                       <div className="relative h-2 flex-1 overflow-hidden rounded-full bg-secondary">
                         <div
