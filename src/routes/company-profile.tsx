@@ -22,21 +22,21 @@ export const Route = createFileRoute("/company-profile")({
 });
 
 const GALLERY = [
-  "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=500&q=70",
-  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=70",
-  "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=500&q=70",
-  "https://images.unsplash.com/photo-1515169067868-5387ec356754?auto=format&fit=crop&w=500&q=70",
-  "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=500&q=70",
-  "https://images.unsplash.com/photo-1559223607-a43c990c692c?auto=format&fit=crop&w=500&q=70",
+  "/__l5e/assets-v1/065343a1-3dd5-4ee3-89f3-960342706dc7/valnix-event-18.jpg",
+  "/__l5e/assets-v1/539944dd-4286-44bd-b2a4-a326fa65b46c/valnix-event-19.jpg",
+  "/__l5e/assets-v1/e58bee56-0f62-45ce-ac87-a7c740ec6366/valnix-event-20.jpg",
+  "/__l5e/assets-v1/9d2fb6ba-a27f-44a1-a95c-61fe54388462/valnix-event-21.jpg",
+  "/__l5e/assets-v1/b7564fe1-bd1c-4c15-a4e9-7b6cf255ad51/valnix-event-22.jpg",
+  "/__l5e/assets-v1/f137f149-b491-4a94-9908-2f29c63c8637/valnix-event-23.jpg",
 ];
 
 const EVENT_PHOTOS = [
-  "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=400&q=70",
-  "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=400&q=70",
-  "https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=400&q=70",
-  "https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?auto=format&fit=crop&w=400&q=70",
-  "https://images.unsplash.com/photo-1531545514256-b1400bc00f31?auto=format&fit=crop&w=400&q=70",
-  "https://images.unsplash.com/photo-1559223694-98ed5e272fef?auto=format&fit=crop&w=400&q=70",
+  "/__l5e/assets-v1/e773295f-9193-4aae-9d7e-3a855018c0d9/valnix-event-6.jpg",
+  "/__l5e/assets-v1/dffe7aef-6f16-4582-bd39-c19ddcf42d39/valnix-event-7.jpg",
+  "/__l5e/assets-v1/3be5aa25-bb92-4ed5-ba01-615abbd8ec2e/valnix-event-8.jpg",
+  "/__l5e/assets-v1/69c567a5-a5e2-448d-89e6-962918493771/valnix-event-12.jpg",
+  "/__l5e/assets-v1/a4ceb581-a13c-45ba-a391-644b4bfcf9ec/valnix-event-13.jpg",
+  "/__l5e/assets-v1/ea788e5e-aade-4801-bb4c-d09099ab4697/valnix-event-14.jpg",
 ];
 
 const BRANCHES = [
@@ -109,7 +109,7 @@ function CompanyProfile() {
           <Badge n="02" color="bg-destructive" className="absolute top-3 right-3" />
           <div className="flex gap-3 items-start">
             <img
-              src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=400&q=70"
+              src="/__l5e/assets-v1/4b21aa95-8109-4f5c-8f10-d88f197ad558/valnix-event-24.jpg"
               alt="Conference"
               className="w-28 h-32 object-cover rounded-md shrink-0"
             />
@@ -129,7 +129,7 @@ function CompanyProfile() {
               </p>
             </div>
             <img
-              src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?auto=format&fit=crop&w=400&q=70"
+              src="/__l5e/assets-v1/5619bf9b-d21a-462a-9ce4-44536f2afbc6/valnix-event-25.jpg"
               alt="Gaming"
               className="w-28 h-28 object-cover rounded-md shrink-0"
             />
@@ -141,7 +141,7 @@ function CompanyProfile() {
           <Badge n="04" color="bg-primary" className="absolute top-3 right-3" />
           <div className="flex gap-3 items-start">
             <img
-              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=70"
+              src="/__l5e/assets-v1/c82fa356-7879-42fc-b39a-ba5930c10b9b/valnix-event-26.jpg"
               alt="Tech"
               className="w-28 h-32 object-cover rounded-md shrink-0"
             />
@@ -161,7 +161,7 @@ function CompanyProfile() {
               </p>
             </div>
             <img
-              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=400&q=70"
+              src="/__l5e/assets-v1/c903223d-6fe4-49b7-ab73-36237e015b30/valnix-event-27.jpg"
               alt="Team"
               className="w-28 h-32 object-cover rounded-md shrink-0"
             />
