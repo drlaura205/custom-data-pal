@@ -163,11 +163,6 @@ function Account() {
         </div>
       </Section>
 
-      <div className="grid gap-3">
-        <Button asChild variant="outline" className="h-14 gap-3"><Link to="/kyc"><IdCard size={30} />KYC</Link></Button>
-        <Button asChild variant="outline" className="h-14 gap-3"><Link to="/personal-info"><Lock size={30} />Personal information</Link></Button>
-      </div>
-
       <Button variant="ghost"
         onClick={() => { logout(); nav({ to: "/login" }); }}
         className="flex w-full items-center justify-center gap-2 rounded-full bg-card py-3 text-sm font-bold text-destructive shadow"
