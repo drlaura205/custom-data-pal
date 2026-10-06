@@ -1,4 +1,11 @@
 # Valnix refresh
+# Profile and photo icons
+- [ ] Introduce dimensional photo icons across employee pages while retaining recognizable controls.
+- [ ] Preserve personal information and both address/transaction-password settings; make login password settings functional.
+- [ ] Add a KYC personal-details form with persistent saving and accurate submission status.
+- [ ] Verify navigation, saving behavior and app status; report external-account verification limits.
+
+# Valnix refresh
 - [x] Apply selected Forest dashboard identity and Work labels across the app.
 - [x] Replace old logos and install icons; update fonts and page titles.
 - [x] Verify home, sign-in, registration, and shared styling without changing account or payment rules.
