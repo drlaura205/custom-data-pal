@@ -5,9 +5,9 @@ import { useApp } from "@/context/AppContext";
 import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { checkInviteCode } from "@/lib/invite.functions";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { toast } from "sonner";
-import { ChevronLeft, Smartphone, Lock, ShieldCheck, Heart, Headphones } from "lucide-react";
+import { ChevronLeft, Smartphone, Lock, ShieldCheck, Heart, Headphones, User, Mail, ChevronDown, Search } from "lucide-react";
 import logo from "@/assets/valnix-logo.svg";
 
 export const Route = createFileRoute("/register")({
@@ -32,59 +32,67 @@ function Register() {
   const [verify, setVerify] = useState("");
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [query, setQuery] = useState("");
 
-  const countries: { code: string; name: string; flag: string }[] = [
-    { code: "+591", name: "Bolivia", flag: "🇧🇴" },
-    { code: "+1", name: "USA / Canada", flag: "🇺🇸" },
-    { code: "+44", name: "United Kingdom", flag: "🇬🇧" },
-    { code: "+33", name: "France", flag: "🇫🇷" },
-    { code: "+49", name: "Germany", flag: "🇩🇪" },
-    { code: "+34", name: "Spain", flag: "🇪🇸" },
-    { code: "+39", name: "Italy", flag: "🇮🇹" },
-    { code: "+351", name: "Portugal", flag: "🇵🇹" },
-    { code: "+55", name: "Brazil", flag: "🇧🇷" },
-    { code: "+52", name: "Mexico", flag: "🇲🇽" },
-    { code: "+54", name: "Argentina", flag: "🇦🇷" },
-    { code: "+56", name: "Chile", flag: "🇨🇱" },
-    { code: "+57", name: "Colombia", flag: "🇨🇴" },
-    { code: "+58", name: "Venezuela", flag: "🇻🇪" },
-    { code: "+51", name: "Peru", flag: "🇵🇪" },
-    { code: "+593", name: "Ecuador", flag: "🇪🇨" },
-    { code: "+595", name: "Paraguay", flag: "🇵🇾" },
-    { code: "+598", name: "Uruguay", flag: "🇺🇾" },
-    { code: "+91", name: "India", flag: "🇮🇳" },
-    { code: "+86", name: "China", flag: "🇨🇳" },
-    { code: "+81", name: "Japan", flag: "🇯🇵" },
-    { code: "+82", name: "South Korea", flag: "🇰🇷" },
-    { code: "+62", name: "Indonesia", flag: "🇮🇩" },
-    { code: "+63", name: "Philippines", flag: "🇵🇭" },
-    { code: "+60", name: "Malaysia", flag: "🇲🇾" },
-    { code: "+65", name: "Singapore", flag: "🇸🇬" },
-    { code: "+66", name: "Thailand", flag: "🇹🇭" },
-    { code: "+84", name: "Vietnam", flag: "🇻🇳" },
-    { code: "+92", name: "Pakistan", flag: "🇵🇰" },
-    { code: "+880", name: "Bangladesh", flag: "🇧🇩" },
-    { code: "+971", name: "UAE", flag: "🇦🇪" },
-    { code: "+966", name: "Saudi Arabia", flag: "🇸🇦" },
-    { code: "+90", name: "Turkey", flag: "🇹🇷" },
-    { code: "+20", name: "Egypt", flag: "🇪🇬" },
-    { code: "+27", name: "South Africa", flag: "🇿🇦" },
-    { code: "+234", name: "Nigeria", flag: "🇳🇬" },
-    { code: "+254", name: "Kenya", flag: "🇰🇪" },
-    { code: "+212", name: "Morocco", flag: "🇲🇦" },
-    { code: "+7", name: "Russia", flag: "🇷🇺" },
-    { code: "+380", name: "Ukraine", flag: "🇺🇦" },
-    { code: "+48", name: "Poland", flag: "🇵🇱" },
-    { code: "+31", name: "Netherlands", flag: "🇳🇱" },
-    { code: "+32", name: "Belgium", flag: "🇧🇪" },
-    { code: "+41", name: "Switzerland", flag: "🇨🇭" },
-    { code: "+46", name: "Sweden", flag: "🇸🇪" },
-    { code: "+47", name: "Norway", flag: "🇳🇴" },
-    { code: "+45", name: "Denmark", flag: "🇩🇰" },
-    { code: "+358", name: "Finland", flag: "🇫🇮" },
-    { code: "+61", name: "Australia", flag: "🇦🇺" },
-    { code: "+64", name: "New Zealand", flag: "🇳🇿" },
+  const countries: { iso: string; code: string; name: string; flag: string }[] = [
+    { iso: "bo", code: "+591", name: "Bolivia", flag: "🇧🇴" },
+    { iso: "us", code: "+1", name: "USA / Canada", flag: "🇺🇸" },
+    { iso: "gb", code: "+44", name: "United Kingdom", flag: "🇬🇧" },
+    { iso: "fr", code: "+33", name: "France", flag: "🇫🇷" },
+    { iso: "de", code: "+49", name: "Germany", flag: "🇩🇪" },
+    { iso: "es", code: "+34", name: "Spain", flag: "🇪🇸" },
+    { iso: "it", code: "+39", name: "Italy", flag: "🇮🇹" },
+    { iso: "pt", code: "+351", name: "Portugal", flag: "🇵🇹" },
+    { iso: "br", code: "+55", name: "Brazil", flag: "🇧🇷" },
+    { iso: "mx", code: "+52", name: "Mexico", flag: "🇲🇽" },
+    { iso: "ar", code: "+54", name: "Argentina", flag: "🇦🇷" },
+    { iso: "cl", code: "+56", name: "Chile", flag: "🇨🇱" },
+    { iso: "co", code: "+57", name: "Colombia", flag: "🇨🇴" },
+    { iso: "ve", code: "+58", name: "Venezuela", flag: "🇻🇪" },
+    { iso: "pe", code: "+51", name: "Peru", flag: "🇵🇪" },
+    { iso: "ec", code: "+593", name: "Ecuador", flag: "🇪🇨" },
+    { iso: "py", code: "+595", name: "Paraguay", flag: "🇵🇾" },
+    { iso: "uy", code: "+598", name: "Uruguay", flag: "🇺🇾" },
+    { iso: "in", code: "+91", name: "India", flag: "🇮🇳" },
+    { iso: "cn", code: "+86", name: "China", flag: "🇨🇳" },
+    { iso: "jp", code: "+81", name: "Japan", flag: "🇯🇵" },
+    { iso: "kr", code: "+82", name: "South Korea", flag: "🇰🇷" },
+    { iso: "id", code: "+62", name: "Indonesia", flag: "🇮🇩" },
+    { iso: "ph", code: "+63", name: "Philippines", flag: "🇵🇭" },
+    { iso: "my", code: "+60", name: "Malaysia", flag: "🇲🇾" },
+    { iso: "sg", code: "+65", name: "Singapore", flag: "🇸🇬" },
+    { iso: "th", code: "+66", name: "Thailand", flag: "🇹🇭" },
+    { iso: "vn", code: "+84", name: "Vietnam", flag: "🇻🇳" },
+    { iso: "pk", code: "+92", name: "Pakistan", flag: "🇵🇰" },
+    { iso: "bd", code: "+880", name: "Bangladesh", flag: "🇧🇩" },
+    { iso: "ae", code: "+971", name: "UAE", flag: "🇦🇪" },
+    { iso: "sa", code: "+966", name: "Saudi Arabia", flag: "🇸🇦" },
+    { iso: "tr", code: "+90", name: "Turkey", flag: "🇹🇷" },
+    { iso: "eg", code: "+20", name: "Egypt", flag: "🇪🇬" },
+    { iso: "za", code: "+27", name: "South Africa", flag: "🇿🇦" },
+    { iso: "ng", code: "+234", name: "Nigeria", flag: "🇳🇬" },
+    { iso: "ke", code: "+254", name: "Kenya", flag: "🇰🇪" },
+    { iso: "ma", code: "+212", name: "Morocco", flag: "🇲🇦" },
+    { iso: "ru", code: "+7", name: "Russia", flag: "🇷🇺" },
+    { iso: "ua", code: "+380", name: "Ukraine", flag: "🇺🇦" },
+    { iso: "pl", code: "+48", name: "Poland", flag: "🇵🇱" },
+    { iso: "nl", code: "+31", name: "Netherlands", flag: "🇳🇱" },
+    { iso: "be", code: "+32", name: "Belgium", flag: "🇧🇪" },
+    { iso: "ch", code: "+41", name: "Switzerland", flag: "🇨🇭" },
+    { iso: "se", code: "+46", name: "Sweden", flag: "🇸🇪" },
+    { iso: "no", code: "+47", name: "Norway", flag: "🇳🇴" },
+    { iso: "dk", code: "+45", name: "Denmark", flag: "🇩🇰" },
+    { iso: "fi", code: "+358", name: "Finland", flag: "🇫🇮" },
+    { iso: "au", code: "+61", name: "Australia", flag: "🇦🇺" },
+    { iso: "nz", code: "+64", name: "New Zealand", flag: "🇳🇿" },
   ];
+
+  const selected = countries.find((c) => c.code === dialCode);
+  const q = query.trim().toLowerCase();
+  const filtered = countries.filter((c) => !q || c.name.toLowerCase().includes(q) || c.code.includes(q));
 
   const [captcha, setCaptcha] = useState("");
   useEffect(() => { setCaptcha(String(Math.floor(1000 + Math.random() * 9000))); }, []);
@@ -97,6 +105,8 @@ function Register() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (name.trim().length < 2 || name.trim().length > 80) return toast.error("Enter your full name");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim()) || email.trim().length > 255) return toast.error("Enter a valid email address");
     if (!phone) return toast.error("Phone number required");
     if (password.length < 6) return toast.error("Password must be 6+ characters");
     if (password !== confirm) return toast.error("Passwords do not match");
@@ -114,7 +124,7 @@ function Register() {
       setBusy(false);
       return toast.error("Could not verify invitation code. Try again.");
     }
-    const r = await register({ phone, password, invitationCode: code.trim() });
+    const r = await register({ phone, password, invitationCode: code.trim(), name: name.trim(), email: email.trim(), dialCode });
     if (!r.ok) { setBusy(false); return toast.error(r.msg); }
     const l = await login(phone, password);
     setBusy(false);
@@ -138,20 +148,25 @@ function Register() {
         <div className="mt-10 flex flex-col items-center text-center"><img src={logo} alt="" className="h-16 w-16" /><h1 className="mt-4 text-4xl font-semibold text-foreground">Valnix</h1><p className="mt-2 text-sm text-muted-foreground">Partner Ecosystem</p></div>
 
         <form onSubmit={submit} className="mt-10 space-y-3">
+          <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
+            <User size={20} className="text-primary" />
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" maxLength={80} autoComplete="name"
+              className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
+          </div>
+
+          <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
+            <Mail size={20} className="text-primary" />
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email address" maxLength={255} autoComplete="email"
+              className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
+          </div>
+
           <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 shadow-sm">
             <Smartphone size={20} className="text-primary ml-2" />
-            <Select value={dialCode} onValueChange={setDialCode}>
-              <SelectTrigger className="w-[110px] h-10 border-0 shadow-none focus:ring-0 bg-transparent px-2">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="max-h-72">
-                {countries.map((c) => (
-                  <SelectItem key={c.code} value={c.code}>
-                    <span className="mr-1">{c.flag}</span> {c.code}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <button type="button" onClick={() => setPickerOpen(true)} className="flex h-10 items-center gap-1.5 px-2 text-base">
+              {selected && <Flag iso={selected.iso} />}
+              <span>{dialCode}</span>
+              <ChevronDown size={16} className="text-muted-foreground" />
+            </button>
             <span className="h-4 w-px bg-secondary" />
             <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={t("phone_ph")}
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground py-2" />
@@ -203,6 +218,34 @@ function Register() {
         <div className="flex-1" />
       </div>
 
+      <Sheet open={pickerOpen} onOpenChange={setPickerOpen}>
+        <SheetContent side="bottom" className="mx-auto max-w-md rounded-t-2xl p-0">
+          <SheetHeader className="px-5 pt-5">
+            <SheetTitle>Select country</SheetTitle>
+          </SheetHeader>
+          <div className="px-5 py-3">
+            <div className="flex items-center gap-2 rounded-full border border-border bg-background px-4 py-3">
+              <Search size={16} className="text-muted-foreground" />
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search country or code"
+                className="w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
+            </div>
+          </div>
+          <ul className="max-h-[60vh] overflow-y-auto pb-6">
+            {filtered.map((c) => (
+              <li key={c.code}>
+                <button type="button" onClick={() => { setDialCode(c.code); setPickerOpen(false); setQuery(""); }}
+                  className={"flex w-full items-center gap-4 px-5 py-3.5 text-left hover:bg-secondary " + (c.code === dialCode ? "bg-secondary" : "")}>
+                  <Flag iso={c.iso} />
+                  <span className="flex-1 text-base">{c.name}</span>
+                  <span className="font-medium text-muted-foreground">{c.code}</span>
+                </button>
+              </li>
+            ))}
+            {filtered.length === 0 && <li className="px-5 py-6 text-center text-sm text-muted-foreground">No country found</li>}
+          </ul>
+        </SheetContent>
+      </Sheet>
+
       <a
         href="https://t.me/globalsuuport2"
         target="_blank"
@@ -216,4 +259,8 @@ function Register() {
       </a>
     </div>
   );
+}
+
+function Flag({ iso }: { iso: string }) {
+  return <img src={`https://flagcdn.com/w40/${iso}.png`} alt="" width={24} height={16} loading="lazy" className="h-4 w-6 rounded-sm object-cover shadow-sm" />;
 }
