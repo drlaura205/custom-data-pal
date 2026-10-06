@@ -8,7 +8,7 @@ import { useApp } from "@/context/AppContext";
 import { supabase } from "@/integrations/supabase/client";
 import {
   Users, IdCard, Wallet, Banknote, Factory, Lock, ShieldCheck,
-   FileText, ClipboardList, Network, LogOut, Download,
+   FileText, Network, LogOut, Download,
 } from "@/components/PhotoIcons";
 
 export const Route = createFileRoute("/account")({
@@ -123,11 +123,10 @@ function Account() {
             <p className="mt-1 text-3xl font-black">{user.referralRewards.toFixed(2)} <span className="text-xs font-bold">USDT</span></p>
           </div>
         </div>
-        <div className="grid grid-cols-4 py-4">
+        <div className="grid grid-cols-3 py-4">
           <MenuIcon to="/recharge" icon={Wallet} label="Recharge" />
           <MenuIcon to="/withdraw" icon={Banknote} label="Withdraw" />
           <MenuIcon to="/history" icon={FileText} label="Records" />
-          <MenuIcon to="/history" icon={ClipboardList} label="Bill" />
         </div>
       </div>
 
