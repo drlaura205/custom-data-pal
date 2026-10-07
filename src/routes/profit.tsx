@@ -46,14 +46,14 @@ function Earnings() {
       <section className="border-t border-border py-6" aria-labelledby="invitation-rewards">
         <h2 id="invitation-rewards" className="text-lg font-bold">{ar("Invitation rewards")}</h2>
         <p className="mt-2 mb-4 text-sm leading-6 text-muted-foreground">{ar("A: people you invite. B: their invitees. C: invitees of B.")}</p>
-        <table className="earnings-table"><caption className="sr-only">{ar("Invitation rewards by purchased machine level, in USDT")}</caption><thead><tr><th scope="col">{ar("Machine")}</th><th scope="col">{ar("A · 5%")}</th><th scope="col">{ar("B · 3%")}</th><th scope="col">{ar("C · 1%")}</th></tr></thead><tbody>{ar(paidTiers.map((tier) => <tr key={tier.name}><th scope="row">{ar(tier.name)}</th><td>{ar((tier.price * 0.05).toFixed(2))}</td><td>{ar((tier.price * 0.03).toFixed(2))}</td><td>{ar((tier.price * 0.01).toFixed(2))}</td></tr>))}</tbody></table>
+        <table className="earnings-table"><caption className="sr-only">{ar("Invitation rewards by purchased machine level, in USDT")}</caption><thead><tr><th scope="col">{ar("Machine")}</th><th scope="col">{ar("A · 9%")}</th><th scope="col">{ar("B · 3%")}</th><th scope="col">{ar("C · 1%")}</th></tr></thead><tbody>{ar(paidTiers.map((tier) => <tr key={tier.name}><th scope="row">{ar(tier.name)}</th><td>{ar((tier.price * 0.09).toFixed(2))}</td><td>{ar((tier.price * 0.03).toFixed(2))}</td><td>{ar((tier.price * 0.01).toFixed(2))}</td></tr>))}</tbody></table>
         <p className="mt-3 text-xs leading-5 text-muted-foreground">{ar("Calculated from the invited member’s machine purchase price.")}</p>
       </section>
 
       <section className="border-t border-border py-6" aria-labelledby="team-bonus">
         <h2 id="team-bonus" className="text-lg font-bold">{ar("Team work bonus")}</h2>
         <p className="mt-2 mb-4 text-sm leading-6 text-muted-foreground">{ar("A share of eligible team members’ completed work earnings.")}</p>
-        <table className="earnings-table"><caption className="sr-only">{ar("Team work bonus rates")}</caption><thead><tr><th scope="col">{ar("Team level")}</th><th scope="col">{ar("Rate")}</th></tr></thead><tbody>{ar([{level:"A",rate:"5%"},{level:"B",rate:"3%"},{level:"C",rate:"1%"}].map((item) => <tr key={item.level}><th scope="row">{ar("Level")}{ar(item.level)}</th><td className="font-bold">{ar(item.rate)}</td></tr>))}</tbody></table>
+        <table className="earnings-table"><caption className="sr-only">{ar("Team work bonus rates")}</caption><thead><tr><th scope="col">{ar("Team level")}</th><th scope="col">{ar("Rate")}</th></tr></thead><tbody>{ar([{level:"A",rate:"9%"},{level:"B",rate:"3%"},{level:"C",rate:"1%"}].map((item) => <tr key={item.level}><th scope="row">{ar("Level")}{ar(item.level)}</th><td className="font-bold">{ar(item.rate)}</td></tr>))}</tbody></table>
         <p className="mt-3 text-xs leading-5 text-muted-foreground">{ar("C1 and above only. Members must be at your machine level or below; Intern work earns no team bonus.")}</p>
         <Button asChild variant="outline" className="mt-5 w-full"><Link to="/team">{ar("Team reports")}<ArrowUpRight size={16} /></Link></Button>
       </section>
