@@ -42,7 +42,7 @@ function Home() {
         </Link>
         <div className="flex shrink-0 items-center gap-0.5">
           <LanguageMenu variant="icon" className="home-language" />
-          <Button asChild variant="ghost" size="icon" title={ar("Online service")}><a href="https://t.me/gicsupp" target="_blank" rel="noopener noreferrer" aria-label={ar("Online service")}><Headphones /></a></Button>
+          <Button asChild variant="ghost" size="icon" title={ar("Online service")}><a href="https://t.me/camilavalnix" target="_blank" rel="noopener noreferrer" aria-label={ar("Online service")}><Headphones /></a></Button>
           <Button asChild variant="ghost" size="icon" title={ar("Announcements")}><a href="#/home" onClick={(event) => { event.preventDefault(); document.getElementById("home-announcements")?.scrollIntoView({ behavior: "smooth" }); }} aria-label={ar("Announcements")}><Bell /></a></Button>
         </div>
       </header>
