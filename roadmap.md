@@ -1,3 +1,8 @@
+# Registration email verification
+- [ ] Set up branded email sending: waiting for the user to complete the sender-domain setup dialog.
+- [ ] Add compact six-digit email code input and Send button; implement verified registration without changing existing login identifiers.
+- [ ] Apply Valnix email branding and verify sending and code validation after sender setup.
+
 # Intern and withdrawal update
 - [x] Set Intern to one day and two $1 tasks; align work limits and trial displays.
 - [x] Apply $5 withdrawal minimum and refunded-address confirmation across existing checks and admin displays.
