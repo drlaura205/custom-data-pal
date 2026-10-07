@@ -13,3 +13,5 @@
 - Store self-declared personal details in authenticated user metadata, never identity-verification status; this preserves the connected provider without requiring new profile columns.
 - Change login passwords through authenticated auth APIs after verifying the current password; preserve synthetic login emails and never replace them with contact email.
 - Keep equipment details and purchase controls together in the catalog item, deriving prices and earnings from TIERS and retaining the existing purchase operation.
+- Keep the Earnings guide at the legacy /profit URL for existing links; derive machine comparisons from TIERS and keep longer estimates in a disclosure.
+- Reuse the selected bundled logo for brand placements and derive favicon/install icons from that same image so identity remains consistent.
