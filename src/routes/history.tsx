@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -9,10 +10,10 @@ import { WithdrawalSteps, normalizeWithdrawStatus } from "@/components/Withdrawa
 
 export const Route = createFileRoute("/history")({
   head: () => ({ meta: [
-    { title: "Valnix | Financial Records" },
-    { name: "description", content: "Valnix financial records: access your employee account, work items and earnings." },
-    { property: "og:title", content: "Valnix | Financial Records" },
-    { property: "og:description", content: "Valnix financial records: access your employee account, work items and earnings." },
+    { title: ar("Valnix | Financial Records") },
+    { name: "description", content: ar("Valnix financial records: access your employee account, work items and earnings.") },
+    { property: "og:title", content: ar("Valnix | Financial Records") },
+    { property: "og:description", content: ar("Valnix financial records: access your employee account, work items and earnings.") },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -123,9 +124,7 @@ function History() {
         <Button variant="ghost" onClick={() => navigate({ to: "/account" })}>
           <ChevronLeft size={26} className="text-muted-foreground" />
         </Button>
-        <h1 className="absolute left-1/2 -translate-x-1/2 text-lg font-semibold text-foreground">
-          My wallet
-        </h1>
+        <h1 className="absolute left-1/2 -translate-x-1/2 text-lg font-semibold text-foreground">{ar("My wallet")}</h1>
       </div>
 
       {/* Balance + Actions card */}
@@ -134,32 +133,28 @@ function History() {
           <div className="grid grid-cols-2 gap-2 text-center">
             <div>
               <p className="text-3xl font-black text-primary tracking-normal">
-                {mainBalance.toFixed(4)}
+                {ar(mainBalance.toFixed(4))}
               </p>
-              <p className="mt-1 text-sm text-muted-foreground">Main Wallet</p>
+              <p className="mt-1 text-sm text-muted-foreground">{ar("Main Wallet")}</p>
             </div>
             <div>
               <p className="text-3xl font-black text-primary tracking-normal">
-                {commission.toFixed(4)}
+                {ar(commission.toFixed(4))}
               </p>
-              <p className="mt-1 text-sm text-muted-foreground">Commission Wallet</p>
+              <p className="mt-1 text-sm text-muted-foreground">{ar("Commission Wallet")}</p>
             </div>
           </div>
           <div className="mt-3 border-t border-border/40" />
           <div className="grid grid-cols-2 mt-3 text-center text-base font-bold">
-            <Link to="/recharge" className="text-primary hover:opacity-90">
-              Recharge
-            </Link>
-            <Link to="/withdraw" className="text-foreground hover:opacity-90 border-l border-border/40">
-              Withdrawal
-            </Link>
+            <Link to="/recharge" className="text-primary hover:opacity-90">{ar("Recharge")}</Link>
+            <Link to="/withdraw" className="text-foreground hover:opacity-90 border-l border-border/40">{ar("Withdrawal")}</Link>
           </div>
         </div>
       </div>
 
       {/* Sub tabs */}
       <div className="mt-4 grid grid-cols-2 bg-secondary/30 backdrop-blur-sm">
-        {(["deposits", "withdrawals"] as const).map((t) => {
+        {ar((["deposits", "withdrawals"] as const).map((t) => {
           const active = tab === t;
           const label = t === "deposits" ? "Recharge record" : "Withdrawal record";
           return (
@@ -169,58 +164,58 @@ function History() {
               className="relative py-3 text-center text-[15px] font-semibold"
             >
               <span className={active ? "text-primary font-bold" : "text-muted-foreground"}>
-                {label}
+                {ar(label)}
               </span>
-              {active && (
+              {ar(active && (
                 <span className="absolute bottom-1.5 left-1/2 h-1 w-16 -translate-x-1/2 rounded-full bg-primary" />
-              )}
+              ))}
             </Button>
           );
-        })}
+        }))}
       </div>
 
       {/* List */}
       <div className="px-3 mt-3 space-y-2.5">
-        {loading && (
-          <p className="text-center text-sm text-muted-foreground py-10">Loading…</p>
-        )}
+        {ar(loading && (
+          <p className="text-center text-sm text-muted-foreground py-10">{ar("Loading…")}</p>
+        ))}
 
-        {!loading && list.length === 0 && (
-          <p className="text-center text-sm text-muted-foreground py-10">No more data</p>
-        )}
+        {ar(!loading && list.length === 0 && (
+          <p className="text-center text-sm text-muted-foreground py-10">{ar("No more data")}</p>
+        ))}
 
-        {!loading && list.map((row) => (
+        {ar(!loading && list.map((row) => (
           <div
             key={row.key}
             className="rounded-2xl bg-card px-4 py-3 shadow-sm"
           >
             <div className="flex items-start justify-between gap-3">
-              <p className="text-[13px] font-medium text-muted-foreground truncate">{row.ref}</p>
-              <p className="text-[12px] font-medium text-muted-foreground whitespace-nowrap">{row.date}</p>
+              <p className="text-[13px] font-medium text-muted-foreground truncate">{ar(row.ref)}</p>
+              <p className="text-[12px] font-medium text-muted-foreground whitespace-nowrap">{ar(row.date)}</p>
             </div>
             <div className="mt-1 flex items-end justify-between">
               <p className="text-2xl font-bold text-primary">
-                {tab === "deposits"
+                {ar(tab === "deposits"
                   ? effectiveDepositAmount(row.amount, user.tier).toFixed(2)
-                  : row.amount.toFixed(2)} <span className="text-xs text-muted-foreground font-normal">USDT</span>
+                  : row.amount.toFixed(2))} <span className="text-xs text-muted-foreground font-normal">{ar("USDT")}</span>
               </p>
-              {tab === "deposits" && (
+              {ar(tab === "deposits" && (
                 <p className={`text-sm font-bold ${row.status === "Completed" ? "text-primary" : row.status === "Rejected" ? "text-destructive" : "text-primary"}`}>
-                  {row.status}
+                  {ar(row.status)}
                 </p>
-              )}
+              ))}
             </div>
-            {tab === "withdrawals" && (
+            {ar(tab === "withdrawals" && (
               <div className="mt-3 pt-3 border-t border-border">
                 <WithdrawalSteps status={normalizeWithdrawStatus(row.rawStatus)} />
               </div>
-            )}
+            ))}
           </div>
-        ))}
+        )))}
 
-        {!loading && list.length > 0 && (
-          <p className="text-center text-xs text-muted-foreground py-4">No more data</p>
-        )}
+        {ar(!loading && list.length > 0 && (
+          <p className="text-center text-xs text-muted-foreground py-4">{ar("No more data")}</p>
+        ))}
       </div>
     </div>
   );

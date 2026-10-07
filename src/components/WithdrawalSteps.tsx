@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { Check, Clock, Loader2, Wallet, XCircle } from "@/components/PhotoIcons";
 
 export type WStatus = "Pending" | "Processing" | "Paid" | "Rejected";
@@ -26,7 +27,7 @@ export function WithdrawalSteps({
     return (
       <div className="flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-primary">
         <Check size={16} />
-        <span className="text-sm font-semibold">Refund</span>
+        <span className="text-sm font-semibold">{ar("Refund")}</span>
       </div>
     );
   }
@@ -35,7 +36,7 @@ export function WithdrawalSteps({
 
   return (
     <div className={`flex items-center ${compact ? "gap-1" : "gap-2"} w-full`}>
-      {STEPS.map((step, i) => {
+      {ar(STEPS.map((step, i) => {
         const done = i < activeIdx;
         const active = i === activeIdx;
         const Icon = done ? Check : active ? (i === 1 ? Loader2 : i === 2 ? Wallet : Clock) : Clock;
@@ -54,17 +55,17 @@ export function WithdrawalSteps({
                   ${done ? "text-primary" : active ? "text-primary" : "text-muted-foreground"}
                 `}
               >
-                {step.label}
+                {ar(step.label)}
               </span>
             </div>
-            {i < STEPS.length - 1 && (
+            {ar(i < STEPS.length - 1 && (
               <div
                 className={`flex-1 h-0.5 mx-1 -mt-4 rounded ${i < activeIdx ? "bg-primary" : "bg-secondary"}`}
               />
-            )}
+            ))}
           </div>
         );
-      })}
+      }))}
     </div>
   );
 }

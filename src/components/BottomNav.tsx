@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { Link, useLocation } from "@tanstack/react-router";
 import { Home, LayoutGrid, Factory, TrendingUp, User } from "@/components/PhotoIcons";
 
@@ -14,7 +15,7 @@ export function BottomNav({ homeStyle = false }: { homeStyle?: boolean }) {
   return (
     <nav className={`fixed bottom-0 left-1/2 z-40 w-full max-w-md -translate-x-1/2 border-t border-border bg-card/95 backdrop-blur-md shadow-card ${homeStyle ? "home-bottom-nav" : ""}`}>
       <ul className="grid grid-cols-5">
-        {items.map(({ to, label, icon: Icon }) => {
+        {ar(items.map(({ to, label, icon: Icon }) => {
           const active = loc.pathname === to;
           return (
             <li key={to}>
@@ -32,12 +33,12 @@ export function BottomNav({ homeStyle = false }: { homeStyle?: boolean }) {
                     active ? "text-primary" : "text-muted-foreground"
                   }`}
                 >
-                  {label}
+                  {ar(label)}
                 </span>
               </Link>
             </li>
           );
-        })}
+        }))}
       </ul>
     </nav>
   );

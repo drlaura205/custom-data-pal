@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { createFileRoute } from "@tanstack/react-router";
 import { Users, Wallet, TrendingUp, AlertCircle } from "lucide-react";
 import { AdminGate } from "@/components/AdminLayout";
@@ -6,10 +7,10 @@ import { TIERS } from "@/lib/equipment";
 
 export const Route = createFileRoute("/kasongo1/dashboard")({
   head: () => ({ meta: [
-    { title: "Valnix | Admin Dashboard" },
-    { name: "description", content: "Valnix admin dashboard: manage your employee platform." },
-    { property: "og:title", content: "Valnix | Admin Dashboard" },
-    { property: "og:description", content: "Valnix admin dashboard: manage your employee platform." },
+    { title: ar("Valnix | Admin Dashboard") },
+    { name: "description", content: ar("Valnix admin dashboard: manage your employee platform.") },
+    { property: "og:title", content: ar("Valnix | Admin Dashboard") },
+    { property: "og:description", content: ar("Valnix admin dashboard: manage your employee platform.") },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -36,44 +37,44 @@ function Dashboard() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-bold text-muted-foreground">Dashboard</h1>
-        <p className="text-sm text-muted-foreground mt-1">Real-time platform metrics & activity</p>
+        <h1 className="text-2xl font-bold text-muted-foreground">{ar("Dashboard")}</h1>
+        <p className="text-sm text-muted-foreground mt-1">{ar("Real-time platform metrics & activity")}</p>
       </header>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {cards.map((c) => (
+        {ar(cards.map((c) => (
           <div key={c.label} className={`relative rounded-2xl border border-border bg-gradient-to-br ${c.accent} p-5 overflow-hidden`}>
-            {c.danger && <span className="absolute top-3 right-3 h-2 w-2 rounded-full bg-destructive animate-pulse" />}
+            {ar(c.danger && <span className="absolute top-3 right-3 h-2 w-2 rounded-full bg-destructive animate-pulse" />)}
             <c.icon className={c.iconClr} size={20} />
-            <p className="mt-3 text-xs uppercase tracking-normal text-muted-foreground">{c.label}</p>
-            <p className="mt-1 text-2xl font-black text-muted-foreground">{c.value}</p>
+            <p className="mt-3 text-xs uppercase tracking-normal text-muted-foreground">{ar(c.label)}</p>
+            <p className="mt-1 text-2xl font-black text-muted-foreground">{ar(c.value)}</p>
           </div>
-        ))}
+        )))}
       </div>
 
       <div className="rounded-2xl border border-border bg-secondary/60 p-5">
-        <h2 className="text-sm font-bold text-muted-foreground mb-4">Recent Activity</h2>
+        <h2 className="text-sm font-bold text-muted-foreground mb-4">{ar("Recent Activity")}</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-xs uppercase text-muted-foreground border-b border-border">
               <tr>
-                <th className="text-left py-2 px-2">Type</th>
-                <th className="text-left py-2 px-2">User</th>
-                <th className="text-left py-2 px-2">Amount</th>
-                <th className="text-left py-2 px-2">Date</th>
-                <th className="text-left py-2 px-2">Status</th>
+                <th className="text-left py-2 px-2">{ar("Type")}</th>
+                <th className="text-left py-2 px-2">{ar("User")}</th>
+                <th className="text-left py-2 px-2">{ar("Amount")}</th>
+                <th className="text-left py-2 px-2">{ar("Date")}</th>
+                <th className="text-left py-2 px-2">{ar("Status")}</th>
               </tr>
             </thead>
             <tbody>
-              {recent.map((r) => (
+              {ar(recent.map((r) => (
                 <tr key={`${r.type}-${r.id}`} className="border-b border-border/60">
-                  <td className="py-2.5 px-2"><span className={`text-xs px-2 py-0.5 rounded-md ${r.type === "Deposit" ? "bg-primary/15 text-primary" : "bg-primary/15 text-primary"}`}>{r.type}</span></td>
-                  <td className="py-2.5 px-2 font-mono text-xs">{r.userId}</td>
-                  <td className="py-2.5 px-2 font-semibold">${r.amount}</td>
-                  <td className="py-2.5 px-2 text-muted-foreground text-xs">{r.date}</td>
+                  <td className="py-2.5 px-2"><span className={`text-xs px-2 py-0.5 rounded-md ${r.type === "Deposit" ? "bg-primary/15 text-primary" : "bg-primary/15 text-primary"}`}>{ar(r.type)}</span></td>
+                  <td className="py-2.5 px-2 font-mono text-xs">{ar(r.userId)}</td>
+                  <td className="py-2.5 px-2 font-semibold">${ar(r.amount)}</td>
+                  <td className="py-2.5 px-2 text-muted-foreground text-xs">{ar(r.date)}</td>
                   <td className="py-2.5 px-2"><StatusBadge status={r.status} /></td>
                 </tr>
-              ))}
+              )))}
             </tbody>
           </table>
         </div>
@@ -89,5 +90,5 @@ function StatusBadge({ status }: { status: string }) {
     Paid: "bg-primary/15 text-primary border-primary/30",
     Rejected: "bg-destructive/15 text-destructive border-destructive/30",
   };
-  return <span className={`text-[10px] font-bold uppercase tracking-normal px-2 py-0.5 rounded border ${map[status] || ""}`}>{status}</span>;
+  return <span className={`text-[10px] font-bold uppercase tracking-normal px-2 py-0.5 rounded border ${map[status] || ""}`}>{ar(status)}</span>;
 }

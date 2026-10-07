@@ -1,5 +1,9 @@
 # Architecture rules
 
+- Translate presentation text through the shared Arabic formatter, never stored values, user names, credentials or RPC identifiers; this preserves financial and identity behavior.
+- Display paid equipment as V1–V8 while retaining internal account tier IDs; this keeps existing purchases and work credits compatible.
+- Derive the profile's single Total deposit panel from approved deposit records and its name from authenticated user metadata; balances remain independent.
+
 - Keep home-specific navigation and service visibility behind optional shell props so the employee home redesign does not restyle other pages.
 - Keep home slideshow imagery local to its presentation component; equipment catalog and account behavior remain independent of promotional images.
 - Derive employee home task and earnings figures from AppContext; never replace them with sample balances or totals.

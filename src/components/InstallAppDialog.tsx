@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -47,89 +48,86 @@ export function InstallAppDialog({ open, onOpenChange }: { open: boolean; onOpen
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-sm rounded-2xl">
         <DialogHeader className="items-center text-center">
-          <img src="/app-icon-192.png" alt="Valnix app" width={64} height={64} className="rounded-2xl shadow-lg" />
-          <DialogTitle className="mt-2">{platform ? "Install Valnix App" : "Choose Platform"}</DialogTitle>
+          <img src="/app-icon-192.png" alt={ar("Valnix app")} width={64} height={64} className="rounded-2xl shadow-lg" />
+          <DialogTitle className="mt-2">{ar(platform ? "Install Valnix App" : "Choose Platform")}</DialogTitle>
           <DialogDescription>
-            {platform
+            {ar(platform
               ? "Follow the steps below to add Valnix to your home screen."
-              : "Select your device type to start the install."}
+              : "Select your device type to start the install.")}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-3 pt-2">
-          {!platform && (
+          {ar(!platform && (
             <div className="grid grid-cols-2 gap-3">
               <Button variant="ghost"
                 onClick={() => setPlatform("android")}
                 className="flex flex-col items-center gap-2 rounded-2xl border border-border p-5 active:scale-95 transition hover:bg-background"
               >
                 <Smartphone size={32} className="text-primary" />
-                <span className="text-sm font-semibold text-foreground">Android</span>
+                <span className="text-sm font-semibold text-foreground">{ar("Android")}</span>
               </Button>
               <Button variant="ghost"
                 onClick={() => setPlatform("ios")}
                 className="flex flex-col items-center gap-2 rounded-2xl border border-border p-5 active:scale-95 transition hover:bg-background"
               >
                 <Apple size={32} className="text-foreground" />
-                <span className="text-sm font-semibold text-foreground">iPhone / iPad</span>
+                <span className="text-sm font-semibold text-foreground">{ar("iPhone / iPad")}</span>
               </Button>
             </div>
-          )}
+          ))}
 
-          {platform === "android" && (
+          {ar(platform === "android" && (
             <div className="rounded-xl border border-border p-4">
-              {installed ? (
-                <p className="text-sm text-primary text-center">App installed successfully!</p>
+              {ar(installed ? (
+                <p className="text-sm text-primary text-center">{ar("App installed successfully!")}</p>
               ) : deferred ? (
                 <Button variant="ghost"
                   onClick={triggerInstall}
                   className="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3 text-sm font-bold text-primary-foreground active:scale-95"
                 >
-                  <Download size={16} /> Install App
-                </Button>
+                  <Download size={16} />{ar("Install App")}</Button>
               ) : (
                 <>
-                  <p className="text-sm text-foreground text-center font-medium">Manual Install</p>
+                  <p className="text-sm text-foreground text-center font-medium">{ar("Manual Install")}</p>
                   <ol className="mt-2 space-y-1 text-xs text-foreground">
-                    <li>Open this site in <b>Chrome</b>.</li>
-                    <li>Tap the <b>⋮</b> menu (top right).</li>
-                    <li>Choose <b>“Install app”</b> or <b>“Add to Home screen”</b>.</li>
+                    <li>{ar("Open this site in")}<b>{ar("Chrome")}</b>.</li>
+                    <li>{ar("Tap the")}<b>⋮</b>{ar("menu (top right).")}</li>
+                    <li>{ar("Choose")}<b>{ar("“Install app”")}</b>{ar("or")}<b>{ar("“Add to Home screen”")}</b>.</li>
                   </ol>
                 </>
-              )}
+              ))}
               <Button variant="ghost"
                 onClick={() => setPlatform(null)}
                 className="mt-3 flex w-full items-center justify-center gap-1 text-xs text-muted-foreground hover:text-foreground"
               >
-                <ArrowLeft size={14} /> Back
-              </Button>
+                <ArrowLeft size={14} />{ar("Back")}</Button>
             </div>
-          )}
+          ))}
 
-          {platform === "ios" && (
+          {ar(platform === "ios" && (
             <div className="rounded-xl border border-border p-4">
               <ol className="space-y-2 text-sm text-foreground">
                 <li className="flex items-start gap-2">
                   <span className="font-bold">1.</span>
-                  <span>Open this page in <b>Safari</b>.</span>
+                  <span>{ar("Open this page in")}<b>{ar("Safari")}</b>.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="font-bold">2.</span>
-                  <span>Tap the <Share size={14} className="inline align-text-bottom" /> <b>Share</b> button.</span>
+                  <span>{ar("Tap the")}<Share size={14} className="inline align-text-bottom" /> <b>{ar("Share")}</b>{ar("button.")}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="font-bold">3.</span>
-                  <span>Choose <Plus size={14} className="inline align-text-bottom" /> <b>Add to Home Screen</b>.</span>
+                  <span>{ar("Choose")}<Plus size={14} className="inline align-text-bottom" /> <b>{ar("Add to Home Screen")}</b>.</span>
                 </li>
               </ol>
               <Button variant="ghost"
                 onClick={() => setPlatform(null)}
                 className="mt-4 flex w-full items-center justify-center gap-1 text-xs text-muted-foreground hover:text-foreground"
               >
-                <ArrowLeft size={14} /> Back
-              </Button>
+                <ArrowLeft size={14} />{ar("Back")}</Button>
             </div>
-          )}
+          ))}
         </div>
       </DialogContent>
     </Dialog>

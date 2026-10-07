@@ -1,12 +1,13 @@
+import { ar } from "@/lib/arabic";
 import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { useAdmin } from "@/context/AdminContext";
 
 export const Route = createFileRoute("/kasongo1/")({
   head: () => ({ meta: [
-    { title: "Valnix | Admin Console" },
-    { name: "description", content: "Valnix admin console: manage your employee platform." },
-    { property: "og:title", content: "Valnix | Admin Console" },
-    { property: "og:description", content: "Valnix admin console: manage your employee platform." },
+    { title: ar("Valnix | Admin Console") },
+    { name: "description", content: ar("Valnix admin console: manage your employee platform.") },
+    { property: "og:title", content: ar("Valnix | Admin Console") },
+    { property: "og:description", content: ar("Valnix admin console: manage your employee platform.") },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),

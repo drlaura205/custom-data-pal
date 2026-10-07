@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Headphones, IdCard } from "@/components/PhotoIcons";
@@ -6,10 +7,10 @@ import { useApp } from "@/context/AppContext";
 
 export const Route = createFileRoute("/personal-info")({
   head: () => ({ meta: [
-    { title: "Valnix | Personal Information" },
-    { name: "description", content: "Valnix personal information: access your employee account, work items and earnings." },
-    { property: "og:title", content: "Valnix | Personal Information" },
-    { property: "og:description", content: "Valnix personal information: access your employee account, work items and earnings." },
+    { title: ar("Valnix | Personal Information") },
+    { name: "description", content: ar("Valnix personal information: access your employee account, work items and earnings.") },
+    { property: "og:title", content: ar("Valnix | Personal Information") },
+    { property: "og:description", content: ar("Valnix personal information: access your employee account, work items and earnings.") },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -31,35 +32,35 @@ function PersonalInfo() {
         <Button variant="ghost" onClick={() => nav({ to: "/account" })} className="absolute left-3 top-12 flex h-9 w-9 items-center justify-center">
           <ChevronLeft size={24} className="text-muted-foreground" />
         </Button>
-        <h1 className="text-center text-lg font-bold text-foreground">Personal information</h1>
+        <h1 className="text-center text-lg font-bold text-foreground">{ar("Personal information")}</h1>
       </div>
 
       <div className="flex-1 bg-background">
-        <Row label="Head portrait" to="/personal-info">
+        <Row label={ar("Head portrait")} to="/personal-info">
            <IdCard size={36} />
         </Row>
-        <Row label="Mobile number">
-          <span className="text-foreground">{phoneDigits}</span>
+        <Row label={ar("Mobile number")}>
+          <span className="text-foreground">{ar(phoneDigits)}</span>
         </Row>
-         <Row label="Name" to="/kyc"><span className="text-muted-foreground">Click Settings</span></Row>
-        <Row label="Wallet address (TRC-20)" to="/wallet-address">
+         <Row label={ar("Name")} to="/kyc"><span className="text-muted-foreground">{ar("Click Settings")}</span></Row>
+        <Row label={ar("Wallet address (TRC-20)")} to="/wallet-address">
           <span className={user.walletAddress ? "text-foreground max-w-[160px] truncate" : "text-muted-foreground"}>
-            {user.walletAddress || "Click Settings"}
+            {ar(user.walletAddress || "Click Settings")}
           </span>
         </Row>
-        <Row label="Wallet address (BEP-20)" to="/wallet-address-bep20">
+        <Row label={ar("Wallet address (BEP-20)")} to="/wallet-address-bep20">
           <span className={user.walletAddressBep20 ? "text-foreground max-w-[160px] truncate" : "text-muted-foreground"}>
-            {user.walletAddressBep20 || "Click Settings"}
+            {ar(user.walletAddressBep20 || "Click Settings")}
           </span>
         </Row>
-         <Row label="Login password" to="/login-password"><span className="text-muted-foreground">Click Settings</span></Row>
-        <Row label="Fund password" to="/fund-password">
+         <Row label={ar("Login password")} to="/login-password"><span className="text-muted-foreground">{ar("Click Settings")}</span></Row>
+        <Row label={ar("Fund password")} to="/fund-password">
           <span className={user.fundPassword ? "text-foreground" : "text-muted-foreground"}>
-            {user.fundPassword ? "••••••" : "Click Settings"}
+            {ar(user.fundPassword ? "••••••" : "Click Settings")}
           </span>
         </Row>
-        <Row label={<span className="text-muted-foreground">Empty the cache</span>} to="/personal-info" />
-         <Row label="KYC · Personal details" to="/kyc"><span className="text-muted-foreground">Click Settings</span></Row>
+        <Row label={<span className="text-muted-foreground">{ar("Empty the cache")}</span>} to="/personal-info" />
+         <Row label={ar("KYC · Personal details")} to="/kyc"><span className="text-muted-foreground">{ar("Click Settings")}</span></Row>
       </div>
 
       {/* Online Service floating */}
@@ -67,16 +68,14 @@ function PersonalInfo() {
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg">
           <Headphones size={22} />
         </span>
-        <span className="mt-1 text-[11px] font-bold text-foreground leading-tight text-center">Online<br/>Service</span>
+        <span className="mt-1 text-[11px] font-bold text-foreground leading-tight text-center">{ar("Online")}<br/>{ar("Service")}</span>
       </Link>
 
       {/* Exit login */}
       <Button variant="ghost"
         onClick={() => { logout(); nav({ to: "/login" }); }}
         className="w-full bg-gradient-to-r from-secondary to-primary py-4 text-base font-bold text-primary-foreground active:scale-[0.99]"
-      >
-        Exit login
-      </Button>
+      >{ar("Exit login")}</Button>
     </div>
   );
 }
@@ -84,12 +83,12 @@ function PersonalInfo() {
 function Row({ label, children, to }: { label: React.ReactNode; children?: React.ReactNode; to?: string }) {
   const content = (
     <div className="flex items-center justify-between bg-card px-5 py-4 border-b border-border">
-      <span className="text-[15px] font-bold text-foreground">{label}</span>
+      <span className="text-[15px] font-bold text-foreground">{ar(label)}</span>
       <div className="flex items-center gap-2 text-sm">
-        {children}
-        {to && <ChevronRight size={18} className="text-muted-foreground" />}
+        {ar(children)}
+        {ar(to && <ChevronRight size={18} className="text-muted-foreground" />)}
       </div>
     </div>
   );
-  return to ? <Link to={to as any} className="block active:bg-background">{content}</Link> : content;
+  return to ? <Link to={to as any} className="block active:bg-background">{ar(content)}</Link> : content;
 }

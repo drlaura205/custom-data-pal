@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
@@ -13,10 +14,10 @@ import { getDailyWorkLimit, getWorkReward, isInternTrialExpired } from "@/lib/eq
 
 export const Route = createFileRoute("/job")({
   head: () => ({ meta: [
-    { title: "Valnix | Work" },
-    { name: "description", content: "Valnix work: access your employee account, work items and earnings." },
-    { property: "og:title", content: "Valnix | Work" },
-    { property: "og:description", content: "Valnix work: access your employee account, work items and earnings." },
+    { title: ar("Valnix | Work") },
+    { name: "description", content: ar("Valnix work: access your employee account, work items and earnings.") },
+    { property: "og:title", content: ar("Valnix | Work") },
+    { property: "og:description", content: ar("Valnix work: access your employee account, work items and earnings.") },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -68,15 +69,15 @@ function Job() {
   const startWork = (idx: number) => {
     if (busy.current || idx < completedCount) return;
     if (doneToday >= workLimit) {
-      toast.error(completedMessage);
+      toast.error(ar(completedMessage));
       return;
     }
     if (!isTaskDayOpen(user.tier)) {
-      toast.error(`Work for ${user.tier} is only available ${taskDaysLabel(user.tier)}.`);
+      toast.error(ar(`Work for ${user.tier} is only available ${taskDaysLabel(user.tier)}.`));
       return;
     }
     if (user.tier === "Intern" && isInternTrialExpired(user.createdAt)) {
-      toast.error("Intern trial expired. Upgrade to continue.");
+      toast.error(ar("Intern trial expired. Upgrade to continue."));
       return;
     }
     busy.current = true;
@@ -92,10 +93,10 @@ function Job() {
       void (async () => {
         try {
           const result = await completeTask(getWorkReward(tierInfo, idx));
-          if (result.ok) toast.success(result.msg);
-          else toast.error(result.msg || "Could not credit work");
+          if (result.ok) toast.success(ar(result.msg));
+          else toast.error(ar(result.msg || "Could not credit work"));
         } catch {
-          toast.error("Could not confirm credit. Refresh your account before trying again.");
+          toast.error(ar("Could not confirm credit. Refresh your account before trying again."));
         } finally {
           busy.current = false;
           if (mounted.current) { setRunning(null); setProgress(0); }
@@ -110,47 +111,47 @@ function Job() {
   return (
     <div className="pb-6">
       <div className="flex items-center justify-between bg-secondary/70 px-4 py-3.5">
-        <Link to="/home" aria-label="Back to home" className="text-foreground/70"><ChevronLeft size={22} /></Link>
-        <h1 className="text-lg font-bold text-foreground">Work</h1>
-        <Link to="/account" className="text-base text-foreground">My</Link>
+        <Link to="/home" aria-label={ar("Back to home")} className="text-foreground/70"><ChevronLeft size={22} /></Link>
+        <h1 className="text-lg font-bold text-foreground">{ar("Work")}</h1>
+        <Link to="/account" className="text-base text-foreground">{ar("My")}</Link>
       </div>
       <div className="px-4 py-5">
         <div className="flex items-center gap-3">
-          <img src={machine.image} alt={machine.name} className="h-20 w-20 shrink-0 object-contain" />
+          <img src={machine.image} alt={ar(machine.name)} className="h-20 w-20 shrink-0 object-contain" />
           <div className="min-w-0">
-            <p className="text-xs text-muted-foreground">Your machine · Level {user.tier}</p>
-            <p className="text-lg font-bold text-foreground">{machine.name}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{completedCount} / {workLimit} {user.tier === "Intern" ? "trial" : "daily"} runs completed</p>
+            <p className="text-xs text-muted-foreground">{ar("Your machine · Level")}{ar(user.tier)}</p>
+            <p className="text-lg font-bold text-foreground">{ar(machine.name)}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{ar(completedCount)} / {ar(workLimit)} {ar(user.tier === "Intern" ? "trial" : "daily")}{ar("runs completed")}</p>
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-2 border-b border-border bg-secondary" role="tablist" aria-label="Work status">
-        {TABS.map((t) => <Button variant="ghost" role="tab" aria-selected={tab === t} key={t}
+      <div className="grid grid-cols-2 border-b border-border bg-secondary" role="tablist" aria-label={ar("Work status")}>
+        {ar(TABS.map((t) => <Button variant="ghost" role="tab" aria-selected={tab === t} key={t}
           onClick={() => setTab(t)} className={`rounded-none border-b-2 py-5 text-sm font-semibold ${tab === t ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}>
-          {t} · {t === "Available" ? workLimit - completedCount : completedCount}
-        </Button>)}
+          {ar(t)} · {ar(t === "Available" ? workLimit - completedCount : completedCount)}
+        </Button>))}
       </div>
-      <div className="min-h-80 bg-background" role="tabpanel" aria-label={tab}>
-        {visible.length === 0 ? <p className="px-4 py-16 text-center text-sm text-muted-foreground">
-          {tab === "Completed" ? "No completed work yet." : completedMessage}
+      <div className="min-h-80 bg-background" role="tabpanel" aria-label={ar(tab)}>
+        {ar(visible.length === 0 ? <p className="px-4 py-16 text-center text-sm text-muted-foreground">
+          {ar(tab === "Completed" ? "No completed work yet." : completedMessage)}
         </p> : <ul className="divide-y divide-border">
-          {visible.map((i) => {
+          {ar(visible.map((i) => {
             const credited = i < completedCount;
             return <li key={i} className="px-4 py-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-muted-foreground">Run {i + 1} · +${getWorkReward(tierInfo, i).toFixed(2)}</p>
-                  <p className="mt-1 text-base font-semibold text-foreground">{machine.duties[i % machine.duties.length]}</p>
+                  <p className="text-xs text-muted-foreground">{ar("Run")}{ar(i + 1)} · +${ar(getWorkReward(tierInfo, i).toFixed(2))}</p>
+                  <p className="mt-1 text-base font-semibold text-foreground">{ar(machine.duties[i % machine.duties.length])}</p>
                 </div>
-                {credited ? <span className="shrink-0 text-sm font-semibold text-primary">Completed</span> :
+                {ar(credited ? <span className="shrink-0 text-sm font-semibold text-primary">{ar("Completed")}</span> :
                   <Button onClick={() => startWork(i)} disabled={running !== null || i !== completedCount} className="shrink-0">
-                    {running === i ? "Working" : "Work"}
-                  </Button>}
+                    {ar(running === i ? "Working" : "Work")}
+                  </Button>)}
               </div>
-              {(running === i || credited) && <MachineActivity machine={machine} progress={credited ? 100 : progress} credited={credited} />}
+              {ar((running === i || credited) && <MachineActivity machine={machine} progress={credited ? 100 : progress} credited={credited} />)}
             </li>;
-          })}
-        </ul>}
+          }))}
+        </ul>)}
       </div>
     </div>
   );

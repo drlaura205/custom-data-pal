@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { useEffect, useState } from "react";
 
 const AVATARS = [
@@ -69,32 +70,28 @@ export function LiveMembershipList() {
 
   return (
     <div className="mt-6">
-      <h2 className="text-3xl font-black text-foreground">Membership list</h2>
+      <h2 className="text-3xl font-black text-foreground">{ar("Membership list")}</h2>
       <ul className="mt-3 space-y-4">
-        {items.map((m) => (
+        {ar(items.map((m) => (
           <li
             key={m.key}
             className="flex items-center gap-3 animate-in fade-in slide-in-from-top-2 duration-500"
           >
             <img
               src={m.avatar}
-              alt=""
+              alt={ar("")}
               loading="lazy"
               className="h-12 w-12 rounded-full object-cover ring-2 ring-border shadow"
             />
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-foreground">
-                Congratulations ****{m.id}
+              <p className="text-sm font-semibold text-foreground">{ar("Congratulations ****")}{ar(m.id)}
               </p>
-              <p className="text-xs text-primary">
-                Complete {m.tasks} work items today
-              </p>
+              <p className="text-xs text-primary">{ar("Complete")}{ar(m.tasks)}{ar("work items today")}</p>
             </div>
             <span className="text-base font-black text-primary">
-              {m.usdt}USDT
-            </span>
+              {ar(m.usdt)}{ar("USDT")}</span>
           </li>
-        ))}
+        )))}
       </ul>
     </div>
   );

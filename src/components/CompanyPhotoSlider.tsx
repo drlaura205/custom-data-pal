@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import press from "@/assets/home-press.jpg";
@@ -28,31 +29,31 @@ export function CompanyPhotoSlider({ collage = false }: { collage?: boolean }) {
 
   return (
     <div className={`relative w-full overflow-hidden ${collage ? "home-photo-collage" : ""}`}>
-      {PHOTO_SETS.map((set, idx) => (
+      {ar(PHOTO_SETS.map((set, idx) => (
         <div
           key={idx}
           className={`grid grid-cols-3 gap-0.5 transition-opacity duration-700 motion-reduce:transition-none ${
             idx === i ? "opacity-100 relative" : "opacity-0 absolute inset-0"
           }`}
         >
-          {set.map((photo, j) => (
+          {ar(set.map((photo, j) => (
             <div key={j} className="aspect-square overflow-hidden bg-muted">
-              <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover" loading={idx === 0 ? "eager" : "lazy"} width={1024} height={768} />
+              <img src={photo.src} alt={ar(photo.alt)} className="h-full w-full object-cover" loading={idx === 0 ? "eager" : "lazy"} width={1024} height={768} />
             </div>
-          ))}
+          )))}
         </div>
-      ))}
+      )))}
       <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
-        {PHOTO_SETS.map((_, idx) => (
+        {ar(PHOTO_SETS.map((_, idx) => (
           <Button
             variant="ghost"
             key={idx}
             onClick={() => setI(idx)}
-            aria-label={`Photo set ${idx + 1}`}
+            aria-label={ar(`Photo set ${idx + 1}`)}
             aria-pressed={idx === i}
             className={`h-2 min-h-0 p-0 rounded-full transition-all ${idx === i ? "w-5 bg-card hover:bg-card" : "w-2 bg-card/60 hover:bg-card"}`}
           />
-        ))}
+        )))}
       </div>
     </div>
   );

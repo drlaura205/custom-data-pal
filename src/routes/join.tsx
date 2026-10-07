@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { MobileShell } from "@/components/MobileShell";
@@ -9,9 +10,9 @@ import { useRef, useState } from "react";
 
 export const Route = createFileRoute("/join")({
   head: () => ({ meta: [
-    { title: "Valnix | Industrial Equipment" },
+    { title: ar("Valnix | Industrial Equipment") },
     { name: "description", content: "Browse Valnix industrial machines, work duties, purchase prices and earnings." },
-    { property: "og:title", content: "Valnix | Industrial Equipment" },
+    { property: "og:title", content: ar("Valnix | Industrial Equipment") },
     { property: "og:description", content: "Browse Valnix industrial machines, work duties, purchase prices and earnings." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
@@ -36,10 +37,10 @@ function Join() {
     setPurchasing(tier);
     try {
       const r = await upgradeTier(tier);
-      if (r.ok) toast.success(`${MACHINES[tier].name} purchased!`);
-      else toast.error(r.msg || "Insufficient balance. Recharge first.");
+      if (r.ok) toast.success(ar(`${MACHINES[tier].name} purchased!`));
+      else toast.error(ar(r.msg || "Insufficient balance. Recharge first."));
     } catch {
-      toast.error("Could not complete the purchase. Please try again.");
+      toast.error(ar("Could not complete the purchase. Please try again."));
     } finally {
       purchaseInFlight.current = false;
       setPurchasing(null);
@@ -48,23 +49,23 @@ function Join() {
 
   return (
     <div className="px-4 pt-5 pb-6 space-y-4">
-      <h1 className="text-xl font-semibold text-foreground">Equipment</h1>
-      {TIERS.map((t) => {
+      <h1 className="text-xl font-semibold text-foreground">{ar("Equipment")}</h1>
+      {ar(TIERS.map((t) => {
         const active = user.tier === t.name;
         const locked = !!t.locked;
         const m = MACHINES[t.name];
         const total = t.dailyIncome * t.durationDays;
         return (
-          <article key={t.name} aria-label={m.name} className="overflow-hidden rounded-lg border border-border bg-card p-4 shadow-card">
+          <article key={t.name} aria-label={ar(m.name)} className="overflow-hidden rounded-lg border border-border bg-card p-4 shadow-card">
               <div className="flex items-center gap-3">
                 <div className="w-[38%] shrink-0">
-                  <img src={m.image} alt={m.name} loading="lazy" width={816} height={816} className="aspect-square w-full object-contain" />
+                  <img src={m.image} alt={ar(m.name)} loading="lazy" width={816} height={816} className="aspect-square w-full object-contain" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-muted-foreground">Level {t.name}</p>
-                  <h2 className="mt-1 text-base font-semibold leading-snug text-foreground">{m.name}</h2>
-                  <p className="mt-2 text-lg font-bold text-primary">{t.price === 0 ? "Free trial" : `${t.price.toFixed(2)} USDT`}</p>
-                  {active && <p className="mt-1 text-xs font-medium text-primary">Your machine</p>}
+                  <p className="text-xs text-muted-foreground">{ar("Level")}{ar(t.name)}</p>
+                  <h2 className="mt-1 text-base font-semibold leading-snug text-foreground">{ar(m.name)}</h2>
+                  <p className="mt-2 text-lg font-bold text-primary">{ar(t.price === 0 ? "Free trial" : `${t.price.toFixed(2)} USDT`)}</p>
+                  {ar(active && <p className="mt-1 text-xs font-medium text-primary">{ar("Your machine")}</p>)}
                 </div>
               </div>
             <dl className="mt-3 border-t border-border pt-1 text-sm">
@@ -74,23 +75,23 @@ function Join() {
               <Row k="Total return" v={`${total.toFixed(2)} USDT`} />
             </dl>
             <div className="mt-3 border-t border-border pt-3">
-              <p className="text-xs font-semibold text-foreground">Work duties</p>
+              <p className="text-xs font-semibold text-foreground">{ar("Work duties")}</p>
               <ul className="mt-1 list-disc space-y-1 pl-4 text-xs leading-relaxed text-muted-foreground">
-                {m.duties.map((duty) => <li key={duty}>{duty}</li>)}
+                {ar(m.duties.map((duty) => <li key={duty}>{ar(duty)}</li>))}
               </ul>
             </div>
             <Button
               onClick={() => handleUpgrade(t.name)}
               disabled={locked || active || purchasing !== null}
-              aria-label={active ? `${m.name} owned` : `Buy ${m.name}`}
+              aria-label={ar(active ? `${m.name} owned` : `Buy ${m.name}`)}
               aria-busy={purchasing === t.name}
               className="mt-4 h-auto min-h-12 w-full whitespace-normal rounded-lg px-3 py-3 text-sm font-semibold"
             >
-              {purchasing === t.name ? "Purchasing…" : active ? "Owned" : locked ? "Unavailable" : t.price === 0 ? "Start free trial" : `Buy machine · ${t.price.toFixed(2)} USDT`}
+              {ar(purchasing === t.name ? "Purchasing…" : active ? "Owned" : locked ? "Unavailable" : t.price === 0 ? "Start free trial" : `Buy machine · ${t.price.toFixed(2)} USDT`)}
             </Button>
           </article>
         );
-      })}
+      }))}
     </div>
   );
 }
@@ -98,8 +99,8 @@ function Join() {
 function Row({ k, v }: { k: string; v: string }) {
   return (
     <div className="mt-2 grid grid-cols-2 items-start gap-2">
-      <dt className="text-muted-foreground">{k}</dt>
-      <dd className="text-right font-semibold text-foreground">{v}</dd>
+      <dt className="text-muted-foreground">{ar(k)}</dt>
+      <dd className="text-right font-semibold text-foreground">{ar(v)}</dd>
     </div>
   );
 }

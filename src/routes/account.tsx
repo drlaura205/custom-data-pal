@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -13,10 +14,10 @@ import {
 
 export const Route = createFileRoute("/account")({
   head: () => ({ meta: [
-    { title: "Valnix | My Account" },
-    { name: "description", content: "Valnix my account: access your employee account, work items and earnings." },
-    { property: "og:title", content: "Valnix | My Account" },
-    { property: "og:description", content: "Valnix my account: access your employee account, work items and earnings." },
+    { title: ar("Valnix | My Account") },
+    { name: "description", content: ar("Valnix my account: access your employee account, work items and earnings.") },
+    { property: "og:title", content: ar("Valnix | My Account") },
+    { property: "og:description", content: ar("Valnix my account: access your employee account, work items and earnings.") },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -36,6 +37,25 @@ function Account() {
   const [installOpen, setInstallOpen] = useState(false);
   const [earn, setEarn] = useState({ today: 0, yesterday: 0, week: 0, month: 0 });
   const [purchase, setPurchase] = useState<{ start: Date; end: Date } | null>(null);
+  const [identity, setIdentity] = useState<{ name: string; deposits: number | null }>({ name: "", deposits: null });
+
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    setIdentity({ name: "", deposits: null });
+    Promise.all([
+      supabase.auth.getUser(),
+      supabase.from("deposits").select("amount").eq("user_id", user.id).eq("status", "Approved"),
+    ]).then(([account, deposits]) => {
+      if (!active) return;
+      const name = account.data.user?.user_metadata.full_name;
+      setIdentity({
+        name: typeof name === "string" ? name : "",
+        deposits: deposits.error ? null : (deposits.data ?? []).reduce((sum, deposit) => sum + Number(deposit.amount || 0), 0),
+      });
+    });
+    return () => { active = false; };
+  }, [user?.id]);
 
   useEffect(() => {
     if (!user) return;
@@ -102,60 +122,57 @@ function Account() {
       {/* Identity */}
       <div className="flex items-center gap-3">
         <IdCard size={48} />
-        <div>
-          <p className="text-base font-black text-foreground">{user.myCode || user.phone}</p>
-          <p className="text-xs text-muted-foreground">Level {user.tier} · {purchase ? `${fmtDay(purchase.start)} ~ ${fmtDay(purchase.end)}` : "—"}</p>
+        <div className="min-w-0 flex-1">
+          <p className="break-words text-base font-black text-foreground">{identity.name || "—"}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{ar("Invitation code")} · <bdi>{user.myCode || user.phone}</bdi></p>
+          <p className="mt-1 text-xs text-muted-foreground">{ar("Level")} <bdi>{ar(user.tier)}</bdi> · <bdi>{purchase ? `${fmtDay(purchase.start)} ~ ${fmtDay(purchase.end)}` : "—"}</bdi></p>
         </div>
       </div>
 
       {/* Wallet card */}
       <div className="overflow-hidden rounded-3xl bg-card shadow-card">
-        <div className="grid grid-cols-2 gap-3 bg-gradient-to-br from-foreground to-primary p-5 text-primary-foreground">
+        <div className="bg-gradient-to-br from-foreground to-primary p-5 text-primary-foreground">
           <div>
-            <p className="text-sm text-primary-foreground/80">Main Wallet</p>
-            <p className="mt-1 text-3xl font-black">{user.balance.toFixed(2)} <span className="text-xs font-bold">USDT</span></p>
-          </div>
-          <div>
-            <p className="text-sm text-primary-foreground/80">Commission Wallet</p>
-            <p className="mt-1 text-3xl font-black">{user.referralRewards.toFixed(2)} <span className="text-xs font-bold">USDT</span></p>
+            <p className="text-sm text-primary-foreground/80">{ar("Total deposit")}</p>
+            <p className="mt-1 break-words text-3xl font-black"><bdi>{identity.deposits === null ? "—" : identity.deposits.toFixed(2)} <span className="text-xs font-bold">USDT</span></bdi></p>
           </div>
         </div>
         <div className="grid grid-cols-3 py-4">
-          <MenuIcon to="/recharge" icon={Wallet} label="Recharge" />
-          <MenuIcon to="/withdraw" icon={Banknote} label="Withdraw" />
-          <MenuIcon to="/history" icon={FileText} label="Records" />
+          <MenuIcon to="/recharge" icon={Wallet} label={ar("Recharge")} />
+          <MenuIcon to="/withdraw" icon={Banknote} label={ar("Withdraw")} />
+          <MenuIcon to="/history" icon={FileText} label={ar("Records")} />
         </div>
       </div>
 
       {/* Earnings */}
-      <Section title="Earnings">
+      <Section title={ar("Earnings")}>
         <div className="grid grid-cols-2 gap-3">
-           <StatBox label="Today's earnings" value={earn.today} />
-           <StatBox label="Yesterday's earnings" value={earn.yesterday} />
-           <StatBox label="This week's earnings" value={earn.week} />
-           <StatBox label="This month's earnings" value={earn.month} />
-          <StatBox label="Total revenue" value={user.totalEarnings} />
-          <StatBox label="Team commission" value={user.taskRewards * 0.1} />
+           <StatBox label={ar("Today's earnings")} value={earn.today} />
+           <StatBox label={ar("Yesterday's earnings")} value={earn.yesterday} />
+           <StatBox label={ar("This week's earnings")} value={earn.week} />
+           <StatBox label={ar("This month's earnings")} value={earn.month} />
+          <StatBox label={ar("Total revenue")} value={user.totalEarnings} />
+          <StatBox label={ar("Team commission")} value={user.taskRewards * 0.1} />
         </div>
       </Section>
 
-      <Section title="Quick Actions">
+      <Section title={ar("Quick Actions")}>
         <div className="grid grid-cols-4 gap-y-5">
-          <MenuIcon to="/personal-info" icon={IdCard} label={<>Account<br/>Settings</>} />
-          <MenuIcon to="/invite" icon={Users} label={<>Invite<br/>Friends</>} />
-          <MenuIcon to="/team" icon={Network} label="My Team" />
-          <MenuIcon to="/join" icon={Factory} label="Equipment" />
+          <MenuIcon to="/personal-info" icon={IdCard} label={ar(<>{ar("Account")}<br/>{ar("Settings")}</>)} />
+          <MenuIcon to="/invite" icon={Users} label={ar(<>{ar("Invite")}<br/>{ar("Friends")}</>)} />
+          <MenuIcon to="/team" icon={Network} label={ar("My Team")} />
+          <MenuIcon to="/join" icon={Factory} label={ar("Equipment")} />
         </div>
       </Section>
 
-      <Section title="Security center">
+      <Section title={ar("Security center")}>
         <div className="grid grid-cols-4 gap-y-5">
-          <MenuIcon to="/fund-password" icon={Lock} label={<>Transaction<br/>Password</>} />
-           <MenuIcon to="/personal-info" icon={IdCard} label={<>Personal<br/>information</>} />
-           <MenuIcon to="/kyc" icon={ShieldCheck} label="KYC" />
+          <MenuIcon to="/fund-password" icon={Lock} label={ar(<>{ar("Transaction")}<br/>{ar("Password")}</>)} />
+           <MenuIcon to="/personal-info" icon={IdCard} label={ar(<>{ar("Personal")}<br/>{ar("information")}</>)} />
+           <MenuIcon to="/kyc" icon={ShieldCheck} label={ar("KYC")} />
            <Button variant="ghost" type="button" onClick={() => setInstallOpen(true)} className="flex h-auto flex-col items-center gap-1.5 p-0 active:scale-95 transition">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent"><Download size={24} /></span>
-            <span className="text-center text-[11px] font-medium leading-tight text-foreground">Get the<br/>App</span>
+            <span className="text-center text-[11px] font-medium leading-tight text-foreground">{ar("Get the")}<br/>{ar("App")}</span>
            </Button>
         </div>
       </Section>
@@ -164,8 +181,7 @@ function Account() {
         onClick={() => { logout(); nav({ to: "/login" }); }}
         className="flex w-full items-center justify-center gap-2 rounded-full bg-card py-3 text-sm font-bold text-destructive shadow"
       >
-        <LogOut size={18} /> Log out
-      </Button>
+        <LogOut size={18} />{ar("Log out")}</Button>
 
       <InstallAppDialog open={installOpen} onOpenChange={setInstallOpen} />
     </div>
@@ -175,8 +191,8 @@ function Account() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="rounded-3xl bg-card p-4 shadow-card">
-      <h2 className="mb-4 text-lg font-bold text-foreground">{title}</h2>
-      {children}
+      <h2 className="mb-4 text-lg font-bold text-foreground">{ar(title)}</h2>
+      {ar(children)}
     </div>
   );
 }
@@ -184,8 +200,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 function StatBox({ label, value }: { label: string; value: number }) {
   return (
     <div className="rounded-2xl bg-secondary p-3">
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="mt-1 text-xl font-bold text-foreground">{value.toFixed(2)}</p>
+      <p className="text-xs text-muted-foreground">{ar(label)}</p>
+      <p className="mt-1 text-xl font-bold text-foreground">{ar(value.toFixed(2))}</p>
     </div>
   );
 }
@@ -196,7 +212,7 @@ function MenuIcon({ to, icon: Icon, label }: { to: string; icon: any; label: Rea
       <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent">
         <Icon size={24} />
       </span>
-      <span className="text-center text-[11px] font-medium leading-tight text-foreground">{label}</span>
+      <span className="text-center text-[11px] font-medium leading-tight text-foreground">{ar(label)}</span>
     </Link>
   );
 }

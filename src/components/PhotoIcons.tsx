@@ -12,12 +12,12 @@ import home from "@/assets/icon-home.asset.json";
 // Preserve familiar utility symbols; destination icons pair photos with a symbol.
 export * from "lucide-react";
 
-function photoIcon(image: string, Symbol: Lucide.LucideIcon) {
+function photoIcon(image: string, Symbol: Lucide.LucideIcon, showSymbol = true) {
   return function PhotoIcon({ size = 24, className = "", strokeWidth = 2, ...props }: LucideProps) {
     return (
       <span className={`photo-icon ${className}`} style={{ width: size, height: size }} aria-hidden="true" title={props["aria-label"]}>
         <img src={image} alt="" decoding="async" />
-        <span className="photo-icon-symbol"><Symbol strokeWidth={strokeWidth} /></span>
+        {showSymbol && <span className="photo-icon-symbol"><Symbol strokeWidth={strokeWidth} /></span>}
       </span>
     );
   };
@@ -26,7 +26,7 @@ function photoIcon(image: string, Symbol: Lucide.LucideIcon) {
 export const Home = photoIcon(home.url, Lucide.Home);
 export const LayoutGrid = photoIcon(office.url, Lucide.LayoutGrid);
 export const Crown = photoIcon(office.url, Lucide.Crown);
-export const Factory = photoIcon(office.url, Lucide.Factory);
+export const Factory = photoIcon(office.url, Lucide.Factory, false);
 export const Building2 = photoIcon(office.url, Lucide.Building2);
 export const Bot = photoIcon(office.url, Lucide.Bot);
 export const User = photoIcon(person.url, Lucide.User);
