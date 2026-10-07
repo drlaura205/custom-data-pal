@@ -1,7 +1,9 @@
 # Branded bilingual tables
-- [ ] Create six downloadable table images using the Valnix logo, colors and confirmed equipment schedule.
-- [ ] Show A 9%, B 3%, C 1% in purchase and work referral tables; align existing displayed tables.
-- [ ] Inspect English/Arabic text, figures, logo and image layout.
+- [x] Create six downloadable table images using the Valnix logo, colors and confirmed equipment schedule.
+- [x] Show A 9%, B 3%, C 1% in purchase and work referral tables; align existing displayed tables.
+- [x] Inspect English/Arabic text, figures, logo and image layout.
+
+Six 1800×1440 PNG tables are saved and grouped in Files. All eight equipment rows and decimal referral figures were calculated from the shared schedule. Arabic font axes were corrected after visual inspection for readable connected lettering. Isolated Earnings checks confirmed A9/B3/C1, V1 purchase bonus 1.80 and V8 180.00, with no page errors; build OK. Changes affect displayed tables only; external commission payout logic remains unchanged and unverified.
 
 # Profile balance and Canadian company profile
 - [x] Add Total balance beside Total deposit using existing account balances without changing payment behavior.
