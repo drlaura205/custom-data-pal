@@ -1,6 +1,6 @@
 // TRC-20 withdrawal window: Mon-Sat, 09:00–20:00 UK time (Europe/London)
 
-export const MIN_WITHDRAWAL = 2;
+export const MIN_WITHDRAWAL = 5;
 export const WITHDRAWAL_FEE_RATE = 0.08;
 
 export function getUkParts(date = new Date()) {
@@ -28,7 +28,7 @@ export function isWithdrawWindowOpen(date = new Date()) {
 // Task availability days by tier (UK time)
 export function isTaskDayOpen(tier: string, date = new Date()) {
   const { weekday } = getUkParts(date);
-  if (tier === "Intern") return true; // anytime during the 2-day trial
+  if (tier === "Intern") return true; // anytime during the trial
   if (tier === "C1" || tier === "C2") {
     // Monday–Friday
     return weekday !== "Sat" && weekday !== "Sun";

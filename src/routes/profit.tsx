@@ -34,7 +34,7 @@ function Earnings() {
         <table className="earnings-table"><caption className="sr-only">Machine prices and earnings in USDT</caption><thead><tr><th scope="col">Level</th><th scope="col">Price</th><th scope="col">Per work</th><th scope="col">Daily</th></tr></thead>
           <tbody>{TIERS.map((tier) => <tr key={tier.name}><th scope="row">{tier.name}</th><td>{tier.price === 0 ? "Free" : tier.price.toFixed(2)}</td><td>{workRewardLabel(tier)}</td><td className="font-bold">{tier.dailyIncome.toFixed(2)}</td></tr>)}</tbody>
         </table>
-        <p className="mt-3 text-xs leading-5 text-muted-foreground">Intern trial: 2 days. Purchased machines: 250 days. Three runs add up to the daily amount shown. Earnings depend on completed work.</p>
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">Intern: 1 day, two $1 tasks ($2 total). Purchased machines: 250 days with three daily runs. Earnings depend on completed work.</p>
         <details className="mt-4 border-y border-border py-3">
           <summary className="cursor-pointer text-sm font-semibold">Monthly & 250-day totals</summary>
           <p className="my-3 text-xs leading-5 text-muted-foreground">Based on completing all daily work for 30 or 250 days; not guaranteed earnings.</p>

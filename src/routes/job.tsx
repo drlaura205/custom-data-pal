@@ -3,13 +3,13 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { MobileShell } from "@/components/MobileShell";
 import { AuthGate } from "@/components/AuthGate";
-import { DAILY_WORK_LIMIT, TIERS, useApp } from "@/context/AppContext";
+import { TIERS, useApp } from "@/context/AppContext";
 import { toast } from "sonner";
 import { ChevronLeft } from "lucide-react";
 import { MachineActivity } from "@/components/MachineActivity";
 import { MACHINES } from "@/lib/machines";
 import { isTaskDayOpen, taskDaysLabel } from "@/lib/withdrawWindow";
-import { getWorkReward } from "@/lib/equipment";
+import { getDailyWorkLimit, getWorkReward, isInternTrialExpired } from "@/lib/equipment";
 
 export const Route = createFileRoute("/job")({
   head: () => ({ meta: [
@@ -60,26 +60,24 @@ function Job() {
   const tierInfo = TIERS.find((tier) => tier.name === user.tier);
   if (!tierInfo) return null;
   const machine = MACHINES[user.tier];
-  const doneToday = user.lastTaskDate === today ? Math.max(0, Number(user.tasksCompletedToday) || 0) : 0;
-  const completedCount = Math.min(DAILY_WORK_LIMIT, doneToday);
+  const workLimit = getDailyWorkLimit(tierInfo);
+  const doneToday = user.tier === "Intern" ? Math.max(0, Number(user.taskCount) || 0) : user.lastTaskDate === today ? Math.max(0, Number(user.tasksCompletedToday) || 0) : 0;
+  const completedCount = Math.min(workLimit, doneToday);
+  const completedMessage = user.tier === "Intern" ? "Both Intern tasks are complete. Upgrade to continue." : "All three daily runs are complete. Come back tomorrow.";
 
   const startWork = (idx: number) => {
     if (busy.current || idx < completedCount) return;
-    if (doneToday >= DAILY_WORK_LIMIT) {
-      toast.error("All three daily runs are complete. Come back tomorrow.");
+    if (doneToday >= workLimit) {
+      toast.error(completedMessage);
       return;
     }
     if (!isTaskDayOpen(user.tier)) {
       toast.error(`Work for ${user.tier} is only available ${taskDaysLabel(user.tier)}.`);
       return;
     }
-    if (user.tier === "Intern") {
-      const start = user.createdAt ? new Date(user.createdAt) : new Date();
-      const end = new Date(start); end.setDate(end.getDate() + 2);
-      if (Date.now() > end.getTime() + 24 * 60 * 60 * 1000) {
-        toast.error("Intern trial expired. Upgrade to continue.");
-        return;
-      }
+    if (user.tier === "Intern" && isInternTrialExpired(user.createdAt)) {
+      toast.error("Intern trial expired. Upgrade to continue.");
+      return;
     }
     busy.current = true;
     setRunning(idx);
@@ -106,7 +104,7 @@ function Job() {
     }, 1000);
   };
   // Sequential duties ensure the account counter remains authoritative across devices and refreshes.
-  const visible = Array.from({ length: DAILY_WORK_LIMIT }, (_, i) => i)
+  const visible = Array.from({ length: workLimit }, (_, i) => i)
     .filter((i) => tab === "Completed" ? i < completedCount : i >= completedCount);
 
   return (
@@ -122,19 +120,19 @@ function Job() {
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground">Your machine · Level {user.tier}</p>
             <p className="text-lg font-bold text-foreground">{machine.name}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{completedCount} / {DAILY_WORK_LIMIT} daily runs completed</p>
+            <p className="mt-1 text-xs text-muted-foreground">{completedCount} / {workLimit} {user.tier === "Intern" ? "trial" : "daily"} runs completed</p>
           </div>
         </div>
       </div>
       <div className="grid grid-cols-2 border-b border-border bg-secondary" role="tablist" aria-label="Work status">
         {TABS.map((t) => <Button variant="ghost" role="tab" aria-selected={tab === t} key={t}
           onClick={() => setTab(t)} className={`rounded-none border-b-2 py-5 text-sm font-semibold ${tab === t ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}>
-          {t} · {t === "Available" ? DAILY_WORK_LIMIT - completedCount : completedCount}
+          {t} · {t === "Available" ? workLimit - completedCount : completedCount}
         </Button>)}
       </div>
       <div className="min-h-80 bg-background" role="tabpanel" aria-label={tab}>
         {visible.length === 0 ? <p className="px-4 py-16 text-center text-sm text-muted-foreground">
-          {tab === "Completed" ? "No completed work yet today." : "All three daily runs are complete. Come back tomorrow."}
+          {tab === "Completed" ? "No completed work yet." : completedMessage}
         </p> : <ul className="divide-y divide-border">
           {visible.map((i) => {
             const credited = i < completedCount;

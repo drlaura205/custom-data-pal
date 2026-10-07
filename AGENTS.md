@@ -14,6 +14,8 @@
 - Change login passwords through authenticated auth APIs after verifying the current password; preserve synthetic login emails and never replace them with contact email.
 - Keep equipment details and purchase controls together in the catalog item, deriving prices and earnings from TIERS and retaining the existing purchase operation.
 - Keep equipment levels, prices, duration and daily earnings in a browser-safe shared schedule; derive employee and admin views from it to prevent inconsistent values.
-- Allocate daily work rewards in integer cents across the account's three sequential runs, recalculating from its refreshed counter so rounding cannot alter the daily total.
+- Allocate work rewards in integer cents across the shared schedule's tier-specific run allowance, recalculating from the refreshed account counter so rounding cannot alter totals.
+- Enforce trial expiry from account creation and trial run allowance from the lifetime task counter; this prevents midnight resets from multiplying free-trial rewards.
+- Reuse the shared withdrawal minimum in presets, refund confirmation and submission validation; this prevents conflicting thresholds.
 - Keep the Earnings guide at the legacy /profit URL for existing links; derive machine comparisons from TIERS and keep longer estimates in a disclosure.
 - Reuse the selected bundled logo for brand placements and derive favicon/install icons from that same image so identity remains consistent.

@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { TIERS, type Tier } from "@/lib/equipment";
+import { MIN_WITHDRAWAL } from "@/lib/withdrawWindow";
 
 export type ReqStatus = "Pending" | "Approved" | "Rejected" | "Paid";
 export type AdminTier = Tier;
@@ -90,7 +91,7 @@ const fmtDate = (iso: string | null) => {
 const defaultSettings: SystemSettings = {
   dailyRates: Object.fromEntries(TIERS.map((tier) => [tier.name, tier.rewardPerTask])) as Record<Tier, number>,
   walletAddress: "",
-  minWithdrawal: 2,
+  minWithdrawal: MIN_WITHDRAWAL,
   feeRate: 0.08,
 };
 
@@ -209,7 +210,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         setSettings({
           dailyRates: Object.fromEntries(TIERS.map((tier) => [tier.name, Number(rates[tier.name] ?? tier.rewardPerTask)])) as Record<Tier, number>,
           walletAddress: s.deposit_address || "",
-          minWithdrawal: Number(s.min_withdrawal ?? 2),
+          minWithdrawal: MIN_WITHDRAWAL,
           feeRate: Number(s.withdrawal_fee_rate ?? 0.08),
         });
       }
@@ -327,7 +328,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
       .update({
         tier_rates: merged.dailyRates,
         deposit_address: merged.walletAddress,
-        min_withdrawal: merged.minWithdrawal,
+        min_withdrawal: MIN_WITHDRAWAL,
         withdrawal_fee_rate: merged.feeRate,
         updated_at: new Date().toISOString(),
       })
