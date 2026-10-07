@@ -39,7 +39,7 @@ function Withdrawals() {
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2">
             <span className="rounded-md border border-primary/30 bg-primary/10 text-primary px-2.5 py-1 text-xs font-semibold">
-              {ar(pendingCount)}{ar("pending")}</span>
+              {pendingCount} {ar("pending")}</span>
             <span className="rounded-md border border-primary/30 bg-primary/10 text-primary px-2.5 py-1 text-xs font-semibold">
               {ar(uniqueUsersCount)} {ar(uniqueUsersCount === 1 ? "person" : "people")}
             </span>
@@ -67,13 +67,13 @@ function Withdrawals() {
             <tbody>
               {ar(list.map((w) => (
                 <tr key={w.id} className="border-t border-border/60 hover:bg-secondary/30">
-                  <td className="py-3 px-4 font-mono text-xs">{ar(w.userId)}</td>
-                  <td className="py-3 px-4 text-muted-foreground">{ar(w.phone)}</td>
+                  <td className="py-3 px-4 font-mono text-xs"><bdi>{w.userId}</bdi></td>
+                  <td className="py-3 px-4 text-muted-foreground"><bdi>{w.phone}</bdi></td>
 
                   <td className="py-3 px-4 font-bold text-primary">${ar(w.amount)}</td>
                   <td className="py-3 px-4">
                     <Button variant="ghost" onClick={() => copy(w.address)} className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-primary">
-                      {ar(w.address.slice(0, 10))}…{ar(w.address.slice(-8))} <Copy size={12} />
+                       <bdi>{w.address.slice(0, 10)}…{w.address.slice(-8)}</bdi> <Copy size={12} />
                     </Button>
                   </td>
                   <td className="py-3 px-4 text-xs text-muted-foreground">{ar(w.network)}</td>

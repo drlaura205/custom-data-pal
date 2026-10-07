@@ -1,8 +1,10 @@
 # Arabic equipment and profile update
-- [ ] Display paid equipment as V1–V8 without changing account level identifiers or rates.
-- [ ] Remove the small Join symbol overlay, translate all pages into Arabic, and set Arabic as default.
-- [ ] Show one Total deposit panel and the user's name above the invitation code on the profile; preserve payment behavior.
-- [ ] Verify navigation, Arabic text, equipment and profile presentation; report account verification limits.
+- [x] Display paid equipment as V1–V8 without changing account level identifiers or rates.
+- [x] Remove the small Join symbol overlay, translate all pages into Arabic, and set Arabic as default.
+- [x] Show one Total deposit panel and the user's name above the invitation code on the profile; preserve payment behavior.
+- [x] Verify navigation, Arabic text, equipment and profile presentation; report account verification limits.
+
+Public registration and isolated employee/admin presentation checks passed with no page errors. Profile name order, approved-deposit total, nine equipment images, V1–V8 labels, Join overlay removal and Arabic navigation were checked. Real employee and admin account reads remain unverified without an external-provider session; no account balances or payment rules changed. Earlier email delivery and real-account transaction checks remain blocked as recorded below.
 
 # Registration email verification
 - [x] Configure managed sending for notify.valnixq.com and scaffold branded authentication emails.
