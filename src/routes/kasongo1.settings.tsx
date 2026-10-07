@@ -68,8 +68,7 @@ function SettingsPage() {
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label className="block text-xs uppercase tracking-normal text-muted-foreground mb-1.5">Minimum Withdrawal (USDT)</label>
-            <input type="number" step="0.1" min="0" value={s.minWithdrawal}
-              onChange={(e) => setS({ ...s, minWithdrawal: parseFloat(e.target.value) || 0 })}
+            <input type="number" value={s.minWithdrawal} readOnly
               className="w-full rounded-lg bg-secondary/60 border border-border px-3 py-2 text-sm text-muted-foreground outline-none focus:border-primary" />
           </div>
           <div>
