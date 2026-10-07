@@ -131,10 +131,16 @@ function Account() {
 
       {/* Wallet card */}
       <div className="overflow-hidden rounded-3xl bg-card shadow-card">
-        <div className="bg-gradient-to-br from-foreground to-primary p-5 text-primary-foreground">
-          <div>
+        <div className="grid grid-cols-2 gap-4 bg-gradient-to-br from-foreground to-primary p-5 text-primary-foreground">
+          <div className="min-w-0">
             <p className="text-sm text-primary-foreground/80">{ar("Total deposit")}</p>
-            <p className="mt-1 break-words text-3xl font-black"><bdi>{identity.deposits === null ? "—" : identity.deposits.toFixed(2)} <span className="text-xs font-bold">USDT</span></bdi></p>
+            <p className="mt-1 break-words text-2xl font-black"><bdi>{identity.deposits === null ? "—" : identity.deposits.toFixed(2)}</bdi></p>
+            <p className="mt-1 text-xs font-bold text-primary-foreground/80">USDT</p>
+          </div>
+          <div className="min-w-0 border-s border-primary-foreground/20 ps-4">
+            <p className="text-sm text-primary-foreground/80">{ar("Total balance")}</p>
+            <p className="mt-1 break-words text-2xl font-black"><bdi>{(user.balance + user.referralRewards).toFixed(2)}</bdi></p>
+            <p className="mt-1 text-xs font-bold text-primary-foreground/80">USDT</p>
           </div>
         </div>
         <div className="grid grid-cols-3 py-4">
