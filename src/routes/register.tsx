@@ -1,4 +1,5 @@
 import { ar } from "@/lib/arabic";
+import { REGISTRATION_COUNTRIES } from "@/lib/countries";
 import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -24,10 +25,10 @@ export const Route = createFileRoute("/register")({
 
 function Register() {
   const { register, login } = useApp();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const nav = useNavigate();
   const [phone, setPhone] = useState("");
-  const [dialCode, setDialCode] = useState("+591");
+  const [countryIso, setCountryIso] = useState("us");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [verify, setVerify] = useState("");
@@ -38,62 +39,12 @@ function Register() {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [query, setQuery] = useState("");
 
-  const countries: { iso: string; code: string; name: string; flag: string }[] = [
-    { iso: "bo", code: "+591", name: "Bolivia", flag: "🇧🇴" },
-    { iso: "us", code: "+1", name: "USA / Canada", flag: "🇺🇸" },
-    { iso: "gb", code: "+44", name: "United Kingdom", flag: "🇬🇧" },
-    { iso: "fr", code: "+33", name: "France", flag: "🇫🇷" },
-    { iso: "de", code: "+49", name: "Germany", flag: "🇩🇪" },
-    { iso: "es", code: "+34", name: "Spain", flag: "🇪🇸" },
-    { iso: "it", code: "+39", name: "Italy", flag: "🇮🇹" },
-    { iso: "pt", code: "+351", name: "Portugal", flag: "🇵🇹" },
-    { iso: "br", code: "+55", name: "Brazil", flag: "🇧🇷" },
-    { iso: "mx", code: "+52", name: "Mexico", flag: "🇲🇽" },
-    { iso: "ar", code: "+54", name: "Argentina", flag: "🇦🇷" },
-    { iso: "cl", code: "+56", name: "Chile", flag: "🇨🇱" },
-    { iso: "co", code: "+57", name: "Colombia", flag: "🇨🇴" },
-    { iso: "ve", code: "+58", name: "Venezuela", flag: "🇻🇪" },
-    { iso: "pe", code: "+51", name: "Peru", flag: "🇵🇪" },
-    { iso: "ec", code: "+593", name: "Ecuador", flag: "🇪🇨" },
-    { iso: "py", code: "+595", name: "Paraguay", flag: "🇵🇾" },
-    { iso: "uy", code: "+598", name: "Uruguay", flag: "🇺🇾" },
-    { iso: "in", code: "+91", name: "India", flag: "🇮🇳" },
-    { iso: "cn", code: "+86", name: "China", flag: "🇨🇳" },
-    { iso: "jp", code: "+81", name: "Japan", flag: "🇯🇵" },
-    { iso: "kr", code: "+82", name: "South Korea", flag: "🇰🇷" },
-    { iso: "id", code: "+62", name: "Indonesia", flag: "🇮🇩" },
-    { iso: "ph", code: "+63", name: "Philippines", flag: "🇵🇭" },
-    { iso: "my", code: "+60", name: "Malaysia", flag: "🇲🇾" },
-    { iso: "sg", code: "+65", name: "Singapore", flag: "🇸🇬" },
-    { iso: "th", code: "+66", name: "Thailand", flag: "🇹🇭" },
-    { iso: "vn", code: "+84", name: "Vietnam", flag: "🇻🇳" },
-    { iso: "pk", code: "+92", name: "Pakistan", flag: "🇵🇰" },
-    { iso: "bd", code: "+880", name: "Bangladesh", flag: "🇧🇩" },
-    { iso: "ae", code: "+971", name: "UAE", flag: "🇦🇪" },
-    { iso: "sa", code: "+966", name: "Saudi Arabia", flag: "🇸🇦" },
-    { iso: "tr", code: "+90", name: "Turkey", flag: "🇹🇷" },
-    { iso: "eg", code: "+20", name: "Egypt", flag: "🇪🇬" },
-    { iso: "za", code: "+27", name: "South Africa", flag: "🇿🇦" },
-    { iso: "ng", code: "+234", name: "Nigeria", flag: "🇳🇬" },
-    { iso: "ke", code: "+254", name: "Kenya", flag: "🇰🇪" },
-    { iso: "ma", code: "+212", name: "Morocco", flag: "🇲🇦" },
-    { iso: "ru", code: "+7", name: "Russia", flag: "🇷🇺" },
-    { iso: "ua", code: "+380", name: "Ukraine", flag: "🇺🇦" },
-    { iso: "pl", code: "+48", name: "Poland", flag: "🇵🇱" },
-    { iso: "nl", code: "+31", name: "Netherlands", flag: "🇳🇱" },
-    { iso: "be", code: "+32", name: "Belgium", flag: "🇧🇪" },
-    { iso: "ch", code: "+41", name: "Switzerland", flag: "🇨🇭" },
-    { iso: "se", code: "+46", name: "Sweden", flag: "🇸🇪" },
-    { iso: "no", code: "+47", name: "Norway", flag: "🇳🇴" },
-    { iso: "dk", code: "+45", name: "Denmark", flag: "🇩🇰" },
-    { iso: "fi", code: "+358", name: "Finland", flag: "🇫🇮" },
-    { iso: "au", code: "+61", name: "Australia", flag: "🇦🇺" },
-    { iso: "nz", code: "+64", name: "New Zealand", flag: "🇳🇿" },
-  ];
-
-  const selected = countries.find((c) => c.code === dialCode);
-  const q = query.trim().toLowerCase();
-  const filtered = countries.filter((c) => !q || c.name.toLowerCase().includes(q) || ar(c.name).includes(q) || c.code.includes(q));
+  const selected = REGISTRATION_COUNTRIES.find((country) => country.iso === countryIso) ?? REGISTRATION_COUNTRIES[0];
+  const dialCode = selected?.code ?? "+1";
+  const q = query.trim().toLocaleLowerCase();
+  const filtered = REGISTRATION_COUNTRIES.filter((country) =>
+    !q || [country.name, country.arabicName, country.iso, country.code].some((value) => value.toLocaleLowerCase().includes(q))
+  );
 
   const [captcha, setCaptcha] = useState("");
   useEffect(() => { setCaptcha(String(Math.floor(1000 + Math.random() * 9000))); }, []);
@@ -224,11 +175,11 @@ function Register() {
           </div>
           <ul className="max-h-[60vh] overflow-y-auto pb-6">
             {ar(filtered.map((c) => (
-              <li key={c.code}>
-                 <Button variant="ghost" type="button" onClick={() => { setDialCode(c.code); setPickerOpen(false); setQuery(""); }}
-                   className={"flex h-auto w-full justify-start rounded-none items-center gap-4 px-5 py-3.5 text-left hover:bg-secondary " + (c.code === dialCode ? "bg-secondary" : "")}>
+              <li key={c.iso}>
+                 <Button variant="ghost" type="button" onClick={() => { setCountryIso(c.iso); setPickerOpen(false); setQuery(""); }}
+                   className={"flex h-auto w-full justify-start rounded-none items-center gap-4 px-5 py-3.5 text-left hover:bg-secondary " + (c.iso === countryIso ? "bg-secondary" : "")}>
                   <Flag iso={c.iso} />
-                  <span className="flex-1 text-base">{ar(c.name)}</span>
+                  <span className="flex-1 text-base">{lang === "ar" ? c.arabicName : c.name}</span>
                   <span className="font-medium text-muted-foreground">{c.code}</span>
                  </Button>
               </li>
