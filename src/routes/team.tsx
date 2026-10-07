@@ -90,12 +90,12 @@ function Team() {
   ];
 
   return (
-    <div>
-      <div className="bg-hero-gradient px-5 pt-12 pb-10 text-primary-foreground rounded-b-[2rem]">
+    <div className="team-report pb-6">
+      <div className="bg-hero-gradient px-5 pt-12 pb-8 text-primary-foreground">
         <h1 className="text-2xl font-black">My Team</h1>
         <p className="text-sm text-primary-foreground/80">Build your downline, earn lifetime commissions</p>
 
-        <div className="mt-5 rounded-2xl bg-card/15 p-5 backdrop-blur-sm">
+        <div className="mt-5 border-t border-primary-foreground/25 pt-5">
           <div className="flex items-center gap-3">
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-card/20">
               <Users size={22} />
@@ -110,7 +110,7 @@ function Team() {
 
       <div className="px-5 mt-5">
         <h2 className="mb-3 text-base font-bold">Level Breakdown</h2>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-3 gap-2" role="group" aria-label="Team levels">
           {levels.map((l) => {
             const levelMembers = grouped[l.key];
             const activeCount = levelMembers.filter(isActive).length;
@@ -119,8 +119,9 @@ function Team() {
               <Button variant="ghost"
                 key={l.key}
                 onClick={() => setTab(l.key)}
-                className={`rounded-xl p-3 text-left shadow-card transition ${
-                  tab === l.key ? "bg-primary-gradient text-primary-foreground" : "bg-card"
+                aria-pressed={tab === l.key}
+                className={`h-auto min-h-36 min-w-0 flex-col items-start gap-1 whitespace-normal rounded-lg border p-3 text-left shadow-card transition ${
+                  tab === l.key ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "border-border bg-card text-card-foreground hover:bg-secondary"
                 }`}
               >
                 <p className="text-[11px] opacity-80">{l.name}</p>
@@ -132,13 +133,13 @@ function Team() {
           })}
         </div>
 
-        <div className="mt-5 flex items-center justify-between">
+        <div className="mt-5 mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base font-bold">
             {levels.find((l) => l.key === tab)?.name} Members
           </h2>
           <Button variant="ghost"
             onClick={() => setActiveOnly((v) => !v)}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+            className={`flex h-auto min-h-9 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
               activeOnly
                 ? "bg-primary-gradient text-primary-foreground"
                 : "bg-muted text-muted-foreground"
@@ -205,13 +206,13 @@ function Team() {
           })()
         )}
 
-        <div className="mt-5 rounded-xl bg-card p-4 shadow-card text-center">
+        <div className="mt-5 border-t border-border py-4 text-center">
           <p className="text-xs text-muted-foreground">Total Team Deposits</p>
           <p className="mt-1 text-2xl font-black">${totalTeamDeposits.toFixed(2)}</p>
           <p className="text-[11px] text-muted-foreground">All deposits from A, B and C level members</p>
         </div>
 
-        <div className="mt-4 rounded-xl bg-card p-4 shadow-card text-center">
+        <div className="mt-4 border-t border-border py-4 text-center">
           <p className="text-xs text-muted-foreground">Total Referral Rewards</p>
           <p className="mt-1 text-2xl font-black">${user.referralRewards.toFixed(2)}</p>
         </div>
