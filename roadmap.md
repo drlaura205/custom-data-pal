@@ -1,3 +1,8 @@
+# New equipment schedule
+- [ ] Add eight paid machines with confirmed prices, daily earnings and 250-day durations; preserve Intern trial.
+- [ ] Align Work, Earnings, account dates and admin equipment lists with the new schedule.
+- [ ] Verify displayed figures, images and rounding; verify connected purchase and credit support or name the blocker.
+
 # Valnix logo and Earnings
 - [x] Create and inspect two dimensional logo concepts; apply the strongest fit throughout app logo placements.
 - [x] Rename Profit to Earnings, remove pyramids and repeated copy, restructure readable tables without changing rates.
