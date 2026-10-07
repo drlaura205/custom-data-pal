@@ -37,7 +37,7 @@ export function isTaskDayOpen(tier: string, date = new Date()) {
     // Monday–Saturday
     return weekday !== "Sun";
   }
-  if (tier === "C4" || tier === "C5") return weekday !== "Sun";
+  if (["C4", "C5", "C6", "C7", "C8"].includes(tier)) return weekday !== "Sun";
   return true;
 }
 

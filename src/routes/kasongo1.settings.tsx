@@ -5,6 +5,7 @@ import { Save } from "lucide-react";
 import { AdminGate } from "@/components/AdminLayout";
 import { useAdmin } from "@/context/AdminContext";
 import { toast } from "sonner";
+import { TIERS } from "@/lib/equipment";
 
 export const Route = createFileRoute("/kasongo1/settings")({
   head: () => ({ meta: [
@@ -42,9 +43,9 @@ function SettingsPage() {
       </header>
 
       <section className="rounded-2xl border border-border bg-secondary/60 p-6">
-        <h2 className="text-sm font-bold text-muted-foreground mb-4">Daily Earnings per Tier (USDT)</h2>
+        <h2 className="text-sm font-bold text-muted-foreground mb-4">Per-run Base Rates (USDT)</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {(["Intern", "C1", "C2", "C3", "C4", "C5"] as const).map((t) => (
+          {TIERS.map(({ name: t }) => (
             <div key={t}>
               <label className="block text-xs uppercase tracking-normal text-muted-foreground mb-1.5">{t}</label>
               <input type="number" step="0.1" value={s.dailyRates[t]}

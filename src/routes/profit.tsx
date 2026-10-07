@@ -5,6 +5,7 @@ import { TIERS, DAILY_WORK_LIMIT } from "@/context/AppContext";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "@/components/PhotoIcons";
 import logo from "@/assets/valnix-logo-3d-ribbon.png";
+import { workRewardLabel } from "@/lib/equipment";
 
 export const Route = createFileRoute("/profit")({
   head: () => ({ meta: [
@@ -31,13 +32,13 @@ function Earnings() {
         <div className="mb-4 flex items-center justify-between gap-3"><h2 id="machine-earnings" className="text-lg font-bold">Machine earnings</h2><Button asChild size="sm" variant="outline"><Link to="/join">Machines<ArrowUpRight size={14} /></Link></Button></div>
         <p className="mb-4 text-sm text-muted-foreground">Up to {DAILY_WORK_LIMIT} completed work items per day.</p>
         <table className="earnings-table"><caption className="sr-only">Machine prices and earnings in USDT</caption><thead><tr><th scope="col">Level</th><th scope="col">Price</th><th scope="col">Per work</th><th scope="col">Daily</th></tr></thead>
-          <tbody>{TIERS.map((tier) => <tr key={tier.name}><th scope="row">{tier.name}</th><td>{tier.price === 0 ? "Free" : tier.price.toFixed(2)}</td><td>{tier.rewardPerTask.toFixed(2)}</td><td className="font-bold">{tier.dailyIncome.toFixed(2)}</td></tr>)}</tbody>
+          <tbody>{TIERS.map((tier) => <tr key={tier.name}><th scope="row">{tier.name}</th><td>{tier.price === 0 ? "Free" : tier.price.toFixed(2)}</td><td>{workRewardLabel(tier)}</td><td className="font-bold">{tier.dailyIncome.toFixed(2)}</td></tr>)}</tbody>
         </table>
-        <p className="mt-3 text-xs leading-5 text-muted-foreground">Intern trial: 2 days. Purchased machines: 365 days. Earnings depend on completed work.</p>
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">Intern trial: 2 days. Purchased machines: 250 days. Three runs add up to the daily amount shown. Earnings depend on completed work.</p>
         <details className="mt-4 border-y border-border py-3">
-          <summary className="cursor-pointer text-sm font-semibold">Monthly & annual estimates</summary>
-          <p className="my-3 text-xs leading-5 text-muted-foreground">Based on completing all daily work for 30 or 365 days; not guaranteed earnings.</p>
-          <table className="earnings-table"><caption className="sr-only">Estimated earnings in USDT</caption><thead><tr><th scope="col">Level</th><th scope="col">30 days</th><th scope="col">365 days</th></tr></thead><tbody>{paidTiers.map((tier) => <tr key={tier.name}><th scope="row">{tier.name}</th><td>{(tier.dailyIncome * 30).toFixed(2)}</td><td>{(tier.dailyIncome * 365).toFixed(2)}</td></tr>)}</tbody></table>
+          <summary className="cursor-pointer text-sm font-semibold">Monthly & 250-day totals</summary>
+          <p className="my-3 text-xs leading-5 text-muted-foreground">Based on completing all daily work for 30 or 250 days; not guaranteed earnings.</p>
+          <table className="earnings-table"><caption className="sr-only">Estimated earnings in USDT</caption><thead><tr><th scope="col">Level</th><th scope="col">30 days</th><th scope="col">250 days</th></tr></thead><tbody>{paidTiers.map((tier) => <tr key={tier.name}><th scope="row">{tier.name}</th><td>{(tier.dailyIncome * 30).toFixed(2)}</td><td>{(tier.dailyIncome * tier.durationDays).toFixed(2)}</td></tr>)}</tbody></table>
         </details>
       </section>
 

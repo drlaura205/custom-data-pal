@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Users, Wallet, TrendingUp, AlertCircle } from "lucide-react";
 import { AdminGate } from "@/components/AdminLayout";
 import { useAdmin } from "@/context/AdminContext";
+import { TIERS } from "@/lib/equipment";
 
 export const Route = createFileRoute("/kasongo1/dashboard")({
   head: () => ({ meta: [
@@ -18,8 +19,7 @@ export const Route = createFileRoute("/kasongo1/dashboard")({
 
 function Dashboard() {
   const { users, deposits, withdrawals } = useAdmin();
-  const TIER_PRICE: Record<string, number> = { Intern: 0, C1: 40, C2: 75, C3: 120, C4: 250, C5: 500 };
-  const activeInvest = users.reduce((s, u) => s + (TIER_PRICE[u.tier] || 0), 0);
+  const activeInvest = users.reduce((s, u) => s + (TIERS.find((tier) => tier.name === u.tier)?.price || 0), 0);
   const sysBal = users.reduce((s, u) => s + u.balance, 0);
   const pending = deposits.filter((d) => d.status === "Pending").length + withdrawals.filter((w) => w.status === "Pending").length;
 
