@@ -139,7 +139,7 @@ function Account() {
           </div>
           <div className="min-w-0 border-s border-primary-foreground/20 ps-4">
             <p className="text-sm text-primary-foreground/80">{ar("Total balance")}</p>
-            <p className="mt-1 break-words text-2xl font-black"><bdi>{(user.balance + user.referralRewards).toFixed(2)}</bdi></p>
+            <p className="mt-1 break-words text-2xl font-black"><bdi>{user.balance.toFixed(2)}</bdi></p>
             <p className="mt-1 text-xs font-bold text-primary-foreground/80">USDT</p>
           </div>
         </div>
