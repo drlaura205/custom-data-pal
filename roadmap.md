@@ -1,5 +1,6 @@
 # Registration email verification
-- [ ] Set up branded email sending: waiting for the user to complete the sender-domain setup dialog.
+- [x] Configure managed sending for notify.valnixq.com and scaffold branded authentication emails.
+- [ ] Activate and verify delivery: waiting for notify.valnixq.com DNS verification.
 - [ ] Add compact six-digit email code input and Send button; implement verified registration without changing existing login identifiers.
 - [ ] Apply Valnix email branding and verify sending and code validation after sender setup.
 
