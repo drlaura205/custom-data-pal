@@ -1,3 +1,8 @@
+# Pink background and report readability
+- [ ] Apply selected neon flowing strands with sharp pink/red diagonal rays and retain Sora/Manrope.
+- [ ] Remove Home Team income button and expand Daily work without changing figures.
+- [ ] Fix Team report layout and contrast; verify visible information and current app health.
+
 # Join and form cleanup
 - [x] Replace the Join crown with an equipment symbol and remove decorative form icons.
 - [x] Integrate equipment details and purchase controls in each equipment item without changing purchase rules.
