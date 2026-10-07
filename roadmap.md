@@ -1,3 +1,8 @@
+# Profile balance and Canadian company profile
+- [ ] Add Total balance beside Total deposit using existing account balances without changing payment behavior.
+- [ ] Update company country to Canada and replace company profile photos.
+- [ ] Verify figures, translated labels, image loading and layout; report real-account verification limits.
+
 # Arabic equipment and profile update
 - [x] Display paid equipment as V1–V8 without changing account level identifiers or rates.
 - [x] Remove the small Join symbol overlay, translate all pages into Arabic, and set Arabic as default.
