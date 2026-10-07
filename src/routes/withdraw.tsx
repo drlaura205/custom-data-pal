@@ -24,7 +24,7 @@ export const Route = createFileRoute("/withdraw")({
   component: () => (<AuthGate><Withdraw /></AuthGate>),
 });
 
-const PRESETS = [2, 15, 50, 100, 300, 500, 1000, 3000, 5000, 10000, 30000, 50000];
+const PRESETS = [MIN_WITHDRAWAL, 15, 50, 100, 300, 500, 1000, 3000, 5000, 10000, 30000, 50000];
 
 function Withdraw() {
   const { user, withdraw } = useApp();
@@ -97,7 +97,7 @@ function Withdraw() {
       return toast.error(`Please set your ${network} wallet address first`);
     }
     const n = amount || 0;
-    if (lastRefunded && n !== 2) {
+    if (lastRefunded && n !== MIN_WITHDRAWAL) {
       setConfirmAddrOpen(true);
       return;
     }
@@ -264,14 +264,14 @@ function Withdraw() {
             <DialogTitle className="text-center">Confirm your wallet address</DialogTitle>
           </DialogHeader>
           <p className="text-sm text-foreground text-center px-2">
-            Your previous withdrawal was refunded. To confirm your wallet address is correct, please withdraw the minimum amount of <span className="font-bold text-primary">$2</span> first. After it's paid, you can withdraw normally.
+            Your previous withdrawal was refunded. To confirm your wallet address is correct, please withdraw the minimum amount of <span className="font-bold text-primary">${MIN_WITHDRAWAL}</span> first. After it's paid, you can withdraw normally.
           </p>
           <DialogFooter>
             <Button variant="ghost"
-              onClick={() => { setAmount(2); setConfirmAddrOpen(false); }}
+              onClick={() => { setAmount(MIN_WITHDRAWAL); setConfirmAddrOpen(false); }}
               className="w-full rounded-md bg-primary hover:bg-primary py-2.5 text-sm font-semibold text-primary-foreground"
             >
-              Use $2
+              Use ${MIN_WITHDRAWAL}
             </Button>
           </DialogFooter>
         </DialogContent>

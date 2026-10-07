@@ -1,9 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { MIN_WITHDRAWAL } from "@/lib/withdrawWindow";
 
 const withdrawalInput = z.object({
-  amount: z.number().positive(),
+  amount: z.number().min(MIN_WITHDRAWAL, `Minimum withdrawal is $${MIN_WITHDRAWAL}`),
   fundPwd: z.string().regex(/^\d{6}$/, "Fund password must be 6 digits"),
   walletType: z.enum(["Main", "Commission"]),
   network: z.enum(["TRC-20", "BEP-20"]),

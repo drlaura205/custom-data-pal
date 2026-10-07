@@ -3,7 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Session } from "@supabase/supabase-js";
 
 
-import { TIERS, DAILY_WORK_LIMIT, getWorkReward, type Tier } from "@/lib/equipment";
+import { TIERS, getDailyWorkLimit, getWorkReward, isInternTrialExpired, type Tier } from "@/lib/equipment";
+import { MIN_WITHDRAWAL } from "@/lib/withdrawWindow";
 export { TIERS, DAILY_WORK_LIMIT } from "@/lib/equipment";
 export type { Tier, TierInfo } from "@/lib/equipment";
 
@@ -185,14 +186,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     creditInFlight.current = true;
     try {
       const { data: profile, error: profileError } = await supabase.from("profiles")
-        .select("tasks_completed_today, last_task_date, tier").eq("id", user.id).maybeSingle();
+        .select("tasks_completed_today, last_task_date, task_count, created_at, tier").eq("id", user.id).maybeSingle();
       if (profileError) return { ok: false, msg: profileError.message };
       if (!profile) return { ok: false, msg: "Profile not found" };
       const today = new Date().toISOString().slice(0, 10);
-      const done = profile.last_task_date === today ? Number(profile.tasks_completed_today || 0) : 0;
-      if (done >= DAILY_WORK_LIMIT) return { ok: false, msg: "All three daily runs are complete. Come back tomorrow." };
+      const done = profile.tier === "Intern" ? Number(profile.task_count || 0) : profile.last_task_date === today ? Number(profile.tasks_completed_today || 0) : 0;
       const info = TIERS.find((tier) => tier.name === profile.tier);
       if (!info) return { ok: false, msg: "Machine level not found" };
+      if (info.name === "Intern" && isInternTrialExpired(profile.created_at || "")) return { ok: false, msg: "Intern trial expired. Upgrade to continue." };
+      if (done >= getDailyWorkLimit(info)) return { ok: false, msg: info.name === "Intern" ? "Both Intern tasks are complete. Upgrade to continue." : "All three daily runs are complete. Come back tomorrow." };
       const runReward = getWorkReward(info, done);
       const { error } = await supabase.rpc("complete_task", { _reward: runReward });
       if (error) return { ok: false, msg: error.message };
@@ -207,6 +209,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const withdraw: AppState["withdraw"] = async (amount, fundPwd, walletType = "Main", network = "TRC-20") => {
     if (!user) return { ok: false, msg: "Not logged in" };
+    if (!Number.isFinite(amount) || amount < MIN_WITHDRAWAL) return { ok: false, msg: `Minimum withdrawal is $${MIN_WITHDRAWAL}` };
     try {
       // Re-read latest profile to avoid stale checks
       const { data: profile, error: pErr } = await (supabase as any)

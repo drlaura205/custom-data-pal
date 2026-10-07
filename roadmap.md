@@ -1,3 +1,8 @@
+# Intern and withdrawal update
+- [ ] Set Intern to one day and two $1 tasks; align work limits and trial displays.
+- [ ] Apply $5 withdrawal minimum and refunded-address confirmation across existing checks.
+- [ ] Verify schedule and screens; real account operations remain blocked by external account access.
+
 # New equipment schedule
 - [x] Add eight paid machines with confirmed prices, daily earnings and 250-day durations; preserve Intern trial.
 - [x] Align Work, Earnings, account dates and admin equipment lists with the new schedule.

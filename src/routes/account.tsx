@@ -73,7 +73,7 @@ function Account() {
     if (!user) return;
     if (user.tier === "Intern") {
       const start = user.createdAt ? new Date(user.createdAt) : new Date();
-      const end = new Date(start); end.setDate(end.getDate() + (TIERS.find((tier) => tier.name === "Intern")?.durationDays ?? 2));
+      const end = new Date(start.getTime() + (TIERS.find((tier) => tier.name === "Intern")?.durationDays ?? 1) * 24 * 60 * 60 * 1000);
       setPurchase({ start, end });
       return;
     }
