@@ -3,7 +3,7 @@ import { Outlet, ClientOnly, Link, createRootRoute, HeadContent, Scripts } from 
 import { Toaster } from "sonner";
 import { AppProvider } from "@/context/AppContext";
 import { AdminProvider } from "@/context/AdminContext";
-import { LanguageProvider } from "@/context/LanguageContext";
+import { LanguageProvider, useLang } from "@/context/LanguageContext";
 import { AppBackdrop } from "@/components/AppBackdrop";
 
 import appCss from "../styles.css?url";
@@ -62,7 +62,7 @@ export const Route = createRootRoute({
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="en" dir="ltr">
       <head>
         <HeadContent />
       </head>
@@ -80,10 +80,15 @@ function RootComponent() {
       <AppProvider>
         <AdminProvider>
           <AppBackdrop />
-          <div className="app-route"><ClientOnly fallback={null}><Outlet /></ClientOnly></div>
+          <LanguageContent />
           <Toaster position="top-center" richColors />
         </AdminProvider>
       </AppProvider>
     </LanguageProvider>
   );
+}
+
+function LanguageContent() {
+  const { lang } = useLang();
+  return <div className="app-route"><ClientOnly fallback={null}><Outlet key={lang} /></ClientOnly></div>;
 }

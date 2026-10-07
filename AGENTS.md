@@ -1,6 +1,6 @@
 # Architecture rules
 
-- Translate presentation text through the shared Arabic formatter, never stored values, user names, credentials or RPC identifiers; this preserves financial and identity behavior.
+- Translate presentation text through the shared language-aware formatter and remount route content on language changes, never translate stored values, user names, credentials or RPC identifiers; this preserves financial and identity behavior while updating all page labels.
 - Display paid equipment as V1–V8 while retaining internal account tier IDs; this keeps existing purchases and work credits compatible.
 - Derive the profile's single Total deposit panel from approved deposit records and its name from authenticated user metadata; balances remain independent.
 
