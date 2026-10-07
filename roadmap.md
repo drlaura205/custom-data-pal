@@ -1,3 +1,8 @@
+# Valnix logo and Earnings
+- [ ] Create and inspect two dimensional logo concepts; apply the strongest fit throughout app logo placements.
+- [ ] Rename Profit to Earnings, remove pyramids and repeated copy, restructure readable tables without changing rates.
+- [ ] Verify logo rendering, Earnings information, navigation and narrow-screen fit.
+
 # Pink background and report readability
 - [x] Apply selected neon flowing strands with sharp pink/red diagonal rays and retain Sora/Manrope.
 - [x] Remove Home Team income button and expand Daily work without changing figures.
