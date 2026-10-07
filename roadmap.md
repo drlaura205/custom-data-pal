@@ -1,8 +1,9 @@
 # Registration email verification
 - [x] Configure managed sending for notify.valnixq.com and scaffold branded authentication emails.
 - [ ] Activate and verify delivery: waiting for notify.valnixq.com DNS verification.
-- [ ] Add compact six-digit email code input and Send button; implement verified registration without changing existing login identifiers.
-- [ ] Apply Valnix email branding and verify sending and code validation after sender setup.
+- [ ] Add compact six-digit email code input and Send button; secure contact-email verification needs a separate flow because existing account emails are synthetic phone identifiers, not inbox addresses.
+- [x] Apply Valnix branding to all six managed authentication templates; verify rendering, confirmation links and unauthorized-request rejection.
+- [ ] Verify real sending and code validation after sender verification and contact-email flow integration; no real emails were sent.
 
 # Intern and withdrawal update
 - [x] Set Intern to one day and two $1 tasks; align work limits and trial displays.
