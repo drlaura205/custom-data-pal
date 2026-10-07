@@ -41,7 +41,8 @@
 
 :root {
   --radius: 0.5rem;
-  --background: #290D24;
+  --background: #FFFFFF;
+  --backdrop-deep: #290D24;
   --foreground: #290D24;
   --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
@@ -66,7 +67,7 @@
   --cyan-brand: var(--primary);
   --blue-brand: var(--primary);
   --gold: var(--rose);
-  --gradient-app: linear-gradient(155deg, color-mix(in oklab, var(--background) 68%, var(--rose)) -20%, var(--background) 48%, color-mix(in oklab, var(--background) 75%, var(--destructive)) 120%);
+  --gradient-app: linear-gradient(155deg, color-mix(in oklab, var(--backdrop-deep) 68%, var(--rose)) -20%, var(--backdrop-deep) 48%, color-mix(in oklab, var(--backdrop-deep) 75%, var(--destructive)) 120%);
   --gradient-primary: var(--primary);
   --gradient-hero: var(--primary);
   --gradient-gold: var(--rose);
@@ -77,7 +78,7 @@
 }
 
 .dark {
-  --background: #290D24;
+  --background: #FFFFFF;
   --foreground: #290D24;
   --card: #FFFFFF;
   --card-foreground: var(--foreground);
@@ -125,10 +126,14 @@
 .home-members > div { margin-top: 0; }
 .valnix-auth .page-open > .flex:first-child, .valnix-auth h1, .valnix-auth > a > span { color: var(--card); }
 .valnix-auth .page-open > .flex:first-child .text-foreground\/80 { color: var(--card); }
+.valnix-auth .page-open > .flex:first-child > .relative > button { color: var(--card); }
 .valnix-auth h1 + p { color: color-mix(in oklab, var(--card) 85%, var(--rose)); }
 .valnix-auth form { color: var(--card-foreground); }
-.valnix-auth form > button[type="button"] { color: var(--card); }
-.home-header { background: color-mix(in oklab, var(--background) 92%, transparent); backdrop-filter: blur(12px); }
+.valnix-auth form > button[type="button"]:not(.bg-card) { color: var(--card); }
+.valnix-auth form > p { color: var(--card); }
+.valnix-auth form > p a { color: var(--card); text-decoration: underline; }
+.valnix-auth form > button[type="submit"] { border: 1px solid var(--rose); }
+.home-header { background: color-mix(in oklab, var(--backdrop-deep) 92%, transparent); backdrop-filter: blur(12px); }
 .home-header svg { width: 20px; height: 20px; }
 .home-language > button { background: transparent; box-shadow: none; }
 .home-language > div { left: auto; right: 0; }
@@ -193,7 +198,7 @@ svg.lucide { filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--foreground) 
 .strand-stop-pink { stop-color: var(--rose); }
 .strand-stop-red { stop-color: var(--destructive); }
 .strand-stop-white { stop-color: var(--card); }
-.strand-stop-deep { stop-color: var(--background); }
+.strand-stop-deep { stop-color: var(--backdrop-deep); }
 .app-strand { stroke: url(#strand-pink); opacity: 0.6; transform-origin: center; animation: strand-float 12s ease-in-out infinite; }
 .app-strand path + path { stroke-width: 0.5; opacity: 0.67; }
 .app-strand-two { stroke: url(#strand-white); opacity: 0.5; animation-duration: 16s; animation-delay: -6s; animation-direction: reverse; }
