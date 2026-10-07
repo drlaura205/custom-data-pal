@@ -572,6 +572,7 @@ const dictionary: Record<string, string> = {
   "rates": "النسب",
   "Team level": "مستوى الفريق",
   "TEAM SIZE": "حجم الفريق",
+  "Team Size": "حجم الفريق",
   "No A-level members yet.": "لا يوجد أعضاء في المستوى A بعد.",
   "No B-level members yet.": "لا يوجد أعضاء في المستوى B بعد.",
   "No C-level members yet.": "لا يوجد أعضاء في المستوى C بعد.",

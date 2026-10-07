@@ -31,10 +31,10 @@ function UsersPage() {
   const filtered = users.filter((u) => u.id.toLowerCase().includes(q.toLowerCase()) || u.phone.toLowerCase().includes(q.toLowerCase()));
 
   const handleResetPassword = async (userId: string, phone: string) => {
-    const pwd = window.prompt(`Enter NEW password for ${phone} (min 6 chars):`, "");
+    const pwd = window.prompt(`أدخل كلمة المرور الجديدة لـ ${phone} (6 أحرف على الأقل):`, "");
     if (!pwd) return;
     if (pwd.length < 6) { toast.error(ar("Password must be at least 6 characters")); return; }
-    if (!window.confirm(`Reset password for ${phone}? This will immediately change their login password.`)) return;
+    if (!window.confirm(`إعادة تعيين كلمة المرور لـ ${phone}؟ سيُغيّر هذا كلمة مرور تسجيل الدخول فورًا.`)) return;
     try {
       await resetPassword({ data: { userId, newPassword: pwd } });
       toast.success(ar(`Password reset for ${phone}`));
@@ -44,7 +44,7 @@ function UsersPage() {
   };
 
   const adjust = (id: string, sign: 1 | -1, kind: "main" | "commission") => {
-    const v = window.prompt(`${sign === 1 ? "Add" : "Subtract"} ${kind} balance (USDT):`, "10");
+    const v = window.prompt(`${sign === 1 ? "إضافة إلى" : "خصم من"} ${kind === "main" ? "الرصيد الرئيسي" : "رصيد العمولات"} (USDT):`, "10");
     const n = parseFloat(v || "");
     if (!isNaN(n) && n > 0) {
       if (kind === "main") adjustBalance(id, sign * n);
@@ -90,8 +90,8 @@ function UsersPage() {
             <tbody>
               {ar(filtered.map((u) => (
                 <tr key={u.id} className="border-t border-border/60 hover:bg-secondary/30">
-                  <td className="py-3 px-4 font-mono text-xs">{ar(u.id)}</td>
-                  <td className="py-3 px-4 text-muted-foreground">{ar(u.phone)}</td>
+                  <td className="py-3 px-4 font-mono text-xs"><bdi>{u.id}</bdi></td>
+                  <td className="py-3 px-4 text-muted-foreground"><bdi>{u.phone}</bdi></td>
                   <td className="py-3 px-4 font-bold text-primary">${ar(u.mainBalance.toFixed(2))}</td>
                   <td className="py-3 px-4 font-bold text-primary">${ar(u.commissionBalance.toFixed(2))}</td>
                   <td className="py-3 px-4">
@@ -100,8 +100,8 @@ function UsersPage() {
                       {ar(TIERS.map((t) => <option key={t.name} value={t.name}>{ar(t.name)}</option>))}
                     </select>
                   </td>
-                  <td className="py-3 px-4 font-mono text-xs text-muted-foreground">{ar(u.invitationCode)}</td>
-                  <td className="py-3 px-4 font-mono text-xs text-muted-foreground">{ar(u.upline)}</td>
+                  <td className="py-3 px-4 font-mono text-xs text-muted-foreground"><bdi>{u.invitationCode}</bdi></td>
+                  <td className="py-3 px-4 font-mono text-xs text-muted-foreground"><bdi>{u.upline}</bdi></td>
                   <td className="py-3 px-4 text-muted-foreground">{ar(u.totalInvites)}</td>
                   <td className="py-3 px-4 text-primary font-semibold">{ar(u.totalActive)}</td>
                   <td className="py-3 px-4 text-xs text-muted-foreground">{ar(u.joined)}</td>

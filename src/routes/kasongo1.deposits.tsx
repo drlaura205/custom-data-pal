@@ -60,7 +60,7 @@ function Deposits() {
                   <td className="py-3 px-4 font-bold text-primary">${ar(d.amount)}</td>
                   <td className="py-3 px-4">
                     <Button variant="ghost" onClick={() => copy(d.txid)} className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-primary">
-                      {ar(d.txid)} <Copy size={12} />
+                      <bdi>{d.txid}</bdi> <Copy size={12} />
                     </Button>
                   </td>
                   <td className="py-3 px-4 text-xs text-muted-foreground">{ar(d.date)}</td>

@@ -93,7 +93,7 @@ function Register() {
 
   const selected = countries.find((c) => c.code === dialCode);
   const q = query.trim().toLowerCase();
-  const filtered = countries.filter((c) => !q || c.name.toLowerCase().includes(q) || c.code.includes(q));
+  const filtered = countries.filter((c) => !q || c.name.toLowerCase().includes(q) || ar(c.name).includes(q) || c.code.includes(q));
 
   const [captcha, setCaptcha] = useState("");
   useEffect(() => { setCaptcha(String(Math.floor(1000 + Math.random() * 9000))); }, []);

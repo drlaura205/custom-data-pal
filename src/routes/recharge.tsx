@@ -115,7 +115,7 @@ function Recharge() {
                     <QRCodeSVG value={address} size={180} />
                   </div>
                   <p className="mt-5 text-xs uppercase text-muted-foreground">{ar("Deposit address")}</p>
-                  <p className="mt-1 break-all rounded-lg bg-secondary px-3 py-2 text-xs font-mono">{ar(address)}</p>
+                  <p dir="ltr" className="mt-1 break-all rounded-lg bg-secondary px-3 py-2 text-xs font-mono">{address}</p>
                   <Button onClick={copy} className="mt-4 rounded-full px-6"><Copy size={16} />{ar("Copy address")}</Button>
                 </>
               ) : (
