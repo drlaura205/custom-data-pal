@@ -1,3 +1,10 @@
+# Profile balance and Canadian company profile
+- [x] Add Total balance beside Total deposit using existing account balances without changing payment behavior.
+- [x] Update company country to Canada and replace company profile photos.
+- [x] Verify figures, translated labels, image loading and layout; report real-account verification limits.
+
+Isolated profile checks confirmed approved deposits 65.00 and aggregate balance 12.00 side by side without double-counting commission. Company profile shows Canada with no Spain/Madrid references and ten loaded photo placements using three new AI-generated illustrations. Screenshots checked, no page errors, build OK. Real employee figures remain unverified without access to the external account provider; no balances or payment rules changed.
+
 # Arabic equipment and profile update
 - [x] Display paid equipment as V1–V8 without changing account level identifiers or rates.
 - [x] Remove the small Join symbol overlay, translate all pages into Arabic, and set Arabic as default.

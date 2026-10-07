@@ -3,7 +3,8 @@
 
 - Translate presentation text through the shared language-aware formatter and remount route content on language changes, never translate stored values, user names, credentials or RPC identifiers; this preserves financial and identity behavior while updating all page labels.
 - Display paid equipment as V1–V8 while retaining internal account tier IDs; this keeps existing purchases and work credits compatible.
-- Derive the profile's single Total deposit panel from approved deposit records and its name from authenticated user metadata; balances remain independent.
+- Derive the profile's Total deposit from approved deposit records, Total balance from the existing aggregate balance field, and its name from authenticated user metadata; commission is already included in balance and must not be added again.
+- Keep company-profile imagery bundled with its presentation page; generated images are illustrations, not evidence of premises or partnerships.
 
 - Keep home-specific navigation and service visibility behind optional shell props so the employee home redesign does not restyle other pages.
 - Keep home slideshow imagery local to its presentation component; equipment catalog and account behavior remain independent of promotional images.
