@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -10,10 +11,10 @@ import logo from "@/assets/valnix-logo-3d-ribbon.png";
 
 export const Route = createFileRoute("/login")({
   head: () => ({ meta: [
-    { title: "Valnix | Sign In" },
-    { name: "description", content: "Valnix sign in: access your employee account, work items and earnings." },
-    { property: "og:title", content: "Valnix | Sign In" },
-    { property: "og:description", content: "Valnix sign in: access your employee account, work items and earnings." },
+    { title: ar("Valnix | Sign In") },
+    { name: "description", content: ar("Valnix sign in: access your employee account, work items and earnings.") },
+    { property: "og:title", content: ar("Valnix | Sign In") },
+    { property: "og:description", content: ar("Valnix sign in: access your employee account, work items and earnings.") },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -43,7 +44,7 @@ function Login() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!phone || !password) return toast.error("Enter phone and password");
+    if (!phone || !password) return toast.error(ar("Enter phone and password"));
     setBusy(true);
     const r = await login(phone, password);
     setBusy(false);
@@ -57,9 +58,9 @@ function Login() {
           localStorage.setItem("gic:remember", "0");
         }
       } catch {}
-      toast.success("Welcome back!");
+      toast.success(ar("Welcome back!"));
       nav({ to: "/home" });
-    } else toast.error(r.msg || "Invalid credentials");
+    } else toast.error(ar(r.msg || "Invalid credentials"));
   };
 
   return (
@@ -75,7 +76,7 @@ function Login() {
           <LanguageMenu />
         </div>
 
-        <div className="mt-10 flex flex-col items-center text-center"><img src={logo} alt="" width={1024} height={1024} className="h-24 w-24 object-contain" /><h1 className="mt-4 text-4xl font-semibold text-foreground">Valnix</h1><p className="mt-2 text-sm text-muted-foreground">Partner Ecosystem</p></div>
+        <div className="mt-10 flex flex-col items-center text-center"><img src={logo} alt={ar("")} width={1024} height={1024} className="h-24 w-24 object-contain" /><h1 className="mt-4 text-4xl font-semibold text-foreground">{ar("Valnix")}</h1><p className="mt-2 text-sm text-muted-foreground">{ar("Partner Ecosystem")}</p></div>
 
         <form onSubmit={submit} className="mt-10 space-y-4">
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
@@ -84,7 +85,7 @@ function Login() {
             <input
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder={t("phone_ph")}
+              placeholder={ar(t("phone_ph"))}
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
             />
           </div>
@@ -94,11 +95,11 @@ function Login() {
               type={show ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder={t("password_ph")}
+              placeholder={ar(t("password_ph"))}
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
             />
-            <Button variant="ghost" type="button" aria-label={show ? "Hide password" : "Show password"} onClick={() => setShow((v) => !v)} className="text-muted-foreground">
-              {show ? <Eye size={20} /> : <EyeOff size={20} />}
+            <Button variant="ghost" type="button" aria-label={ar(show ? "Hide password" : "Show password")} onClick={() => setShow((v) => !v)} className="text-muted-foreground">
+              {ar(show ? <Eye size={20} /> : <EyeOff size={20} />)}
             </Button>
           </div>
 
@@ -108,9 +109,9 @@ function Login() {
             className="flex items-center gap-2 text-foreground"
           >
             <span className={`flex h-5 w-5 items-center justify-center rounded-full ${remember ? "bg-primary" : "bg-card border border-border"}`}>
-              {remember && <Check size={14} className="text-primary-foreground" strokeWidth={3} />}
+              {ar(remember && <Check size={14} className="text-primary-foreground" strokeWidth={3} />)}
             </span>
-            <span className="text-sm">{t("remember")}</span>
+            <span className="text-sm">{ar(t("remember"))}</span>
           </Button>
 
           <Button 
@@ -118,14 +119,14 @@ function Login() {
             disabled={busy}
             className="mt-4 w-full rounded-lg bg-primary py-4 text-lg font-medium text-primary-foreground shadow-md active:scale-[0.99] transition disabled:opacity-60"
           >
-            {busy ? t("signing_in") : t("login_now")}
+            {ar(busy ? t("signing_in") : t("login_now"))}
           </Button>
 
           <Link
             to="/register"
             className="block w-full rounded-lg border border-border bg-card py-4 text-center text-lg font-medium text-foreground shadow-md"
           >
-            {t("register_now")}
+            {ar(t("register_now"))}
           </Link>
         </form>
 
@@ -141,7 +142,7 @@ function Login() {
         <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-primary shadow-lg">
           <Headphones className="text-primary-foreground" size={26} />
         </div>
-        <span className="mt-1 text-xs font-bold text-foreground leading-tight text-center">Online<br />Service</span>
+        <span className="mt-1 text-xs font-bold text-foreground leading-tight text-center">{ar("Online")}<br />{ar("Service")}</span>
       </a>
     </div>
   );

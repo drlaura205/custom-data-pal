@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -12,10 +13,10 @@ import logo from "@/assets/valnix-logo-3d-ribbon.png";
 
 export const Route = createFileRoute("/register")({
   head: () => ({ meta: [
-    { title: "Valnix | Registration" },
-    { name: "description", content: "Valnix registration: access your employee account, work items and earnings." },
-    { property: "og:title", content: "Valnix | Registration" },
-    { property: "og:description", content: "Valnix registration: access your employee account, work items and earnings." },
+    { title: ar("Valnix | Registration") },
+    { name: "description", content: ar("Valnix registration: access your employee account, work items and earnings.") },
+    { property: "og:title", content: ar("Valnix | Registration") },
+    { property: "og:description", content: ar("Valnix registration: access your employee account, work items and earnings.") },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -105,31 +106,31 @@ function Register() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (name.trim().length < 2 || name.trim().length > 80) return toast.error("Enter your full name");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim()) || email.trim().length > 255) return toast.error("Enter a valid email address");
-    if (!phone) return toast.error("Phone number required");
-    if (password.length < 6) return toast.error("Password must be 6+ characters");
-    if (password !== confirm) return toast.error("Passwords do not match");
-    if (verify !== captcha) return toast.error("Verification code is incorrect");
-    if (!code) return toast.error("Invitation code required");
+    if (name.trim().length < 2 || name.trim().length > 80) return toast.error(ar("Enter your full name"));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim()) || email.trim().length > 255) return toast.error(ar("Enter a valid email address"));
+    if (!phone) return toast.error(ar("Phone number required"));
+    if (password.length < 6) return toast.error(ar("Password must be 6+ characters"));
+    if (password !== confirm) return toast.error(ar("Passwords do not match"));
+    if (verify !== captcha) return toast.error(ar("Verification code is incorrect"));
+    if (!code) return toast.error(ar("Invitation code required"));
     setBusy(true);
     const trimmed = code.trim();
     try {
       const res = await checkInviteCode({ data: { code: trimmed } });
       if (!res.valid) {
         setBusy(false);
-        return toast.error("Invalid invitation code");
+        return toast.error(ar("Invalid invitation code"));
       }
     } catch {
       setBusy(false);
-      return toast.error("Could not verify invitation code. Try again.");
+      return toast.error(ar("Could not verify invitation code. Try again."));
     }
     const r = await register({ phone, password, invitationCode: code.trim(), name: name.trim(), email: email.trim(), dialCode });
-    if (!r.ok) { setBusy(false); return toast.error(r.msg); }
+    if (!r.ok) { setBusy(false); return toast.error(ar(r.msg)); }
     const l = await login(phone, password);
     setBusy(false);
-    if (l.ok) { toast.success("Account created!"); nav({ to: "/home" }); }
-    else { toast.success("Account created. Please log in."); nav({ to: "/login" }); }
+    if (l.ok) { toast.success(ar("Account created!")); nav({ to: "/home" }); }
+    else { toast.success(ar("Account created. Please log in.")); nav({ to: "/login" }); }
   };
 
   return (
@@ -145,64 +146,64 @@ function Register() {
           <LanguageMenu />
         </div>
 
-        <div className="mt-10 flex flex-col items-center text-center"><img src={logo} alt="" width={1024} height={1024} className="h-24 w-24 object-contain" /><h1 className="mt-4 text-4xl font-semibold text-foreground">Valnix</h1><p className="mt-2 text-sm text-muted-foreground">Partner Ecosystem</p></div>
+        <div className="mt-10 flex flex-col items-center text-center"><img src={logo} alt={ar("")} width={1024} height={1024} className="h-24 w-24 object-contain" /><h1 className="mt-4 text-4xl font-semibold text-foreground">{ar("Valnix")}</h1><p className="mt-2 text-sm text-muted-foreground">{ar("Partner Ecosystem")}</p></div>
 
         <form onSubmit={submit} className="mt-10 space-y-3">
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" maxLength={80} autoComplete="name"
+            <input value={name} onChange={(e) => setName(e.target.value)} placeholder={ar("Full name")} maxLength={80} autoComplete="name"
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
           </div>
 
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email address" maxLength={255} autoComplete="email"
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={ar("Email address")} maxLength={255} autoComplete="email"
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
           </div>
 
           <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 shadow-sm">
-            <Button variant="ghost" type="button" aria-label="Select country" onClick={() => setPickerOpen(true)} className="flex h-10 items-center gap-1.5 px-2 text-base">
-              {selected && <Flag iso={selected.iso} />}
-              <span>{dialCode}</span>
+            <Button variant="ghost" type="button" aria-label={ar("Select country")} onClick={() => setPickerOpen(true)} className="flex h-10 items-center gap-1.5 px-2 text-base">
+              {ar(selected && <Flag iso={selected.iso} />)}
+              <span>{ar(dialCode)}</span>
               <ChevronDown size={16} className="text-muted-foreground" />
             </Button>
             <span className="h-4 w-px bg-secondary" />
-            <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={t("phone_ph")}
+            <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={ar(t("phone_ph"))}
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground py-2" />
           </div>
 
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("password_ph")}
+            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={ar(t("password_ph"))}
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
           </div>
 
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={t("confirm_ph")}
+            <input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={ar(t("confirm_ph"))}
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
           </div>
 
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <input value={verify} onChange={(e) => setVerify(e.target.value)} placeholder={t("captcha_ph")}
+            <input value={verify} onChange={(e) => setVerify(e.target.value)} placeholder={ar(t("captcha_ph"))}
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
-            <span className="text-foreground font-medium tracking-normal">{captcha}</span>
+            <span className="text-foreground font-medium tracking-normal">{ar(captcha)}</span>
           </div>
 
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <input value={code} onChange={(e) => setCode(e.target.value)} placeholder={t("invite_ph")}
+            <input value={code} onChange={(e) => setCode(e.target.value)} placeholder={ar(t("invite_ph"))}
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
           </div>
 
           <Button type="submit" disabled={busy}
             className="mt-4 w-full rounded-lg bg-primary py-4 text-lg font-medium text-primary-foreground shadow-md active:scale-[0.99] transition disabled:opacity-60">
-            {busy ? t("creating") : t("register_now")}
+            {ar(busy ? t("creating") : t("register_now"))}
           </Button>
 
           <Button variant="ghost" type="button"
             className="w-full rounded-lg border border-border bg-card py-4 text-lg font-medium text-foreground shadow-md">
-            {t("download_app")}
+            {ar(t("download_app"))}
           </Button>
 
           <p className="pt-2 text-sm text-muted-foreground">
-            {t("have_account")}{" "}
-            <Link to="/login" className="text-primary font-medium">{t("login")}</Link>
+            {ar(t("have_account"))}{ar(" ")}
+            <Link to="/login" className="text-primary font-medium">{ar(t("login"))}</Link>
           </p>
         </form>
 
@@ -212,27 +213,27 @@ function Register() {
       <Sheet open={pickerOpen} onOpenChange={setPickerOpen}>
         <SheetContent side="bottom" className="mx-auto max-w-md rounded-t-2xl p-0">
           <SheetHeader className="px-5 pt-5">
-            <SheetTitle>Select country</SheetTitle>
+            <SheetTitle>{ar("Select country")}</SheetTitle>
           </SheetHeader>
           <div className="px-5 py-3">
             <div className="flex items-center gap-2 rounded-full border border-border bg-background px-4 py-3">
               <Search size={16} className="text-muted-foreground" />
-              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search country or code"
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={ar("Search country or code")}
                 className="w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
             </div>
           </div>
           <ul className="max-h-[60vh] overflow-y-auto pb-6">
-            {filtered.map((c) => (
+            {ar(filtered.map((c) => (
               <li key={c.code}>
                  <Button variant="ghost" type="button" onClick={() => { setDialCode(c.code); setPickerOpen(false); setQuery(""); }}
                    className={"flex h-auto w-full justify-start rounded-none items-center gap-4 px-5 py-3.5 text-left hover:bg-secondary " + (c.code === dialCode ? "bg-secondary" : "")}>
                   <Flag iso={c.iso} />
-                  <span className="flex-1 text-base">{c.name}</span>
+                  <span className="flex-1 text-base">{ar(c.name)}</span>
                   <span className="font-medium text-muted-foreground">{c.code}</span>
                  </Button>
               </li>
-            ))}
-            {filtered.length === 0 && <li className="px-5 py-6 text-center text-sm text-muted-foreground">No country found</li>}
+            )))}
+            {ar(filtered.length === 0 && <li className="px-5 py-6 text-center text-sm text-muted-foreground">{ar("No country found")}</li>)}
           </ul>
         </SheetContent>
       </Sheet>
@@ -246,12 +247,12 @@ function Register() {
         <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-primary shadow-lg">
           <Headphones className="text-primary-foreground" size={26} />
         </div>
-        <span className="mt-1 text-xs font-bold text-foreground leading-tight text-center">Online<br />Service</span>
+        <span className="mt-1 text-xs font-bold text-foreground leading-tight text-center">{ar("Online")}<br />{ar("Service")}</span>
       </a>
     </div>
   );
 }
 
 function Flag({ iso }: { iso: string }) {
-  return <img src={`https://flagcdn.com/w40/${iso}.png`} alt="" width={24} height={16} loading="lazy" className="h-4 w-6 rounded-sm object-cover shadow-sm" />;
+  return <img src={`https://flagcdn.com/w40/${iso}.png`} alt={ar("")} width={24} height={16} loading="lazy" className="h-4 w-6 rounded-sm object-cover shadow-sm" />;
 }

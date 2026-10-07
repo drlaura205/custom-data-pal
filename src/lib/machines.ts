@@ -14,12 +14,12 @@ export type Machine = { name: string; emoji: string; image: string; duties: stri
 // Display-only mapping: each membership level is presented as an industrial machine.
 export const MACHINES: Record<Tier, Machine> = {
   Intern: { name: "Conveyor Belt", emoji: "🏭", image: intern, duties: ["Move packaged goods", "Sort small parcels", "Feed the packing line"] },
-  C1: { name: "Sheet Metal Press", emoji: "🛠️", image: c1, duties: ["Press metal sheets", "Shape car body panels", "Stamp machine parts"] },
-  C2: { name: "Precision CNC Mill", emoji: "⚙️", image: c2, duties: ["Cut precision parts", "Drill engine blocks", "Mill aluminium frames"] },
-  C3: { name: "Robotic Welding Arm", emoji: "🦾", image: c3, duties: ["Weld steel joints", "Assemble components", "Load finished products"] },
-  C4: { name: "Tracked Excavator", emoji: "🚜", image: c4, duties: ["Dig foundations", "Move earth and rock", "Load mining trucks"] },
-  C5: { name: "Construction Tower Crane", emoji: "🏗️", image: c5, duties: ["Lift steel beams", "Place concrete loads", "Build high-rise floors"] },
-  C6: { name: "Industrial Wheel Loader", emoji: "🚜", image: c6, duties: ["Load aggregate piles", "Move construction materials", "Feed the processing hopper"] },
-  C7: { name: "Mining Haul Truck", emoji: "🚛", image: c7, duties: ["Transport mined ore", "Haul rock to the crusher", "Unload bulk materials"] },
-  C8: { name: "Heavy Crawler Crane", emoji: "🏗️", image: c8, duties: ["Lift heavy steel structures", "Position bridge sections", "Move industrial modules"] },
+  C1: { name: "V1", emoji: "🛠️", image: c1, duties: ["Press metal sheets", "Shape car body panels", "Stamp machine parts"] },
+  C2: { name: "V2", emoji: "⚙️", image: c2, duties: ["Cut precision parts", "Drill engine blocks", "Mill aluminium frames"] },
+  C3: { name: "V3", emoji: "🦾", image: c3, duties: ["Weld steel joints", "Assemble components", "Load finished products"] },
+  C4: { name: "V4", emoji: "🚜", image: c4, duties: ["Dig foundations", "Move earth and rock", "Load mining trucks"] },
+  C5: { name: "V5", emoji: "🏗️", image: c5, duties: ["Lift steel beams", "Place concrete loads", "Build high-rise floors"] },
+  C6: { name: "V6", emoji: "🚜", image: c6, duties: ["Load aggregate piles", "Move construction materials", "Feed the processing hopper"] },
+  C7: { name: "V7", emoji: "🚛", image: c7, duties: ["Transport mined ore", "Haul rock to the crusher", "Unload bulk materials"] },
+  C8: { name: "V8", emoji: "🏗️", image: c8, duties: ["Lift heavy steel structures", "Position bridge sections", "Move industrial modules"] },
 };

@@ -3,10 +3,7 @@ import { createContext, useContext, useEffect, useState, ReactNode } from "react
 export type Lang = "es" | "en" | "ar" | "fr";
 
 export const LANGS: { code: Lang; label: string; flag: string }[] = [
-  { code: "es", label: "Español", flag: "🇪🇸" },
-  { code: "en", label: "English", flag: "🇬🇧" },
   { code: "ar", label: "العربية", flag: "🇸🇦" },
-  { code: "fr", label: "Français", flag: "🇫🇷" },
 ];
 
 type Dict = Record<string, Record<Lang, string>>;
@@ -89,7 +86,7 @@ interface Ctx {
 const LangCtx = createContext<Ctx | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("es");
+  const [lang, setLangState] = useState<Lang>("ar");
 
   useEffect(() => {
     if (typeof window === "undefined") return;

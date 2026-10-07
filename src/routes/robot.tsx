@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { MobileShell } from "@/components/MobileShell";
@@ -6,10 +7,10 @@ import { Bot, Zap, TrendingUp, Activity } from "@/components/PhotoIcons";
 
 export const Route = createFileRoute("/robot")({
   head: () => ({ meta: [
-    { title: "Valnix | AI Trading Robot" },
-    { name: "description", content: "Valnix ai trading robot: access your employee account, work items and earnings." },
-    { property: "og:title", content: "Valnix | AI Trading Robot" },
-    { property: "og:description", content: "Valnix ai trading robot: access your employee account, work items and earnings." },
+    { title: ar("Valnix | AI Trading Robot") },
+    { name: "description", content: ar("Valnix ai trading robot: access your employee account, work items and earnings.") },
+    { property: "og:title", content: ar("Valnix | AI Trading Robot") },
+    { property: "og:description", content: ar("Valnix ai trading robot: access your employee account, work items and earnings.") },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
@@ -31,8 +32,8 @@ function Robot() {
   return (
     <div>
       <div className="bg-hero-gradient px-5 pt-12 pb-12 text-primary-foreground rounded-b-[2rem]">
-        <h1 className="text-2xl font-black">AI Trading Robot</h1>
-        <p className="text-sm text-primary-foreground/80">Automated returns 24/7</p>
+        <h1 className="text-2xl font-black">{ar("AI Trading Robot")}</h1>
+        <p className="text-sm text-primary-foreground/80">{ar("Automated returns 24/7")}</p>
       </div>
 
       <div className="-mt-8 px-5">
@@ -43,8 +44,8 @@ function Robot() {
               <Bot size={56} className="text-primary-foreground" />
             </div>
           </div>
-          <p className="mt-4 text-base font-bold">Robot Status: <span className="text-primary">Active</span></p>
-          <p className="text-xs text-muted-foreground">Scanning markets…</p>
+          <p className="mt-4 text-base font-bold">{ar("Robot Status:")}<span className="text-primary">{ar("Active")}</span></p>
+          <p className="text-xs text-muted-foreground">{ar("Scanning markets…")}</p>
 
           <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-secondary">
             <div className="h-full bg-primary-gradient transition-all" style={{ width: `${progress}%` }} />
@@ -52,22 +53,22 @@ function Robot() {
         </div>
 
         <div className="mt-5 grid grid-cols-3 gap-3">
-          <RobotStat icon={Zap} label="Trades" value="142" />
-          <RobotStat icon={TrendingUp} label="Win Rate" value="87%" />
-          <RobotStat icon={Activity} label="Today" value="$0.00" />
+          <RobotStat icon={Zap} label={ar("Trades")} value="142" />
+          <RobotStat icon={TrendingUp} label={ar("Win Rate")} value="87%" />
+          <RobotStat icon={Activity} label={ar("Today")} value="$0.00" />
         </div>
 
         <div className="mt-5 rounded-xl bg-card p-4 shadow-card">
-          <h3 className="text-sm font-bold">Live Signals</h3>
+          <h3 className="text-sm font-bold">{ar("Live Signals")}</h3>
           <ul className="mt-3 space-y-2 text-sm">
-            {["BTC/USDT — Long", "ETH/USDT — Short", "BNB/USDT — Long", "SOL/USDT — Long"].map((s, i) => (
+            {ar(["BTC/USDT — Long", "ETH/USDT — Short", "BNB/USDT — Long", "SOL/USDT — Long"].map((s, i) => (
               <li key={s} className="flex items-center justify-between rounded-lg bg-secondary px-3 py-2">
-                <span className="font-medium">{s}</span>
+                <span className="font-medium">{ar(s)}</span>
                 <span className={`text-xs font-bold ${i % 2 ? "text-destructive" : "text-primary"}`}>
-                  {i % 2 ? "-" : "+"}{(Math.random() * 2 + 0.1).toFixed(2)}%
+                  {ar(i % 2 ? "-" : "+")}{ar((Math.random() * 2 + 0.1).toFixed(2))}%
                 </span>
               </li>
-            ))}
+            )))}
           </ul>
         </div>
       </div>
@@ -79,8 +80,8 @@ function RobotStat({ icon: Icon, label, value }: { icon: any; label: string; val
   return (
     <div className="rounded-xl bg-card p-3 text-center shadow-card">
       <Icon size={18} className="mx-auto text-primary" />
-      <p className="mt-1 text-base font-bold">{value}</p>
-      <p className="text-[10px] uppercase text-muted-foreground">{label}</p>
+      <p className="mt-1 text-base font-bold">{ar(value)}</p>
+      <p className="text-[10px] uppercase text-muted-foreground">{ar(label)}</p>
     </div>
   );
 }

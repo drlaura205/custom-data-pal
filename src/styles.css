@@ -92,6 +92,10 @@
 @layer base {
   * { border-color: var(--color-border); }
   html, body { height: 100%; }
+  html[dir="rtl"] body, html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { font-family: "Noto Sans Arabic", var(--font-sans); }
+  html[dir="rtl"] input[type="email"], html[dir="rtl"] input[type="tel"], html[dir="rtl"] input[type="number"], html[dir="rtl"] input[type="password"] { direction: ltr; text-align: right; }
+  html[dir="rtl"] .text-left { text-align: right; }
+  html[dir="rtl"] .text-right { text-align: left; }
   h1, h2, h3, .font-display { font-family: var(--font-display); }
   input, button, a { letter-spacing: 0; }
   body {
@@ -114,7 +118,7 @@
 .earnings-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--foreground); }
 .earnings-table thead { background: var(--secondary); }
 .earnings-table th, .earnings-table td { padding: 12px 8px; text-align: right; border-bottom: 1px solid var(--border); }
-.earnings-table th:first-child, .earnings-table td:first-child { text-align: left; }
+.earnings-table th:first-child, .earnings-table td:first-child { text-align: start; }
 .earnings-table thead th { font-size: 11px; font-weight: 600; }
 .earnings-table tbody th { font-weight: 600; }
 .earnings-page summary::marker { color: var(--primary); }

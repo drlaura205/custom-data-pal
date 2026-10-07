@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { useEffect, useState } from "react";
 import { ArrowDownToLine, ArrowUpFromLine } from "@/components/PhotoIcons";
 
@@ -51,17 +52,15 @@ export function LiveActivityFeed() {
   return (
     <div className="rounded-2xl bg-card p-4 shadow-card">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-base font-bold">Live Activity</h2>
+        <h2 className="text-base font-bold">{ar("Live Activity")}</h2>
         <span className="flex items-center gap-1.5 text-[11px] font-semibold text-primary">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-          </span>
-          LIVE
-        </span>
+          </span>{ar("LIVE")}</span>
       </div>
       <ul className="space-y-2">
-        {items.map((it) => {
+        {ar(items.map((it) => {
           const isDep = it.type === "deposit";
           const Icon = isDep ? ArrowDownToLine : ArrowUpFromLine;
           return (
@@ -78,16 +77,16 @@ export function LiveActivityFeed() {
               </span>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-semibold truncate">
-                  {it.user} {isDep ? "deposited" : "withdrew"}
+                  {ar(it.user)} {ar(isDep ? "deposited" : "withdrew")}
                 </p>
-                <p className="text-[10px] text-muted-foreground">{it.time} • TRC-20</p>
+                <p className="text-[10px] text-muted-foreground">{ar(it.time)}{ar("• TRC-20")}</p>
               </div>
               <p className={`text-sm font-bold ${isDep ? "text-primary" : "text-primary"}`}>
-                {isDep ? "+" : "-"}${it.amount}
+                {ar(isDep ? "+" : "-")}${ar(it.amount)}
               </p>
             </li>
           );
-        })}
+        }))}
       </ul>
     </div>
   );

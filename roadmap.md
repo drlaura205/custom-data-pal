@@ -1,3 +1,9 @@
+# Arabic equipment and profile update
+- [ ] Display paid equipment as V1–V8 without changing account level identifiers or rates.
+- [ ] Remove the small Join symbol overlay, translate all pages into Arabic, and set Arabic as default.
+- [ ] Show one Total deposit panel and the user's name above the invitation code on the profile; preserve payment behavior.
+- [ ] Verify navigation, Arabic text, equipment and profile presentation; report account verification limits.
+
 # Registration email verification
 - [x] Configure managed sending for notify.valnixq.com and scaffold branded authentication emails.
 - [ ] Activate and verify delivery: waiting for notify.valnixq.com DNS verification.

@@ -1,3 +1,4 @@
+import { ar } from "@/lib/arabic";
 import { ReactNode, useEffect } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useApp } from "@/context/AppContext";
@@ -16,5 +17,5 @@ export function AuthGate({ children }: { children: ReactNode }) {
     );
   }
   if (!isAuthed) return null;
-  return <>{children}</>;
+  return <>{ar(children)}</>;
 }
