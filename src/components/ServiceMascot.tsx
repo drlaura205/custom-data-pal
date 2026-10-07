@@ -4,7 +4,7 @@ import { Headphones } from "@/components/PhotoIcons";
 export function ServiceMascot() {
   return (
     <a
-      href="https://t.me/gicsupp"
+      href="https://t.me/camilavalnix"
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-24 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-primary-gradient shadow-elevated shadow-glow active:scale-95 transition-transform"

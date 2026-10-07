@@ -134,7 +134,7 @@ function Login() {
       </div>
 
       <a
-        href="https://t.me/globalsuuport2"
+        href="https://t.me/camilavalnix"
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-4 z-20 flex flex-col items-center"
