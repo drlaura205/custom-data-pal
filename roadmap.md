@@ -1,3 +1,10 @@
+# Pink background and report readability
+- [x] Apply selected neon flowing strands with sharp pink/red diagonal rays and retain Sora/Manrope.
+- [x] Remove Home Team income button and expand Daily work without changing figures.
+- [x] Fix Team report layout and contrast; verify visible information and current app health.
+
+Public sign-in and isolated Home/Team checks passed: stacked level figures, level selection, active filter, expanded Daily work, no Team income shortcut, running announcements, narrow-screen fit and reduced-motion fallback. No runtime errors; build OK. Real employee report reads remain unverified because no authenticated employee test session is available; no account figures or payment behavior changed.
+
 # Join and form cleanup
 - [x] Replace the Join crown with an equipment symbol and remove decorative form icons.
 - [x] Integrate equipment details and purchase controls in each equipment item without changing purchase rules.

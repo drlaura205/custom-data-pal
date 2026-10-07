@@ -4,7 +4,7 @@ import { AuthGate } from "@/components/AuthGate";
 import { CompanyPhotoSlider } from "@/components/CompanyPhotoSlider";
 import { LiveMembershipList } from "@/components/LiveMembershipList";
 import { TIERS, useApp } from "@/context/AppContext";
-import { Building2, Wallet, Banknote, Users, Bell, Headphones, ArrowUpRight, ChevronRight, ListChecks, Play, CircleDollarSign } from "@/components/PhotoIcons";
+import { Building2, Wallet, Banknote, Users, Bell, Headphones, ArrowUpRight, ListChecks, Play } from "@/components/PhotoIcons";
 import logo from "@/assets/valnix-logo.svg";
 import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
@@ -76,14 +76,10 @@ function Home() {
           <span className="relative z-10 mt-auto flex h-10 w-28 items-center justify-center gap-1.5 rounded-md bg-card text-primary text-sm font-semibold"><Play size={12} />Start now</span>
           <ListChecks className="home-work-watermark" aria-hidden="true" />
         </Link>
-        <div className="grid grid-rows-2 gap-3">
-          <Link to="/job" className="flex flex-col justify-center rounded-lg bg-card/85 p-4">
+        <div className="grid grid-rows-1 gap-3">
+          <Link to="/job" className="flex flex-col justify-center rounded-lg bg-card p-4 text-card-foreground">
             <h2 className="text-base font-semibold">Daily work</h2>
             <p className="mt-3 flex items-center gap-2 text-lg text-muted-foreground"><ListChecks size={21} className="text-primary" />{completed}/{tier?.tasksPerDay ?? "0"}</p>
-          </Link>
-          <Link to="/team" className="flex flex-col justify-center rounded-lg bg-card/85 p-4">
-            <h2 className="flex items-center gap-1 text-base font-semibold">Team income <ChevronRight size={14} /></h2>
-            <p className="mt-3 flex flex-wrap items-center gap-1.5 text-base text-muted-foreground"><CircleDollarSign size={21} className="text-primary" />{user.referralRewards.toFixed(2)} USDT</p>
           </Link>
         </div>
       </section>

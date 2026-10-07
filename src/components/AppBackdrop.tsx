@@ -1,10 +1,15 @@
 export function AppBackdrop() {
   return (
     <div className="app-backdrop" aria-hidden="true">
-      <svg viewBox="0 0 440 900" preserveAspectRatio="none" className="app-strands">
-        <g className="app-strand app-strand-one"><path d="M-120 180 Q100 80 260 270 T560 210" /><path d="M-120 196 Q100 96 260 286 T560 226" /></g>
-        <g className="app-strand app-strand-two"><path d="M540 330 Q270 210 130 480 T-100 570" /><path d="M540 344 Q270 224 130 494 T-100 584" /></g>
-        <g className="app-strand app-strand-three"><path d="M-100 720 Q160 540 340 740 T560 670" /><path d="M-100 734 Q160 554 340 754 T560 684" /></g>
+      <div className="app-light-rays" />
+      <svg viewBox="0 0 390 624" preserveAspectRatio="none" className="app-strands">
+        <defs>
+          <linearGradient id="strand-pink" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" className="strand-stop-pink" /><stop offset="100%" className="strand-stop-red" /></linearGradient>
+          <linearGradient id="strand-white" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" className="strand-stop-white" /><stop offset="50%" className="strand-stop-pink" /><stop offset="100%" className="strand-stop-deep" /></linearGradient>
+        </defs>
+        <g className="app-strand app-strand-one"><path d="M-50 450C50 420 250 580 450 500" /><path d="M-50 460C60 435 260 595 450 515" /></g>
+        <g className="app-strand app-strand-two"><path d="M450 150C350 180 150 20 50 100" /><path d="M460 165C360 195 160 35 60 115" /></g>
+        <g className="app-strand app-strand-three"><path d="M-20 100C100 250 200 150 410 300" /></g>
       </svg>
     </div>
   );
