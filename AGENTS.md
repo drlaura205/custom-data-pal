@@ -1,4 +1,5 @@
 # Architecture rules
+- Derive registration country options from maintained telephone metadata and select by country ISO rather than calling code; shared calling codes must retain distinct country flags.
 
 - Translate presentation text through the shared language-aware formatter and remount route content on language changes, never translate stored values, user names, credentials or RPC identifiers; this preserves financial and identity behavior while updating all page labels.
 - Display paid equipment as V1–V8 while retaining internal account tier IDs; this keeps existing purchases and work credits compatible.
