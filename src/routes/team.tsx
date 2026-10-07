@@ -85,7 +85,7 @@ function Team() {
   if (!user) return null;
 
   const levels = [
-    { key: "A" as const, name: "Level A", commission: "5%" },
+    { key: "A" as const, name: "Level A", commission: "9%" },
     { key: "B" as const, name: "Level B", commission: "3%" },
     { key: "C" as const, name: "Level C", commission: "1%" },
   ];
