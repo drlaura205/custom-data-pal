@@ -5,7 +5,7 @@ import { CompanyPhotoSlider } from "@/components/CompanyPhotoSlider";
 import { LiveMembershipList } from "@/components/LiveMembershipList";
 import { TIERS, useApp } from "@/context/AppContext";
 import { Building2, Wallet, Banknote, Users, Bell, Headphones, ArrowUpRight, ListChecks, Play } from "@/components/PhotoIcons";
-import logo from "@/assets/valnix-logo.svg";
+import logo from "@/assets/valnix-logo-3d-ribbon.png";
 import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { Button } from "@/components/ui/button";
@@ -35,7 +35,7 @@ function Home() {
       <header className="home-header sticky top-0 z-30 bg-background flex items-center justify-between gap-2 py-5">
         <Link to="/home" className="flex min-w-0 items-center gap-2.5">
           <span className="home-logo flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg p-0">
-            <img src={logo} alt="Valnix" className="h-full w-full object-contain" />
+            <img src={logo} alt="Valnix" width={1024} height={1024} className="h-full w-full object-contain" />
           </span>
           <span className="min-w-0"><span className="block text-2xl font-bold">Valnix</span><span className="block text-xs text-muted-foreground">Partner Ecosystem</span></span>
         </Link>

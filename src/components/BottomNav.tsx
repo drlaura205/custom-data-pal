@@ -5,7 +5,7 @@ const items = [
   { to: "/home", label: "Home", icon: Home },
   { to: "/job", label: "Work", icon: LayoutGrid },
   { to: "/join", label: "Join", icon: Factory },
-  { to: "/profit", label: "Profit", icon: TrendingUp },
+  { to: "/profit", label: "Earnings", icon: TrendingUp },
   { to: "/account", label: "My", icon: User },
 ] as const;
 

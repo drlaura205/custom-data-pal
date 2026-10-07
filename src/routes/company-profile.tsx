@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MobileShell } from "@/components/MobileShell";
 import { PageHeader } from "@/components/PageHeader";
-import logo from "@/assets/valnix-logo.svg";
+import logo from "@/assets/valnix-logo-3d-ribbon.png";
 
 export const Route = createFileRoute("/company-profile")({
   head: () => ({
@@ -76,7 +76,7 @@ function CompanyProfile() {
         {/* 01 — About us hero */}
         <section className="rounded-2xl bg-secondary p-5 shadow-card">
           <div className="flex flex-col items-center">
-            <img src={logo} alt="Valnix" className="h-20 object-contain" />
+            <img src={logo} alt="Valnix" width={1024} height={1024} className="h-24 w-24 object-contain" />
             <div className="mt-2 -skew-x-12 bg-primary/80 px-8 py-1.5">
               <p className="skew-x-12 text-primary-foreground text-xl font-bold tracking-normal">About us</p>
             </div>

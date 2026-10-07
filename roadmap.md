@@ -1,3 +1,10 @@
+# Valnix logo and Earnings
+- [x] Create and inspect two dimensional logo concepts; apply the strongest fit throughout app logo placements.
+- [x] Rename Profit to Earnings, remove pyramids and repeated copy, restructure readable tables without changing rates.
+- [x] Verify logo rendering, Earnings information, navigation and narrow-screen fit.
+
+Selected pink-and-silver ribbon V after light/dark inspection; applied to Home, sign-in, registration, company profile, Earnings, favicon and install icons. Public logo loaded; isolated Earnings checks passed six machine rows, unchanged rates and estimates, disclosure toggle, Machines navigation and return, 360px fit, no pyramids, and no runtime errors. All required content-route metadata present; build OK. Authenticated employee viewing remains unavailable without an employee test session; no account or payment behavior changed.
+
 # Pink background and report readability
 - [x] Apply selected neon flowing strands with sharp pink/red diagonal rays and retain Sora/Manrope.
 - [x] Remove Home Team income button and expand Daily work without changing figures.

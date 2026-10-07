@@ -1,249 +1,60 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { MobileShell } from "@/components/MobileShell";
 import { AuthGate } from "@/components/AuthGate";
-import { TIERS } from "@/context/AppContext";
+import { TIERS, DAILY_WORK_LIMIT } from "@/context/AppContext";
+import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "@/components/PhotoIcons";
+import logo from "@/assets/valnix-logo-3d-ribbon.png";
 
 export const Route = createFileRoute("/profit")({
   head: () => ({ meta: [
-    { title: "Valnix | Income and Commissions" },
-    { name: "description", content: "Valnix income and commissions: access your employee account, work items and earnings." },
-    { property: "og:title", content: "Valnix | Income and Commissions" },
-    { property: "og:description", content: "Valnix income and commissions: access your employee account, work items and earnings." },
+    { title: "Valnix | Earnings Guide" },
+    { name: "description", content: "Compare Valnix machine work earnings, invitation rewards and team work bonuses in USDT." },
+    { property: "og:title", content: "Valnix | Earnings Guide" },
+    { property: "og:description", content: "Machine earnings, invitation rewards and team work bonus rates, clearly organized." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
- 
-  component: () => (
-    <AuthGate>
-      <MobileShell><Profit /></MobileShell>
-    </AuthGate>
-  ),
+  component: () => <AuthGate><MobileShell><Earnings /></MobileShell></AuthGate>,
 });
 
-function SectionTitle({ children }: { children: React.ReactNode }) {
+function Earnings() {
+  const paidTiers = TIERS.filter((tier) => tier.name !== "Intern");
   return (
-    <h2 className="text-center text-lg font-extrabold text-foreground drop-shadow mb-3 mt-6">
-      {children}
-    </h2>
-  );
-}
+    <div className="earnings-page px-4 pb-8">
+      <header className="flex items-center justify-between gap-4 border-b border-border py-6">
+        <div><p className="text-xs font-semibold text-muted-foreground">VALNIX</p><h1 className="mt-1 text-3xl font-bold">Earnings</h1><p className="mt-2 text-sm text-muted-foreground">Work earnings & team rewards · USDT</p></div>
+        <img src={logo} alt="Valnix logo" width={1024} height={1024} className="h-20 w-20 shrink-0 object-contain" />
+      </header>
 
-function TierBadge({ name }: { name: string }) {
-  return (
-    <div className="mt-4 mb-1">
-      <p className="text-sm font-bold text-foreground">{name}</p>
-      <div className="mt-1 h-1.5 w-32 rounded-sm bg-gradient-to-r from-primary via-secondary to-transparent" />
-    </div>
-  );
-}
-
-function Profit() {
-  const rows = TIERS.map((t) => {
-    const tasks = parseInt(t.tasksPerDay, 10);
-    const monthly = t.dailyIncome * 30;
-    const annual = t.dailyIncome * 365;
-    return {
-      name: t.name,
-      deposit: t.price,
-      tasks,
-      perTask: t.rewardPerTask,
-      daily: t.dailyIncome,
-      monthly,
-      annual,
-      duration: t.durationDays,
-    };
-  });
-
-  return (
-    <div className="min-h-screen bg-background pb-8">
-      {/* Hero */}
-      <div className="px-4 pt-6 pb-4 text-center">
-        <h1 className="text-5xl font-black tracking-normal  text-foreground drop-shadow">
-          Valnix
-        </h1>
-        <p className="mt-2 text-sm font-semibold text-foreground/90">
-          Work Level and Income (in USDT)
-        </p>
-      </div>
-
-      {/* Income Table */}
-      <div className="mx-3 overflow-hidden rounded-xl bg-card/90 shadow-lg ring-1 ring-border/60">
-        <div className="overflow-x-auto">
-          <table className="w-full text-[11px] text-foreground">
-            <thead className="bg-secondary/80 text-foreground">
-              <tr>
-                <th className="px-2 py-2 text-left">Level</th>
-                <th className="px-1 py-2">Deposit</th>
-                <th className="px-1 py-2">Daily<br/>Work</th>
-                <th className="px-1 py-2">Per Work</th>
-                <th className="px-1 py-2">Daily<br/>Income</th>
-                <th className="px-1 py-2">Monthly</th>
-                <th className="px-1 py-2">Annual</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.name} className="border-t border-border text-center">
-                  <td className="px-2 py-2 text-left font-bold">{r.name}</td>
-                  <td className="px-1 py-2">{r.deposit}</td>
-                  <td className="px-1 py-2">{r.tasks}</td>
-                  <td className="px-1 py-2">{r.perTask.toFixed(2)}</td>
-                  <td className="px-1 py-2 font-semibold">{r.daily.toFixed(2)}</td>
-                  <td className="px-1 py-2">
-                    {r.name === "Intern" ? "—" : r.monthly.toFixed(0)}
-                  </td>
-                  <td className="px-1 py-2">
-                    {r.name === "Intern" ? "—" : r.annual.toFixed(0)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Tier Explanations */}
-      <div className="mx-3 mt-4 space-y-3">
-        {rows.map((r) => (
-          <div key={r.name}>
-            <TierBadge name={r.name} />
-            <div className="rounded-lg bg-secondary p-3 text-[12px] leading-relaxed text-foreground/95 shadow-md">
-              {r.name === "Intern" ? (
-                <>
-                  Interns do not require a work deposit. The internship lasts {r.duration} days.
-                  Each day, they can complete {r.tasks} work items, earning {r.perTask.toFixed(2)} USDT per work.
-                  In total, they can earn {(r.daily * r.duration).toFixed(2)} USDT.
-                </>
-              ) : (
-                <>
-                  The {r.name} work deposit is {r.deposit.toFixed(2)} USDT. You can complete{" "}
-                  {r.tasks} work items per day, each work item is {r.perTask.toFixed(2)} USDT, the daily
-                  income is {r.daily.toFixed(2)} USDT, the monthly income is {r.monthly.toFixed(2)} USDT,
-                  the annual income is {r.annual.toFixed(2)} USDT, and the effective working period
-                  is one year.
-                </>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Invitation Rewards */}
-      <SectionTitle>Introduction to Invitation Rewards</SectionTitle>
-      <div className="mx-3 overflow-hidden rounded-xl bg-card/90 shadow-lg ring-1 ring-border/60">
-        <table className="w-full text-[11px] text-foreground">
-          <thead className="bg-secondary/80 text-foreground">
-            <tr>
-              <th className="px-2 py-2 text-left">Level</th>
-              <th className="px-1 py-2">Commission<br/>(A-B-C)</th>
-              <th className="px-1 py-2">Level A<br/>(USDT)</th>
-              <th className="px-1 py-2">Level B<br/>(USDT)</th>
-              <th className="px-1 py-2">Level C<br/>(USDT)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.filter(r => r.name !== "Intern").map((r) => (
-              <tr key={r.name} className="border-t border-border text-center">
-                <td className="px-2 py-2 text-left font-bold">{r.name}</td>
-                <td className="px-1 py-2">5%—3%—1%</td>
-                <td className="px-1 py-2">{(r.deposit * 0.05).toFixed(2)}</td>
-                <td className="px-1 py-2">{(r.deposit * 0.03).toFixed(2)}</td>
-                <td className="px-1 py-2">{(r.deposit * 0.01).toFixed(2)}</td>
-              </tr>
-            ))}
-          </tbody>
+      <section className="py-6" aria-labelledby="machine-earnings">
+        <div className="mb-4 flex items-center justify-between gap-3"><h2 id="machine-earnings" className="text-lg font-bold">Machine earnings</h2><Button asChild size="sm" variant="outline"><Link to="/join">Machines<ArrowUpRight size={14} /></Link></Button></div>
+        <p className="mb-4 text-sm text-muted-foreground">Up to {DAILY_WORK_LIMIT} completed work items per day.</p>
+        <table className="earnings-table"><caption className="sr-only">Machine prices and earnings in USDT</caption><thead><tr><th scope="col">Level</th><th scope="col">Price</th><th scope="col">Per work</th><th scope="col">Daily</th></tr></thead>
+          <tbody>{TIERS.map((tier) => <tr key={tier.name}><th scope="row">{tier.name}</th><td>{tier.price === 0 ? "Free" : tier.price.toFixed(2)}</td><td>{tier.rewardPerTask.toFixed(2)}</td><td className="font-bold">{tier.dailyIncome.toFixed(2)}</td></tr>)}</tbody>
         </table>
-      </div>
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">Intern trial: 2 days. Purchased machines: 365 days. Earnings depend on completed work.</p>
+        <details className="mt-4 border-y border-border py-3">
+          <summary className="cursor-pointer text-sm font-semibold">Monthly & annual estimates</summary>
+          <p className="my-3 text-xs leading-5 text-muted-foreground">Based on completing all daily work for 30 or 365 days; not guaranteed earnings.</p>
+          <table className="earnings-table"><caption className="sr-only">Estimated earnings in USDT</caption><thead><tr><th scope="col">Level</th><th scope="col">30 days</th><th scope="col">365 days</th></tr></thead><tbody>{paidTiers.map((tier) => <tr key={tier.name}><th scope="row">{tier.name}</th><td>{(tier.dailyIncome * 30).toFixed(2)}</td><td>{(tier.dailyIncome * 365).toFixed(2)}</td></tr>)}</tbody></table>
+        </details>
+      </section>
 
-      {/* Pyramid */}
-      <div className="mx-3 mt-5 flex flex-col items-center">
-        <p className="text-xs font-bold text-foreground">Me</p>
-        <div className="mt-1 h-0 w-0 border-l-[60px] border-r-[60px] border-b-[50px] border-l-transparent border-r-transparent border-b-yellow-400 flex items-end justify-center" />
-        <div className="-mt-1 text-center text-[11px] font-bold text-foreground">
-          5% Subordinate A
-        </div>
-        <div className="mt-1 h-0 w-0 border-l-[90px] border-r-[90px] border-b-[55px] border-l-transparent border-r-transparent border-b-lime-500" />
-        <div className="-mt-1 text-center text-[11px] font-bold text-foreground">
-          3% Subordinate B
-        </div>
-        <div className="mt-1 h-0 w-0 border-l-[120px] border-r-[120px] border-b-[60px] border-l-transparent border-r-transparent border-b-sky-500" />
-        <div className="-mt-1 text-center text-[11px] font-bold text-foreground">
-          1% Subordinate C
-        </div>
-      </div>
+      <section className="border-t border-border py-6" aria-labelledby="invitation-rewards">
+        <h2 id="invitation-rewards" className="text-lg font-bold">Invitation rewards</h2>
+        <p className="mt-2 mb-4 text-sm leading-6 text-muted-foreground">A: people you invite. B: their invitees. C: invitees of B.</p>
+        <table className="earnings-table"><caption className="sr-only">Invitation rewards by purchased machine level, in USDT</caption><thead><tr><th scope="col">Machine</th><th scope="col">A · 5%</th><th scope="col">B · 3%</th><th scope="col">C · 1%</th></tr></thead><tbody>{paidTiers.map((tier) => <tr key={tier.name}><th scope="row">{tier.name}</th><td>{(tier.price * 0.05).toFixed(2)}</td><td>{(tier.price * 0.03).toFixed(2)}</td><td>{(tier.price * 0.01).toFixed(2)}</td></tr>)}</tbody></table>
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">Calculated from the invited member’s machine purchase price.</p>
+      </section>
 
-      <div className="mx-3 mt-4 rounded-lg bg-secondary p-3 text-[12px] leading-relaxed text-foreground/95 shadow-md">
-        <p className="text-primary">
-          Your subordinates are called your A-level. Your subordinates' subordinates are called
-          your B-level, and your B-level's subordinates are called your C-level.
-        </p>
-        <p className="mt-2">
-          For example, if you are a C1 and your A-level invitee becomes C1, you earn (40 × 5%) = 2 USDT.
-          If your A-level invites their own subordinate to become C1, you earn (40 × 3%) = 1.20 USDT
-          (their invitee becomes your B-level). If your B-level then invites a C1, you earn
-          (40 × 1%) = 0.40 USDT (their invitee becomes your C-level).
-        </p>
-      </div>
-
-      {/* Work Management Bonus */}
-      <SectionTitle>Work Management Bonus</SectionTitle>
-      <div className="mx-3 overflow-hidden rounded-xl bg-card/90 shadow-lg ring-1 ring-border/60">
-        <table className="w-full text-[12px] text-foreground">
-          <thead className="bg-secondary/80 text-foreground">
-            <tr>
-              <th className="px-3 py-2 text-left">Recommended Level</th>
-              <th className="px-3 py-2 text-right">Bonus %</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr className="border-t border-border">
-              <td className="px-3 py-2">Level A Subordinate</td>
-              <td className="px-3 py-2 text-right font-bold">5%</td>
-            </tr>
-            <tr className="border-t border-border">
-              <td className="px-3 py-2">Level B Subordinate</td>
-              <td className="px-3 py-2 text-right font-bold">3%</td>
-            </tr>
-            <tr className="border-t border-border">
-              <td className="px-3 py-2">Level C Subordinate</td>
-              <td className="px-3 py-2 text-right font-bold">1%</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div className="mx-3 mt-3 rounded-lg bg-secondary p-3 text-[12px] leading-relaxed text-foreground/95 shadow-md space-y-2">
-        <p>
-          When you guide your subordinates to become regular employees, you earn an additional
-          management bonus when they complete their daily work.
-        </p>
-        <ul className="space-y-1">
-          <li>Daily work management fee for A-level subordinates is 5%.</li>
-          <li>Daily work management fee for B-level subordinates is 3%.</li>
-          <li>Daily work management fee for C-level subordinates is 1%.</li>
-        </ul>
-        <div>
-          <p className="text-primary font-bold">Calculation example:</p>
-          <p>
-            If you have 30 A-level, 200 B-level, and 800 C-level members, each earning 10 USDT/day:
-          </p>
-          <p className="text-primary">Level A: 10 × 30 × 5% = 15 USDT</p>
-          <p className="text-primary">Level B: 10 × 200 × 3% = 60 USDT</p>
-          <p className="text-primary">Level C: 10 × 800 × 1% = 80 USDT</p>
-          <p className="mt-1">Total daily management earnings: 15 + 60 + 80 = <span className="font-bold">155 USDT</span>.</p>
-        </div>
-        <p className="text-primary font-bold">Important note:</p>
-        <p>
-          If your subordinate has a higher tier than you, you won't receive any work management
-          bonuses from them. You can only receive work management rewards from subordinates of
-          equal or lower level than you.
-        </p>
-        <p>
-          Intern work items do not generate any work management bonus. Management bonuses are only
-          paid when a subordinate completes work items as a regular employee (C1 or higher).
-        </p>
-
-      </div>
+      <section className="border-t border-border py-6" aria-labelledby="team-bonus">
+        <h2 id="team-bonus" className="text-lg font-bold">Team work bonus</h2>
+        <p className="mt-2 mb-4 text-sm leading-6 text-muted-foreground">A share of eligible team members’ completed work earnings.</p>
+        <table className="earnings-table"><caption className="sr-only">Team work bonus rates</caption><thead><tr><th scope="col">Team level</th><th scope="col">Rate</th></tr></thead><tbody>{[{level:"A",rate:"5%"},{level:"B",rate:"3%"},{level:"C",rate:"1%"}].map((item) => <tr key={item.level}><th scope="row">Level {item.level}</th><td className="font-bold">{item.rate}</td></tr>)}</tbody></table>
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">C1 and above only. Members must be at your machine level or below; Intern work earns no team bonus.</p>
+        <Button asChild variant="outline" className="mt-5 w-full"><Link to="/team">Team reports<ArrowUpRight size={16} /></Link></Button>
+      </section>
     </div>
   );
 }

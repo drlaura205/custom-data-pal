@@ -6,7 +6,7 @@ import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { toast } from "sonner";
 import { ChevronLeft, Eye, EyeOff, Check, Headphones } from "@/components/PhotoIcons";
-import logo from "@/assets/valnix-logo.svg";
+import logo from "@/assets/valnix-logo-3d-ribbon.png";
 
 export const Route = createFileRoute("/login")({
   head: () => ({ meta: [
@@ -75,7 +75,7 @@ function Login() {
           <LanguageMenu />
         </div>
 
-        <div className="mt-10 flex flex-col items-center text-center"><img src={logo} alt="" className="h-16 w-16" /><h1 className="mt-4 text-4xl font-semibold text-foreground">Valnix</h1><p className="mt-2 text-sm text-muted-foreground">Partner Ecosystem</p></div>
+        <div className="mt-10 flex flex-col items-center text-center"><img src={logo} alt="" width={1024} height={1024} className="h-24 w-24 object-contain" /><h1 className="mt-4 text-4xl font-semibold text-foreground">Valnix</h1><p className="mt-2 text-sm text-muted-foreground">Partner Ecosystem</p></div>
 
         <form onSubmit={submit} className="mt-10 space-y-4">
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
