@@ -7,6 +7,7 @@ import { useAdmin, AdminTier } from "@/context/AdminContext";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { adminResetUserPassword } from "@/lib/admin.functions";
+import { TIERS } from "@/lib/equipment";
 
 export const Route = createFileRoute("/kasongo1/users")({
   head: () => ({ meta: [
@@ -21,7 +22,6 @@ export const Route = createFileRoute("/kasongo1/users")({
   component: () => (<AdminGate><UsersPage /></AdminGate>),
 });
 
-const TIERS: AdminTier[] = ["Intern", "C1", "C2", "C3", "C4", "C5"];
 
 function UsersPage() {
   const { users, adjustBalance, adjustCommission, setUserTier, toggleSuspend, toggleWithdraw } = useAdmin();
@@ -96,7 +96,7 @@ function UsersPage() {
                   <td className="py-3 px-4">
                     <select value={u.tier} onChange={(e) => { setUserTier(u.id, e.target.value as AdminTier); toast.success(`Tier updated for ${u.id}`); }}
                       className="bg-secondary border border-border rounded px-2 py-1 text-xs">
-                      {TIERS.map((t) => <option key={t} value={t}>{t}</option>)}
+                      {TIERS.map((t) => <option key={t.name} value={t.name}>{t.name}</option>)}
                     </select>
                   </td>
                   <td className="py-3 px-4 font-mono text-xs text-muted-foreground">{u.invitationCode}</td>

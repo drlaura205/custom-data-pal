@@ -1,8 +1,9 @@
 import { createContext, useContext, useEffect, useState, ReactNode, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { TIERS, type Tier } from "@/lib/equipment";
 
 export type ReqStatus = "Pending" | "Approved" | "Rejected" | "Paid";
-export type AdminTier = "Intern" | "C1" | "C2" | "C3" | "C4" | "C5";
+export type AdminTier = Tier;
 
 export interface DepositReq {
   id: string;
@@ -46,7 +47,7 @@ export interface AdminUser {
 }
 
 export interface SystemSettings {
-  dailyRates: { Intern: number; C1: number; C2: number; C3: number; C4: number; C5: number };
+  dailyRates: Record<Tier, number>;
   walletAddress: string;
   minWithdrawal: number;
   feeRate: number;
@@ -87,7 +88,7 @@ const fmtDate = (iso: string | null) => {
 };
 
 const defaultSettings: SystemSettings = {
-  dailyRates: { Intern: 0.4, C1: 0.4, C2: 0.5, C3: 0.8, C4: 1.6, C5: 3.2 },
+  dailyRates: Object.fromEntries(TIERS.map((tier) => [tier.name, tier.rewardPerTask])) as Record<Tier, number>,
   walletAddress: "",
   minWithdrawal: 2,
   feeRate: 0.08,
@@ -206,14 +207,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         const s: any = settingsR.data;
         const rates = s.tier_rates || {};
         setSettings({
-          dailyRates: {
-            Intern: Number(rates.Intern ?? 0.4),
-            C1: Number(rates.C1 ?? 0.4),
-            C2: Number(rates.C2 ?? 0.5),
-            C3: Number(rates.C3 ?? 0.8),
-            C4: Number(rates.C4 ?? 1.6),
-            C5: Number(rates.C5 ?? 3.2),
-          },
+          dailyRates: Object.fromEntries(TIERS.map((tier) => [tier.name, Number(rates[tier.name] ?? tier.rewardPerTask)])) as Record<Tier, number>,
           walletAddress: s.deposit_address || "",
           minWithdrawal: Number(s.min_withdrawal ?? 2),
           feeRate: Number(s.withdrawal_fee_rate ?? 0.08),

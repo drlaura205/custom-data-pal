@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { MobileShell } from "@/components/MobileShell";
 import { AuthGate } from "@/components/AuthGate";
 import { InstallAppDialog } from "@/components/InstallAppDialog";
-import { useApp } from "@/context/AppContext";
+import { useApp, TIERS } from "@/context/AppContext";
 import { supabase } from "@/integrations/supabase/client";
 import {
   Users, IdCard, Wallet, Banknote, Factory, Lock, ShieldCheck,
@@ -29,9 +29,6 @@ export const Route = createFileRoute("/account")({
 });
 
 const fmtDay = (d: Date) => d.toISOString().slice(0, 10);
-const TIER_DAYS: Record<string, number> = {
-  Intern: 2, C1: 365, C2: 365, C3: 365, C4: 365, C5: 365,
-};
 
 function Account() {
   const { user, logout } = useApp();
@@ -76,7 +73,7 @@ function Account() {
     if (!user) return;
     if (user.tier === "Intern") {
       const start = user.createdAt ? new Date(user.createdAt) : new Date();
-      const end = new Date(start); end.setDate(end.getDate() + (TIER_DAYS.Intern ?? 2));
+      const end = new Date(start); end.setDate(end.getDate() + (TIERS.find((tier) => tier.name === "Intern")?.durationDays ?? 2));
       setPurchase({ start, end });
       return;
     }
@@ -91,7 +88,7 @@ function Account() {
         if (!data || !data.length) { setPurchase(null); return; }
         const d = data[0];
         const start = new Date(d.reviewed_at || d.created_at);
-        const days = TIER_DAYS[user.tier] ?? 30;
+        const days = TIERS.find((tier) => tier.name === user.tier)?.durationDays ?? 250;
         const end = new Date(start); end.setDate(end.getDate() + days);
         setPurchase({ start, end });
       });

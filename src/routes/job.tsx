@@ -9,6 +9,7 @@ import { ChevronLeft } from "lucide-react";
 import { MachineActivity } from "@/components/MachineActivity";
 import { MACHINES } from "@/lib/machines";
 import { isTaskDayOpen, taskDaysLabel } from "@/lib/withdrawWindow";
+import { getWorkReward } from "@/lib/equipment";
 
 export const Route = createFileRoute("/job")({
   head: () => ({ meta: [
@@ -92,8 +93,8 @@ function Job() {
       timer.current = null;
       void (async () => {
         try {
-          const result = await completeTask(tierInfo.rewardPerTask);
-          if (result.ok) toast.success(`+$${tierInfo.rewardPerTask.toFixed(2)} credited`);
+          const result = await completeTask(getWorkReward(tierInfo, idx));
+          if (result.ok) toast.success(result.msg);
           else toast.error(result.msg || "Could not credit work");
         } catch {
           toast.error("Could not confirm credit. Refresh your account before trying again.");
@@ -140,7 +141,7 @@ function Job() {
             return <li key={i} className="px-4 py-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-muted-foreground">Run {i + 1} · +${tierInfo.rewardPerTask.toFixed(2)}</p>
+                  <p className="text-xs text-muted-foreground">Run {i + 1} · +${getWorkReward(tierInfo, i).toFixed(2)}</p>
                   <p className="mt-1 text-base font-semibold text-foreground">{machine.duties[i % machine.duties.length]}</p>
                 </div>
                 {credited ? <span className="shrink-0 text-sm font-semibold text-primary">Completed</span> :

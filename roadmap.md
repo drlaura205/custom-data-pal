@@ -1,3 +1,11 @@
+# New equipment schedule
+- [x] Add eight paid machines with confirmed prices, daily earnings and 250-day durations; preserve Intern trial.
+- [x] Align Work, Earnings, account dates and admin equipment lists with the new schedule.
+- [x] Verify displayed figures, images and rounding.
+- [ ] Verify external account purchase/credit support for C1–C8: blocked by unavailable external database function access and authenticated test session.
+
+Isolated browser checks passed all eight prices, daily earnings, 250-day totals, nine loaded equipment images including Intern, purchase failure feedback, Earnings disclosure, and C8 work amounts. Three integer-cent run rewards sum exactly to each daily rate; build OK and no browser errors. The actual connected account database is external to Lovable Cloud; its upgrade_tier/complete_task implementations and tier constraints cannot be inspected or updated through this project's Cloud tools. No real balances or purchases changed. Three added machine images are AI-generated.
+
 # Valnix logo and Earnings
 - [x] Create and inspect two dimensional logo concepts; apply the strongest fit throughout app logo placements.
 - [x] Rename Profit to Earnings, remove pyramids and repeated copy, restructure readable tables without changing rates.
