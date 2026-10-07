@@ -1,8 +1,10 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { setPresentationLanguage } from "@/lib/arabic";
 
 export type Lang = "es" | "en" | "ar" | "fr";
 
 export const LANGS: { code: Lang; label: string; flag: string }[] = [
+  { code: "en", label: "English", flag: "🇬🇧" },
   { code: "ar", label: "العربية", flag: "🇸🇦" },
 ];
 
@@ -86,12 +88,15 @@ interface Ctx {
 const LangCtx = createContext<Ctx | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("ar");
+  const [lang, setLangState] = useState<Lang>("en");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     const saved = localStorage.getItem("app_lang") as Lang | null;
-    if (saved && LANGS.some((l) => l.code === saved)) setLangState(saved);
+    if (saved === "en" || saved === "ar") {
+      setPresentationLanguage(saved);
+      setLangState(saved);
+    }
   }, []);
 
   useEffect(() => {
@@ -101,6 +106,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   const setLang = (l: Lang) => {
+    if (l !== "en" && l !== "ar") return;
+    setPresentationLanguage(l);
     setLangState(l);
     if (typeof window !== "undefined") localStorage.setItem("app_lang", l);
   };

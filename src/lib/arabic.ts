@@ -676,10 +676,15 @@ const dictionary: Record<string, string> = {
   "Valnix system settings: manage your employee platform.": "Valnix: إدارة منصة الموظفين."
 };
 const phrases = Object.keys(dictionary).sort((a, b) => b.length - a.length);
+let presentationLanguage: "en" | "ar" = "en";
+export function setPresentationLanguage(language: "en" | "ar") {
+  presentationLanguage = language;
+}
 export function ar(value: string): string;
 export function ar<T>(value: T): T;
 export function ar(value: unknown): unknown {
   if (typeof value !== 'string') return value;
+  if (presentationLanguage === "en") return value.replace(/\bC([1-8])\b/g, 'V$1');
   const normalized = value.replace(/\s+/g, ' ').trim();
   if (dictionary[normalized]) return dictionary[normalized];
   let result = value.replace(/\bC([1-8])\b/g, 'V$1');
