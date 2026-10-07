@@ -1,3 +1,8 @@
+# Branded bilingual tables
+- [ ] Create six downloadable table images using the Valnix logo, colors and confirmed equipment schedule.
+- [ ] Show A 9%, B 3%, C 1% in purchase and work referral tables; align existing displayed tables.
+- [ ] Inspect English/Arabic text, figures, logo and image layout.
+
 # Profile balance and Canadian company profile
 - [x] Add Total balance beside Total deposit using existing account balances without changing payment behavior.
 - [x] Update company country to Canada and replace company profile photos.
