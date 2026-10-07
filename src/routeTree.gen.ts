@@ -37,6 +37,8 @@ import { Route as Kasongo1LoginRouteImport } from './routes/kasongo1.login'
 import { Route as Kasongo1SettingsRouteImport } from './routes/kasongo1.settings'
 import { Route as Kasongo1UsersRouteImport } from './routes/kasongo1.users'
 import { Route as Kasongo1WithdrawalsRouteImport } from './routes/kasongo1.withdrawals'
+import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
+import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -178,6 +180,16 @@ const Kasongo1WithdrawalsRoute = Kasongo1WithdrawalsRouteImport.update({
   path: '/kasongo1/withdrawals',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
+  id: '/lovable/email/auth/preview',
+  path: '/lovable/email/auth/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
+  id: '/lovable/email/auth/webhook',
+  path: '/lovable/email/auth/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -208,6 +220,8 @@ export interface FileRoutesByFullPath {
   '/kasongo1/users': typeof Kasongo1UsersRoute
   '/kasongo1/withdrawals': typeof Kasongo1WithdrawalsRoute
   '/kasongo1/': typeof Kasongo1IndexRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -238,6 +252,8 @@ export interface FileRoutesByTo {
   '/kasongo1/users': typeof Kasongo1UsersRoute
   '/kasongo1/withdrawals': typeof Kasongo1WithdrawalsRoute
   '/kasongo1': typeof Kasongo1IndexRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -269,6 +285,8 @@ export interface FileRoutesById {
   '/kasongo1/users': typeof Kasongo1UsersRoute
   '/kasongo1/withdrawals': typeof Kasongo1WithdrawalsRoute
   '/kasongo1/': typeof Kasongo1IndexRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -301,6 +319,8 @@ export interface FileRouteTypes {
     | '/kasongo1/users'
     | '/kasongo1/withdrawals'
     | '/kasongo1/'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -331,6 +351,8 @@ export interface FileRouteTypes {
     | '/kasongo1/users'
     | '/kasongo1/withdrawals'
     | '/kasongo1'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
   id:
     | '__root__'
     | '/'
@@ -361,6 +383,8 @@ export interface FileRouteTypes {
     | '/kasongo1/users'
     | '/kasongo1/withdrawals'
     | '/kasongo1/'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -392,6 +416,8 @@ export interface RootRouteChildren {
   Kasongo1UsersRoute: typeof Kasongo1UsersRoute
   Kasongo1WithdrawalsRoute: typeof Kasongo1WithdrawalsRoute
   Kasongo1IndexRoute: typeof Kasongo1IndexRoute
+  LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
+  LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -592,6 +618,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Kasongo1WithdrawalsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/auth/preview': {
+      id: '/lovable/email/auth/preview'
+      path: '/lovable/email/auth/preview'
+      fullPath: '/lovable/email/auth/preview'
+      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/webhook': {
+      id: '/lovable/email/auth/webhook'
+      path: '/lovable/email/auth/webhook'
+      fullPath: '/lovable/email/auth/webhook'
+      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -624,6 +664,8 @@ const rootRouteChildren: RootRouteChildren = {
   Kasongo1UsersRoute: Kasongo1UsersRoute,
   Kasongo1WithdrawalsRoute: Kasongo1WithdrawalsRoute,
   Kasongo1IndexRoute: Kasongo1IndexRoute,
+  LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
+  LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -19,3 +19,4 @@
 - Reuse the shared withdrawal minimum in presets, refund confirmation and submission validation; this prevents conflicting thresholds.
 - Keep the Earnings guide at the legacy /profit URL for existing links; derive machine comparisons from TIERS and keep longer estimates in a disclosure.
 - Reuse the selected bundled logo for brand placements and derive favicon/install icons from that same image so identity remains consistent.
+- Use the scaffolded managed auth-email handler and server-only email credentials; branded templates share email-safe brand roles because inboxes cannot use the app stylesheet.
