@@ -2,7 +2,10 @@ import { ar } from "@/lib/arabic";
 import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Search, Plus, Minus, Ban, ShieldCheck, Wallet, WalletMinimal, KeyRound } from "lucide-react";
+import { Search, Plus, Minus, Ban, ShieldCheck, Wallet, WalletMinimal, KeyRound, Gift } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { AdminGate } from "@/components/AdminLayout";
 import { useAdmin, AdminTier } from "@/context/AdminContext";
 import { toast } from "sonner";
@@ -25,7 +28,7 @@ export const Route = createFileRoute("/kasongo1/users")({
 
 
 function UsersPage() {
-  const { users, adjustBalance, adjustCommission, setUserTier, toggleSuspend, toggleWithdraw } = useAdmin();
+  const { users, adjustBalance, adjustCommission, setUserTier, toggleSuspend, toggleWithdraw, refresh } = useAdmin();
   const resetPassword = useServerFn(adminResetUserPassword);
   const [q, setQ] = useState("");
   const filtered = users.filter((u) => u.id.toLowerCase().includes(q.toLowerCase()) || u.phone.toLowerCase().includes(q.toLowerCase()));
@@ -41,6 +44,23 @@ function UsersPage() {
     } catch (e: any) {
       toast.error(ar(e?.message || "Failed to reset password"));
     }
+  };
+
+  const [addFor, setAddFor] = useState<{ id: string; phone: string } | null>(null);
+  const [addAmt, setAddAmt] = useState("");
+  const [addKind, setAddKind] = useState<"bonus" | "salary">("bonus");
+  const [addNote, setAddNote] = useState("");
+  const [adding, setAdding] = useState(false);
+  const submitAddition = async () => {
+    const n = parseFloat(addAmt);
+    if (!addFor || isNaN(n) || n <= 0) { toast.error(ar("Enter a valid amount")); return; }
+    setAdding(true);
+    const { error } = await (supabase as any).rpc("admin_add_addition", { _user_id: addFor.id, _amount: n, _kind: addKind, _note: addNote || null });
+    setAdding(false);
+    if (error) { toast.error(ar(error.message || "Failed")); return; }
+    toast.success(ar(`Added $${n} ${addKind} for ${addFor.phone}`));
+    setAddFor(null); setAddAmt(""); setAddNote("");
+    refresh();
   };
 
   const adjust = (id: string, sign: 1 | -1, kind: "main" | "commission") => {
@@ -113,6 +133,7 @@ function UsersPage() {
                   </td>
                   <td className="py-3 px-4">
                     <div className="flex justify-end gap-1.5">
+                      <Button variant="ghost" onClick={() => setAddFor({ id: u.id, phone: u.phone })} title={ar("Add bonus / salary")} className="p-1.5 rounded bg-primary text-primary-foreground hover:bg-primary/90"><Gift size={12} /></Button>
                       <Button variant="ghost" onClick={() => adjust(u.id, 1, "main")} title={ar("Add to main")} className="p-1.5 rounded bg-primary/15 text-primary hover:bg-primary/25"><Plus size={12} /></Button>
                       <Button variant="ghost" onClick={() => adjust(u.id, -1, "main")} title={ar("Subtract from main")} className="p-1.5 rounded bg-primary/15 text-primary hover:bg-primary/25"><Minus size={12} /></Button>
                       <Button variant="ghost" onClick={() => adjust(u.id, 1, "commission")} title={ar("Add to commission")} className="p-1.5 rounded bg-primary/15 text-primary hover:bg-primary/25 border border-primary/30"><Plus size={12} /></Button>
