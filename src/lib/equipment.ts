@@ -12,7 +12,7 @@ export interface TierInfo {
   locked?: boolean;
 }
 
-const LOCKED_TIERS: Tier[] = ["C4", "C5", "C6", "C7", "C8"];
+const LOCKED_TIERS: Tier[] = ["C5", "C6", "C7", "C8"];
 
 const paidSchedule: [Tier, number, number][] = [
   ["C1", 20, 0.8], ["C2", 45, 1.8], ["C3", 70, 2.8], ["C4", 110, 4.4],
@@ -24,7 +24,7 @@ export const TIERS: TierInfo[] = [
   ...paidSchedule.map(([name, price, dailyIncome]) => ({
     name, price, dailyIncome, tasksPerDay: "3", rewardPerTask: dailyIncome / DAILY_WORK_LIMIT,
     durationDays: 250, color: "from-primary to-primary",
-    // V4–V8 are currently closed for purchase.
+    // V5–V8 are currently closed for purchase.
     locked: LOCKED_TIERS.includes(name),
   })),
 ];
