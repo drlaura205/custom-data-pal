@@ -7,6 +7,9 @@ import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { toast } from "sonner";
 import { ChevronLeft, Eye, EyeOff, Check, Headphones } from "@/components/PhotoIcons";
+import { REGISTRATION_COUNTRIES } from "@/lib/countries";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { ChevronDown, Search } from "@/components/PhotoIcons";
 import logo from "@/assets/valnix-logo-3d-ribbon.png";
 
 export const Route = createFileRoute("/login")({
@@ -22,13 +25,22 @@ export const Route = createFileRoute("/login")({
 
 function Login() {
   const { login } = useApp();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const nav = useNavigate();
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [remember, setRemember] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [countryIso, setCountryIso] = useState("us");
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [query, setQuery] = useState("");
+
+  const selected = REGISTRATION_COUNTRIES.find((c) => c.iso === countryIso) ?? REGISTRATION_COUNTRIES[0];
+  const dialCode = selected?.code ?? "+1";
+  const filtered = REGISTRATION_COUNTRIES.filter((c) =>
+    !query || [c.name, c.arabicName, c.iso, c.code].some((v) => v.toLocaleLowerCase().includes(query.toLocaleLowerCase()))
+  );
 
   useEffect(() => {
     try {
@@ -39,6 +51,8 @@ function Login() {
       } else {
         setRemember(localStorage.getItem("gic:remember") !== "0");
       }
+      const savedIso = localStorage.getItem("gic:rememberCountry");
+      if (savedIso && REGISTRATION_COUNTRIES.some((c) => c.iso === savedIso)) setCountryIso(savedIso);
     } catch {}
   }, []);
 
@@ -52,6 +66,7 @@ function Login() {
       try {
         if (remember) {
           localStorage.setItem("gic:rememberPhone", phone);
+          localStorage.setItem("gic:rememberCountry", countryIso);
           localStorage.setItem("gic:remember", "1");
         } else {
           localStorage.removeItem("gic:rememberPhone");
@@ -79,14 +94,18 @@ function Login() {
         <div className="mt-10 flex flex-col items-center text-center"><img src={logo} alt={ar("")} width={1024} height={1024} className="h-24 w-24 object-contain" /><h1 className="mt-4 text-4xl font-semibold text-foreground">{ar("Valnix")}</h1><p className="mt-2 text-sm text-muted-foreground">{ar("Partner Ecosystem")}</p></div>
 
         <form onSubmit={submit} className="mt-10 space-y-4">
-          <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <span className="text-foreground">+591</span>
+          <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 shadow-sm">
+            <Button variant="ghost" type="button" aria-label={ar("Select country")} onClick={() => setPickerOpen(true)} className="flex h-10 items-center gap-1.5 px-2 text-base">
+              {ar(selected && <Flag iso={selected.iso} />)}
+              <span>{ar(dialCode)}</span>
+              <ChevronDown size={16} className="text-muted-foreground" />
+            </Button>
             <span className="h-4 w-px bg-secondary" />
             <input
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder={ar(t("phone_ph"))}
-              className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
+              className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground py-2"
             />
           </div>
 
@@ -133,6 +152,34 @@ function Login() {
         <div className="flex-1" />
       </div>
 
+      <Sheet open={pickerOpen} onOpenChange={setPickerOpen}>
+        <SheetContent side="bottom" className="mx-auto max-w-md rounded-t-2xl p-0">
+          <SheetHeader className="px-5 pt-5">
+            <SheetTitle>{ar("Select country")}</SheetTitle>
+          </SheetHeader>
+          <div className="px-5 py-3">
+            <div className="flex items-center gap-2 rounded-full border border-border bg-background px-4 py-3">
+              <Search size={16} className="text-muted-foreground" />
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={ar("Search country or code")}
+                className="w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
+            </div>
+          </div>
+          <ul className="max-h-[60vh] overflow-y-auto pb-6">
+            {ar(filtered.map((c) => (
+              <li key={c.iso}>
+                <Button variant="ghost" type="button" onClick={() => { setCountryIso(c.iso); setPickerOpen(false); setQuery(""); }}
+                  className={"flex h-auto w-full justify-start rounded-none items-center gap-4 px-5 py-3.5 text-left hover:bg-secondary " + (c.iso === countryIso ? "bg-secondary" : "")}>
+                  <Flag iso={c.iso} />
+                  <span className="flex-1 text-base">{lang === "ar" ? c.arabicName : c.name}</span>
+                  <span className="font-medium text-muted-foreground">{c.code}</span>
+                </Button>
+              </li>
+            )))}
+            {ar(filtered.length === 0 && <li className="px-5 py-6 text-center text-sm text-muted-foreground">{ar("No country found")}</li>)}
+          </ul>
+        </SheetContent>
+      </Sheet>
+
       <a
         href="https://t.me/camilavalnix"
         target="_blank"
@@ -146,4 +193,8 @@ function Login() {
       </a>
     </div>
   );
+}
+
+function Flag({ iso }: { iso: string }) {
+  return <img src={`https://flagcdn.com/w40/${iso}.png`} alt={ar("")} width={24} height={16} loading="lazy" className="h-4 w-6 rounded-sm object-cover shadow-sm" />;
 }
