@@ -152,6 +152,34 @@ function Login() {
         <div className="flex-1" />
       </div>
 
+      <Sheet open={pickerOpen} onOpenChange={setPickerOpen}>
+        <SheetContent side="bottom" className="mx-auto max-w-md rounded-t-2xl p-0">
+          <SheetHeader className="px-5 pt-5">
+            <SheetTitle>{ar("Select country")}</SheetTitle>
+          </SheetHeader>
+          <div className="px-5 py-3">
+            <div className="flex items-center gap-2 rounded-full border border-border bg-background px-4 py-3">
+              <Search size={16} className="text-muted-foreground" />
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={ar("Search country or code")}
+                className="w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
+            </div>
+          </div>
+          <ul className="max-h-[60vh] overflow-y-auto pb-6">
+            {ar(filtered.map((c) => (
+              <li key={c.iso}>
+                <Button variant="ghost" type="button" onClick={() => { setCountryIso(c.iso); setPickerOpen(false); setQuery(""); }}
+                  className={"flex h-auto w-full justify-start rounded-none items-center gap-4 px-5 py-3.5 text-left hover:bg-secondary " + (c.iso === countryIso ? "bg-secondary" : "")}>
+                  <Flag iso={c.iso} />
+                  <span className="flex-1 text-base">{lang === "ar" ? c.arabicName : c.name}</span>
+                  <span className="font-medium text-muted-foreground">{c.code}</span>
+                </Button>
+              </li>
+            )))}
+            {ar(filtered.length === 0 && <li className="px-5 py-6 text-center text-sm text-muted-foreground">{ar("No country found")}</li>)}
+          </ul>
+        </SheetContent>
+      </Sheet>
+
       <a
         href="https://t.me/camilavalnix"
         target="_blank"
