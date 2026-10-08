@@ -32,6 +32,16 @@ function Login() {
   const [show, setShow] = useState(false);
   const [remember, setRemember] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [countryIso, setCountryIso] = useState("us");
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const { lang } = useLang();
+
+  const selected = REGISTRATION_COUNTRIES.find((c) => c.iso === countryIso) ?? REGISTRATION_COUNTRIES[0];
+  const dialCode = selected?.code ?? "+1";
+  const filtered = REGISTRATION_COUNTRIES.filter((c) =>
+    !query || [c.name, c.arabicName, c.iso, c.code].some((v) => v.toLocaleLowerCase().includes(query.toLocaleLowerCase()))
+  );
 
   useEffect(() => {
     try {
@@ -42,6 +52,8 @@ function Login() {
       } else {
         setRemember(localStorage.getItem("gic:remember") !== "0");
       }
+      const savedIso = localStorage.getItem("gic:rememberCountry");
+      if (savedIso && REGISTRATION_COUNTRIES.some((c) => c.iso === savedIso)) setCountryIso(savedIso);
     } catch {}
   }, []);
 
