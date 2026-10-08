@@ -1,8 +1,7 @@
 // Presentation-only translations: never translate stored values, account identifiers or RPC inputs.
 const dictionary: Record<string, string> = {
-  "Supplied certificate 1": "الشهادة المقدمة 1",
-  "Supplied certificate 2": "الشهادة المقدمة 2",
-  "Supplied document · Not independently verified": "وثيقة مقدمة · لم يتم التحقق منها مستقلاً",
+  "Valnix certificate 1": "شهادة فالنيكس 1",
+  "Valnix certificate 2": "شهادة فالنيكس 2",
   "Home": "الرئيسية",
   "Work": "العمل",
   "Join": "المعدات",
