@@ -1,11 +1,11 @@
 import { supabase } from "@/integrations/supabase/client";
 
-// Auto-refund any Pending withdrawal older than 72h for the given user.
+// Auto-refund any Pending withdrawal older than 36h for the given user.
 // Refunds by: setting status = "Rejected" and crediting balance
 // (and referral_rewards when wallet_type = "Commission").
 export async function autoRefundExpired(userId: string): Promise<number> {
   try {
-    const cutoff = new Date(Date.now() - 72 * 60 * 60 * 1000).toISOString();
+    const cutoff = new Date(Date.now() - 36 * 60 * 60 * 1000).toISOString();
     const { data: rows, error } = await (supabase as any)
       .from("withdrawals")
       .select("id, amount, wallet_type, status, created_at")
