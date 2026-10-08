@@ -5,13 +5,13 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 
-const SUPABASE_URL = 'https://ltqvxhlcwiffcbopjhzb.supabase.co';
+const SUPABASE_URL = 'https://qxylgxlshkcygedptkau.supabase.co';
 
 function createSupabaseAdminClient() {
-  const SUPABASE_SERVICE_ROLE_KEY = process.env.APP_SUPABASE_SERVICE_ROLE_KEY;
+  const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.APP_SUPABASE_SERVICE_ROLE_KEY;
 
   if (!SUPABASE_SERVICE_ROLE_KEY) {
-    const message = `Missing APP_SUPABASE_SERVICE_ROLE_KEY environment variable.`;
+    const message = `Missing SUPABASE_SERVICE_ROLE_KEY environment variable.`;
     console.error(`[Supabase] ${message}`);
     throw new Error(message);
   }

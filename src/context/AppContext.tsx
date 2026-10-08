@@ -290,7 +290,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const ext = (screenshot.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
       const path = `${user.id}/${Date.now()}.${ext}`;
       const { error: upErr } = await supabase.storage.from("deposit-proofs").upload(path, screenshot, { contentType: screenshot.type });
-      if (!upErr) screenshotUrl = supabase.storage.from("deposit-proofs").getPublicUrl(path).data.publicUrl;
+      if (!upErr) screenshotUrl = `deposit-proofs/${path}`;
       else console.warn("screenshot upload failed", upErr.message);
     }
     const base: Record<string, unknown> = { user_id: user.id, amount, txid, network };
