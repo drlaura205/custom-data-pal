@@ -1,7 +1,7 @@
 # Company profile PDF and supplied certificates
-- [ ] Add both supplied certificate images to Home slideshow without cropping, with unverified-document labels.
-- [ ] Create detailed English and Arabic company-profile PDFs of at least 12 pages each, including operating schedules, all tables, Friday salaries, 8% withdrawal deduction and both certificates.
-- [ ] Inspect every PDF page and slideshow rendering; deliver PDFs in Files.
+- [x] Add both supplied certificate images to Home slideshow without cropping, with unverified-document labels.
+- [x] Create detailed English and Arabic company-profile PDFs of at least 12 pages each, including operating schedules, all tables, Friday salaries, 8% withdrawal deduction and both certificates.
+- [x] Inspect every PDF page and slideshow rendering; deliver PDFs in Files.
 
 # Branded bilingual tables
 - [x] Create six downloadable table images using the Valnix logo, colors and confirmed equipment schedule.
