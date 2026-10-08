@@ -87,7 +87,7 @@ function Join() {
               aria-busy={purchasing === t.name}
               className="mt-4 h-auto min-h-12 w-full whitespace-normal rounded-lg px-3 py-3 text-sm font-semibold"
             >
-              {ar(purchasing === t.name ? "Purchasing…" : active ? "Owned" : locked ? "Unavailable" : t.price === 0 ? "Start free trial" : `Buy machine · ${t.price.toFixed(2)} USDT`)}
+              {ar(purchasing === t.name ? "Purchasing…" : active ? "Owned" : locked ? "Locked" : t.price === 0 ? "Start free trial" : `Buy machine · ${t.price.toFixed(2)} USDT`)}
             </Button>
           </article>
         );

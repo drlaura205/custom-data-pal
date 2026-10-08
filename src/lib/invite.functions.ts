@@ -10,8 +10,9 @@ export const checkInviteCode = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: owner } = await supabaseAdmin
       .from("profiles")
-      .select("id, suspended")
+      .select("id, suspended, tier")
       .eq("my_code", data.code)
       .maybeSingle();
-    return { valid: !!owner && !owner.suspended };
+    // Only active (paid machine) members can invite.
+    return { valid: !!owner && !owner.suspended && owner.tier !== "Intern" };
   });

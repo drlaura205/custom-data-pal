@@ -39,6 +39,21 @@ function Invite() {
     }
   };
 
+  if (!user || user.tier === "Intern") {
+    return (
+      <div className="min-h-screen w-full bg-secondary px-5 pt-4 pb-10">
+        <Button variant="ghost" onClick={() => nav({ to: "/account" })} className="text-foreground/90" aria-label={ar("Back")}>
+          <ChevronLeft size={28} />
+        </Button>
+        <div className="mt-32 rounded-3xl bg-card p-6 text-center shadow-xl">
+          <p className="text-2xl font-bold text-primary">{ar("Locked")}</p>
+          <p className="mt-3 text-sm text-muted-foreground">{ar("Only active members can invite. Buy a machine to unlock your invite link.")}</p>
+          <Button className="mt-6 w-full" onClick={() => nav({ to: "/join" })}>{ar("View machines")}</Button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       className="min-h-screen w-full bg-gradient-to-br from-secondary via-secondary to-secondary px-5 pt-4 pb-10"
