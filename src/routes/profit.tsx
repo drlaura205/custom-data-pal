@@ -57,6 +57,21 @@ function Earnings() {
         <p className="mt-3 text-xs leading-5 text-muted-foreground">{ar("C1 and above only. Members must be at your machine level or below; Intern work earns no team bonus.")}</p>
         <Button asChild variant="outline" className="mt-5 w-full"><Link to="/team">{ar("Team reports")}<ArrowUpRight size={16} /></Link></Button>
       </section>
+
+      <section className="border-t border-border py-6" aria-labelledby="weekly-salary">
+        <h2 id="weekly-salary" className="text-lg font-bold">{ar("Weekly salary")}</h2>
+        <p className="mt-2 mb-4 text-sm leading-6 text-muted-foreground">{ar("Grow your team to earn a fixed weekly salary. At least 10 members are required to qualify; A, B and C members are all counted.")}</p>
+        <table className="earnings-table"><caption className="sr-only">{ar("Weekly salary by team size, in USDT")}</caption><thead><tr><th scope="col">{ar("Title")}</th><th scope="col">{ar("Team members")}</th><th scope="col">{ar("Weekly salary")}</th></tr></thead><tbody>{ar([
+          { title: "Starter", members: "10", salary: "12" },
+          { title: "Builder", members: "25", salary: "30" },
+          { title: "Leader", members: "50", salary: "60" },
+          { title: "Manager", members: "100", salary: "120" },
+          { title: "Director", members: "300", salary: "300 + Phone" },
+          { title: "Executive", members: "1000", salary: "700 + Television" },
+          { title: "President", members: "5000", salary: "2000 + Car" },
+        ].map((row) => <tr key={row.title}><th scope="row">{ar(row.title)}</th><td>{ar(row.members)}</td><td className="font-bold">{ar(row.salary)}</td></tr>))}</tbody></table>
+        <p className="mt-3 text-xs leading-5 text-muted-foreground">{ar("Salary is paid weekly while your qualified team size stays at the required level.")}</p>
+      </section>
     </div>
   );
 }

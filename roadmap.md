@@ -97,3 +97,7 @@ Visual checks passed for sign-in, registration, home, and Work, including loaded
 - [x] Verify simulated completion handling and daily cap, plus the real public sign-in screen.
 
 Build OK. Isolated browser simulation passed all progress stages, three completions, no fourth run, and failed-credit handling with no page errors. Real credit and atomic cross-device cap verification remain unavailable: the connected external database's complete_task function is not managed by this project, and no authenticated external test session is available. No real balances were changed.
+
+# Weekly salary table
+- [x] Titled levels Starter→President with 10/25/50/100/300/1000/5000 member requirements and $12–$2000 weekly rewards (+Phone/TV/Car prizes) on the Earnings page
+- [x] English and Arabic verified in the preview
