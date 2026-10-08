@@ -8,6 +8,7 @@
 
 - Keep home-specific navigation and service visibility behind optional shell props so the employee home redesign does not restyle other pages.
 - Keep home slideshow imagery local to its presentation component; equipment catalog and account behavior remain independent of promotional images.
+- Display supplied certificate slides uncropped with document provenance labels and full-image links; uploaded documents are not independent verification of company claims.
 - Derive employee home task and earnings figures from AppContext; never replace them with sample balances or totals.
 - Apply the shared brand through semantic global tokens; retain legacy auth identifiers and support destinations so rebranding cannot break existing accounts or links.
 - Keep decorative background motion in a shared non-interactive backdrop outside page entrances; animate content separately so fixed navigation and support stay anchored.
