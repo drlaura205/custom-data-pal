@@ -50,9 +50,8 @@ export function CompanyPhotoSlider({ collage = false }: { collage?: boolean }) {
       {CERTIFICATES.map((certificate, idx) => (
         <a key={certificate.asset_id} href={certificate.url} target="_blank" rel="noopener noreferrer"
           aria-hidden={i !== PHOTO_SETS.length + idx} tabIndex={i === PHOTO_SETS.length + idx ? 0 : -1}
-          className={`absolute inset-0 flex flex-col bg-card transition-opacity duration-700 motion-reduce:transition-none ${i === PHOTO_SETS.length + idx ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
-          <img src={certificate.url} alt={ar(`Supplied certificate ${idx + 1}`)} className="h-[200px] w-full object-contain" loading="lazy" />
-          <p className="px-3 pt-1 text-center text-xs font-semibold text-card-foreground">{ar("Supplied document · Not independently verified")}</p>
+          className={`absolute inset-0 bg-card transition-opacity duration-700 motion-reduce:transition-none ${i === PHOTO_SETS.length + idx ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+          <img src={certificate.url} alt={ar(`Valnix certificate ${idx + 1}`)} className="h-full w-full object-contain" loading="lazy" />
         </a>
       ))}
       <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex gap-1.5">
