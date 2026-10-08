@@ -66,6 +66,7 @@ function Login() {
       try {
         if (remember) {
           localStorage.setItem("gic:rememberPhone", phone);
+          localStorage.setItem("gic:rememberCountry", countryIso);
           localStorage.setItem("gic:remember", "1");
         } else {
           localStorage.removeItem("gic:rememberPhone");
@@ -93,14 +94,18 @@ function Login() {
         <div className="mt-10 flex flex-col items-center text-center"><img src={logo} alt={ar("")} width={1024} height={1024} className="h-24 w-24 object-contain" /><h1 className="mt-4 text-4xl font-semibold text-foreground">{ar("Valnix")}</h1><p className="mt-2 text-sm text-muted-foreground">{ar("Partner Ecosystem")}</p></div>
 
         <form onSubmit={submit} className="mt-10 space-y-4">
-          <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <span className="text-foreground">+591</span>
+          <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 shadow-sm">
+            <Button variant="ghost" type="button" aria-label={ar("Select country")} onClick={() => setPickerOpen(true)} className="flex h-10 items-center gap-1.5 px-2 text-base">
+              {ar(selected && <Flag iso={selected.iso} />)}
+              <span>{ar(dialCode)}</span>
+              <ChevronDown size={16} className="text-muted-foreground" />
+            </Button>
             <span className="h-4 w-px bg-secondary" />
             <input
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder={ar(t("phone_ph"))}
-              className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
+              className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground py-2"
             />
           </div>
 
