@@ -75,6 +75,25 @@ function UsersPage() {
 
   return (
     <div className="space-y-5">
+      <Dialog open={!!addFor} onOpenChange={(o) => !o && setAddFor(null)}>
+        <DialogContent>
+          <DialogHeader><DialogTitle>{ar("Add bonus / salary")} — <bdi>{addFor?.phone}</bdi></DialogTitle></DialogHeader>
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-2">
+              {(["bonus", "salary"] as const).map((k) => (
+                <Button key={k} type="button" variant={addKind === k ? "default" : "outline"} onClick={() => setAddKind(k)}>
+                  {ar(k === "bonus" ? "Bonus" : "Salary")}
+                </Button>
+              ))}
+            </div>
+            <Input type="number" min="0" step="0.01" placeholder={ar("Amount (USDT)")} value={addAmt} onChange={(e) => setAddAmt(e.target.value)} />
+            <Input placeholder={ar("Note (optional)")} value={addNote} onChange={(e) => setAddNote(e.target.value)} />
+          </div>
+          <DialogFooter>
+            <Button onClick={submitAddition} disabled={adding}>{ar(adding ? "Adding…" : "Add to balance")}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       <header className="flex items-center justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-2xl font-bold text-muted-foreground">{ar("User Management")}</h1>
