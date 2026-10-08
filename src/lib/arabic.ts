@@ -11,6 +11,7 @@ const dictionary: Record<string, string> = {
   "Account": "الحساب",
   "Total deposit": "إجمالي الإيداعات",
   "Total balance": "إجمالي الرصيد",
+  "Total balance:": "إجمالي الرصيد: ",
   "Valnix — a Canada-based global investment and technology company.": "Valnix — شركة استثمار وتقنية عالمية مقرها كندا.",
   "Founded in 2016, Valnix is headquartered in Canada, with regional branches across North America, South America, Europe, Asia, Africa, and Oceania.": "تأسست Valnix في عام 2016 ويقع مقرها في كندا، ولديها فروع إقليمية في أمريكا الشمالية وأمريكا الجنوبية وأوروبا وآسيا وأفريقيا وأوقيانوسيا.",
   "Canadian industrial campus": "مجمع صناعي كندي",

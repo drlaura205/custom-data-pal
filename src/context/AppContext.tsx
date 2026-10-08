@@ -226,10 +226,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (!walletAddress) return { ok: false, msg: `Please set your ${network} wallet address first` };
 
       const balance = Number(profile.balance || 0);
-      const commission = Number(profile.referral_rewards || 0);
-      const mainBalance = Math.max(0, balance - commission);
-      const available = walletType === "Commission" ? commission : mainBalance;
-      if (amount - available > 0.001) return { ok: false, msg: `Insufficient ${walletType} Wallet balance` };
+      const available = balance;
+      if (amount - available > 0.001) return { ok: false, msg: "Insufficient balance" };
 
       // Block if any pending/processing on either network
       const { count, error: cErr } = await (supabase as any)
@@ -272,9 +270,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const nextProfile: Record<string, number> = {
         balance: Number((balance - amount).toFixed(4)),
       };
-      if (walletType === "Commission") {
-        nextProfile.referral_rewards = Number((commission - amount).toFixed(4));
-      }
       const { error: updErr } = await (supabase as any)
         .from("profiles")
         .update(nextProfile)
