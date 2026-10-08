@@ -25,7 +25,7 @@ export const Route = createFileRoute("/login")({
 
 function Login() {
   const { login } = useApp();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const nav = useNavigate();
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
@@ -35,7 +35,6 @@ function Login() {
   const [countryIso, setCountryIso] = useState("us");
   const [pickerOpen, setPickerOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const { lang } = useLang();
 
   const selected = REGISTRATION_COUNTRIES.find((c) => c.iso === countryIso) ?? REGISTRATION_COUNTRIES[0];
   const dialCode = selected?.code ?? "+1";
