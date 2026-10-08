@@ -7,6 +7,7 @@ import { useApp } from "@/context/AppContext";
 import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { checkInviteCode } from "@/lib/invite.functions";
+import { sendEmailCode, checkEmailCode } from "@/lib/email-verify.functions";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { toast } from "sonner";
 import { ChevronLeft, Headphones, ChevronDown, Search } from "@/components/PhotoIcons";
@@ -36,6 +37,19 @@ function Register() {
   const [busy, setBusy] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [emailCode, setEmailCode] = useState("");
+  const [sending, setSending] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
+  useEffect(() => { if (cooldown <= 0) return; const t = setTimeout(() => setCooldown((c) => c - 1), 1000); return () => clearTimeout(t); }, [cooldown]);
+  const sendCode = async () => {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) return toast.error(ar("Enter a valid email address"));
+    setSending(true);
+    try {
+      const r = await sendEmailCode({ data: { email: email.trim() } });
+      if (r.ok) { toast.success(ar("Verification code sent to your email")); setCooldown(60); } else toast.error(ar(r.msg));
+    } catch { toast.error(ar("Could not send email. Try again.")); }
+    setSending(false);
+  };
   const [pickerOpen, setPickerOpen] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -59,12 +73,17 @@ function Register() {
     e.preventDefault();
     if (name.trim().length < 2 || name.trim().length > 80) return toast.error(ar("Enter your full name"));
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim()) || email.trim().length > 255) return toast.error(ar("Enter a valid email address"));
+    if (!/^\d{6}$/.test(emailCode)) return toast.error(ar("Enter the 6-digit email code"));
     if (!phone) return toast.error(ar("Phone number required"));
     if (password.length < 6) return toast.error(ar("Password must be 6+ characters"));
     if (password !== confirm) return toast.error(ar("Passwords do not match"));
     if (verify !== captcha) return toast.error(ar("Verification code is incorrect"));
     if (!code) return toast.error(ar("Invitation code required"));
     setBusy(true);
+    try {
+      const ev = await checkEmailCode({ data: { email: email.trim(), code: emailCode } });
+      if (!ev.valid) { setBusy(false); return toast.error(ar("Email code is incorrect or expired")); }
+    } catch { setBusy(false); return toast.error(ar("Could not verify email code. Try again.")); }
     const trimmed = code.trim();
     try {
       const res = await checkInviteCode({ data: { code: trimmed } });
@@ -108,6 +127,14 @@ function Register() {
           <div className="flex items-center gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={ar("Email address")} maxLength={255} autoComplete="email"
               className="min-w-0 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground" />
+          </div>
+
+          <div className="flex items-center gap-2 rounded-lg border border-border bg-card py-2 pl-5 pr-2 shadow-sm">
+            <input inputMode="numeric" value={emailCode} onChange={(e) => setEmailCode(e.target.value.replace(/\D/g, "").slice(0, 6))} placeholder={ar("Email verification code")} maxLength={6} autoComplete="one-time-code"
+              className="min-w-0 w-full bg-transparent text-base tracking-widest outline-none placeholder:tracking-normal placeholder:text-muted-foreground" />
+            <Button type="button" size="sm" onClick={sendCode} disabled={sending || cooldown > 0} className="shrink-0 rounded-md px-4">
+              {ar(sending ? "Sending..." : cooldown > 0 ? `${cooldown}s` : "Send")}
+            </Button>
           </div>
 
           <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 shadow-sm">
