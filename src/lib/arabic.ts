@@ -610,7 +610,7 @@ const dictionary: Record<string, string> = {
   "work items today": "عمليات عمل اليوم",
   "by purchased machine level, in USDT": "حسب مستوى المعدات المشتراة بعملة USDT",
   "handling fee": "رسوم المعالجة",
-  "Mon–Fri": "الاثنين–الجمعة",
+"Every day": "كل أيام الأسبوع",
   "Mon–Sat": "الاثنين–السبت",
   "hours": "ساعة",
   "first. After it's paid, you can withdraw normally.": "أولًا. بعد دفعه يمكنك السحب كالمعتاد.",
