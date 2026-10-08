@@ -1,4 +1,4 @@
-// TRC-20 withdrawal window: Mon-Sat, 09:00–20:00 UK time (Europe/London)
+// Withdrawal window: every day, 09:00–20:00 UK time (Europe/London)
 
 export const MIN_WITHDRAWAL = 5;
 export const WITHDRAWAL_FEE_RATE = 0.08;
@@ -19,9 +19,8 @@ export function getUkParts(date = new Date()) {
 }
 
 export function isWithdrawWindowOpen(date = new Date()) {
-  const { weekday, hour } = getUkParts(date);
-  // Withdrawals: Monday–Friday only
-  if (weekday === "Sat" || weekday === "Sun") return false;
+  const { hour } = getUkParts(date);
+  // Withdrawals: every day
   return hour >= 9 && hour < 20;
 }
 
