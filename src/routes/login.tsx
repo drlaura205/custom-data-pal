@@ -8,9 +8,8 @@ import { LanguageMenu } from "@/components/LanguageMenu";
 import { toast } from "sonner";
 import { ChevronLeft, Eye, EyeOff, Check, Headphones } from "@/components/PhotoIcons";
 import { REGISTRATION_COUNTRIES } from "@/lib/countries";
-import { Flag } from "@/components/Flag";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search } from "@/components/PhotoIcons";
 import logo from "@/assets/valnix-logo-3d-ribbon.png";
 
 export const Route = createFileRoute("/login")({
