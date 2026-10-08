@@ -194,3 +194,7 @@ function Login() {
     </div>
   );
 }
+
+function Flag({ iso }: { iso: string }) {
+  return <img src={`https://flagcdn.com/w40/${iso}.png`} alt={ar("")} width={24} height={16} loading="lazy" className="h-4 w-6 rounded-sm object-cover shadow-sm" />;
+}
