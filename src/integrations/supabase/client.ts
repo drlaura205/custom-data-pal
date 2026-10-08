@@ -3,8 +3,8 @@ import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
 import { brokeredPreviewStorage } from './previewAuthStorage';
 
-const SUPABASE_URL = 'https://ltqvxhlcwiffcbopjhzb.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx0cXZ4aGxjd2lmZmNib3BqaHpiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0MjMwMTEsImV4cCI6MjA5NTk5OTAxMX0.8VLVwrGTehuJa8uStRcWmjox7W7gneVke44K2Ej-oZ0';
+const SUPABASE_URL = 'https://qxylgxlshkcygedptkau.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF4eWxneGxzaGtjeWdlZHB0a2F1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3ODY4OTgsImV4cCI6MjA5NzM2Mjg5OH0.o-xWQdgqk2heX13Qzh7tIwihvdL-kJ-Ph8fWvXz_XKU';
 
 function createSupabaseClient() {
 

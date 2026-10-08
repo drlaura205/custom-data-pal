@@ -14,16 +14,337 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      app_settings: {
+        Row: {
+          deposit_address: string | null
+          id: number
+          min_withdrawal: number
+          tier_rates: Json | null
+          updated_at: string
+          withdrawal_fee_rate: number
+        }
+        Insert: {
+          deposit_address?: string | null
+          id: number
+          min_withdrawal?: number
+          tier_rates?: Json | null
+          updated_at?: string
+          withdrawal_fee_rate?: number
+        }
+        Update: {
+          deposit_address?: string | null
+          id?: number
+          min_withdrawal?: number
+          tier_rates?: Json | null
+          updated_at?: string
+          withdrawal_fee_rate?: number
+        }
+        Relationships: []
+      }
+      bonus_additions: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          kind: string
+          note: string | null
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          kind?: string
+          note?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          kind?: string
+          note?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      deposits: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          network: string | null
+          screenshot_url: string | null
+          status: string
+          txid: string | null
+          user_id: string
+        }
+        Insert: {
+          amount?: number
+          created_at?: string
+          id?: string
+          network?: string | null
+          screenshot_url?: string | null
+          status?: string
+          txid?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          network?: string | null
+          screenshot_url?: string | null
+          status?: string
+          txid?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          balance: number
+          contact_email: string | null
+          created_at: string
+          dial_code: string | null
+          full_name: string | null
+          fund_password: string | null
+          id: string
+          invitation_code: string | null
+          last_task_date: string | null
+          my_code: string | null
+          phone: string | null
+          referral_rewards: number
+          suspended: boolean
+          task_count: number
+          task_rewards: number
+          tasks_completed_today: number
+          tier: string
+          today_earnings: number
+          total_earnings: number
+          wallet_address: string | null
+          wallet_address_bep20: string | null
+          withdraw_enabled: boolean
+        }
+        Insert: {
+          balance?: number
+          contact_email?: string | null
+          created_at?: string
+          dial_code?: string | null
+          full_name?: string | null
+          fund_password?: string | null
+          id: string
+          invitation_code?: string | null
+          last_task_date?: string | null
+          my_code?: string | null
+          phone?: string | null
+          referral_rewards?: number
+          suspended?: boolean
+          task_count?: number
+          task_rewards?: number
+          tasks_completed_today?: number
+          tier?: string
+          today_earnings?: number
+          total_earnings?: number
+          wallet_address?: string | null
+          wallet_address_bep20?: string | null
+          withdraw_enabled?: boolean
+        }
+        Update: {
+          balance?: number
+          contact_email?: string | null
+          created_at?: string
+          dial_code?: string | null
+          full_name?: string | null
+          fund_password?: string | null
+          id?: string
+          invitation_code?: string | null
+          last_task_date?: string | null
+          my_code?: string | null
+          phone?: string | null
+          referral_rewards?: number
+          suspended?: boolean
+          task_count?: number
+          task_rewards?: number
+          tasks_completed_today?: number
+          tier?: string
+          today_earnings?: number
+          total_earnings?: number
+          wallet_address?: string | null
+          wallet_address_bep20?: string | null
+          withdraw_enabled?: boolean
+        }
+        Relationships: []
+      }
+      referral_earnings: {
+        Row: {
+          amount: number
+          created_at: string
+          from_user_id: string | null
+          id: string
+          level: string | null
+          user_id: string
+        }
+        Insert: {
+          amount?: number
+          created_at?: string
+          from_user_id?: string | null
+          id?: string
+          level?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          from_user_id?: string | null
+          id?: string
+          level?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      task_completions: {
+        Row: {
+          completed_at: string
+          id: string
+          reward: number
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string
+          id?: string
+          reward?: number
+          user_id: string
+        }
+        Update: {
+          completed_at?: string
+          id?: string
+          reward?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      withdrawals: {
+        Row: {
+          address: string | null
+          amount: number
+          created_at: string
+          fee: number
+          id: string
+          net_amount: number
+          network: string | null
+          status: string
+          user_id: string
+          wallet_type: string
+        }
+        Insert: {
+          address?: string | null
+          amount: number
+          created_at?: string
+          fee?: number
+          id?: string
+          net_amount?: number
+          network?: string | null
+          status?: string
+          user_id: string
+          wallet_type?: string
+        }
+        Update: {
+          address?: string | null
+          amount?: number
+          created_at?: string
+          fee?: number
+          id?: string
+          net_amount?: number
+          network?: string | null
+          status?: string
+          user_id?: string
+          wallet_type?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      admin_add_addition: {
+        Args: {
+          _amount: number
+          _kind: string
+          _note?: string
+          _user_id: string
+        }
+        Returns: undefined
+      }
+      admin_adjust_balance: {
+        Args: { _delta: number; _user_id: string }
+        Returns: undefined
+      }
+      admin_adjust_commission: {
+        Args: { _delta: number; _user_id: string }
+        Returns: undefined
+      }
+      admin_approve_deposit: {
+        Args: { _deposit_id: string }
+        Returns: undefined
+      }
+      admin_pay_withdrawal: { Args: { _id: string }; Returns: undefined }
+      admin_reject_deposit: {
+        Args: { _deposit_id: string }
+        Returns: undefined
+      }
+      admin_reject_withdrawal: { Args: { _id: string }; Returns: undefined }
+      admin_set_tier: {
+        Args: { _tier: string; _user_id: string }
+        Returns: undefined
+      }
+      admin_toggle_suspend: { Args: { _user_id: string }; Returns: undefined }
+      admin_toggle_withdraw: { Args: { _user_id: string }; Returns: undefined }
+      complete_task: { Args: { _reward: number }; Returns: undefined }
+      get_my_downline: {
+        Args: never
+        Returns: {
+          created_at: string
+          deposits_total: number
+          id: string
+          level: number
+          phone: string
+          tier: string
+        }[]
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      upgrade_tier: {
+        Args: { _price: number; _tier: string }
+        Returns: undefined
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +471,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
