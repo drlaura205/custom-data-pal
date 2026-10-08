@@ -89,7 +89,7 @@ function Withdraw() {
       return;
     }
     if (!isWithdrawWindowOpen()) {
-      return toast.error(ar("Withdrawals are open Monday–Friday, 09:00–20:00 UK time."));
+      return toast.error(ar("Withdrawals are open every day, 09:00–20:00 UK time."));
     }
     if (hasPending) {
       return toast.error(ar("You already have a pending withdrawal. Wait until it's processed before requesting another."));
@@ -221,7 +221,7 @@ function Withdraw() {
             className="w-full rounded-md bg-primary hover:bg-primary py-3.5 text-base font-medium text-primary-foreground transition"
           >{ar("Submit")}</Button>
 
-          <p className="text-center text-[11px] text-muted-foreground">{ar("Minimum $")}{ar(MIN_WITHDRAWAL)}{ar("· Mon–Fri · Processing 1–72 hours · TRC-20 / BEP-20")}</p>
+          <p className="text-center text-[11px] text-muted-foreground">{ar("Minimum $")}{ar(MIN_WITHDRAWAL)}{ar("· Every day · Processing 1–72 hours · TRC-20 / BEP-20")}</p>
         </form>
       </div>
 
