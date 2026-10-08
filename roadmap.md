@@ -1,3 +1,8 @@
+# Simplified company profiles and processing time
+- [x] Change withdrawal processing and expiry from 72 to 36 hours; checked cutoff with an isolated test. Real external-account processing remains unverified.
+- [x] Create shorter English/Arabic profiles in company voice: origin, core values, tables, Friday salaries, certificates, daily withdrawal hours and 8% tax.
+- [x] Inspect all 18 revised PDF pages; correct Arabic processing-range readability and support-name direction; deliver versioned files in the existing collection.
+
 # Company profile PDF and supplied certificates
 - [x] Add both supplied certificate images to Home slideshow without cropping, with unverified-document labels.
 - [x] Create detailed English and Arabic company-profile PDFs of at least 12 pages each, including operating schedules, all tables, Friday salaries, 8% withdrawal deduction and both certificates.

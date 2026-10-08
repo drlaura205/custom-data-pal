@@ -284,7 +284,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       return { ok: false, msg: error?.message || "Withdrawal failed" };
     }
     await refresh();
-    return { ok: true, msg: "Withdrawal submitted. Processing 1–72 hours." };
+    return { ok: true, msg: "Withdrawal submitted. Processing 1–36 hours." };
   };
 
 
