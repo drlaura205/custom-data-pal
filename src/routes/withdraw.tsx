@@ -32,9 +32,7 @@ function Withdraw() {
   const nav = useNavigate();
   const [amount, setAmount] = useState<number | null>(null);
   const [pwd, setPwd] = useState("");
-  const [walletType, setWalletType] = useState<"Main" | "Commission">("Main");
   const [network, setNetwork] = useState<"TRC-20" | "BEP-20">("TRC-20");
-  const [walletPickerOpen, setWalletPickerOpen] = useState(false);
   const [networkPickerOpen, setNetworkPickerOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [hasPending, setHasPending] = useState(false);
@@ -73,9 +71,7 @@ function Withdraw() {
     ? wallet.match(/.{1,18}/g)?.slice(0, 3).join("\n") || wallet
     : "Not set";
 
-  const commissionBal = Number(user.referralRewards || 0);
-  const mainBal = Math.max(0, Number(user.balance || 0) - commissionBal);
-  const availableBal = walletType === "Commission" ? commissionBal : mainBal;
+  const availableBal = Number(user.balance || 0);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -103,9 +99,9 @@ function Withdraw() {
       return;
     }
     if (n < MIN_WITHDRAWAL) return toast.error(ar(`Minimum withdrawal is $${MIN_WITHDRAWAL}`));
-    if (n - availableBal > 0.001) return toast.error(ar(`Insufficient ${walletType} Wallet balance`));
+    if (n - availableBal > 0.001) return toast.error(ar("Insufficient balance"));
     if (pwd.length !== 6) return toast.error(ar("Fund password must be 6 digits"));
-    const r = await withdraw(n, pwd, walletType, network);
+    const r = await withdraw(n, pwd, "Main", network);
     if (r.ok) { toast.success(ar(r.msg)); nav({ to: "/account" }); }
     else toast.error(ar(r.msg));
   };
@@ -125,9 +121,7 @@ function Withdraw() {
 
 
         <div className="bg-card rounded-xl px-5 py-4">
-          <div className="py-3 border-b border-border text-base text-foreground">{ar("Main Wallet:")}{ar(mainBal.toFixed(2))}
-          </div>
-          <div className="py-3 text-base text-foreground">{ar("Commission Wallet:")}{ar(commissionBal.toFixed(2))}
+          <div className="py-3 text-base text-foreground">{ar("Total balance:")}{ar(availableBal.toFixed(2))}
           </div>
         </div>
 
@@ -135,19 +129,8 @@ function Withdraw() {
           <div className="bg-secondary border border-primary text-primary rounded-xl px-4 py-3 text-sm">{ar("You have a pending withdrawal in progress. New withdrawals on either network are blocked until it's processed.")}</div>
         ))}
 
-        {/* Wallet Type + Network + Method */}
+        {/* Network + Method */}
         <div className="bg-card rounded-xl px-5 py-2">
-          <Button variant="ghost"
-            type="button"
-            onClick={() => setWalletPickerOpen(true)}
-            className="w-full flex items-center justify-between py-4 border-b border-border"
-          >
-            <span className="text-foreground">{ar("Wallet Type")}</span>
-            <div className="flex items-center gap-1 text-muted-foreground">
-              <span>{ar(walletType)}{ar("Wallet")}</span>
-              <ChevronRight size={18} />
-            </div>
-          </Button>
           <Button variant="ghost"
             type="button"
             onClick={() => setNetworkPickerOpen(true)}
@@ -265,33 +248,6 @@ function Withdraw() {
         </DialogContent>
       </Dialog>
 
-
-      <Dialog open={walletPickerOpen} onOpenChange={setWalletPickerOpen}>
-        <DialogContent className="max-w-xs rounded-2xl">
-          <DialogHeader>
-            <DialogTitle className="text-center">{ar("Select wallet")}</DialogTitle>
-          </DialogHeader>
-          <div className="space-y-2">
-            {ar((["Main", "Commission"] as const).map((w) => {
-              const bal = w === "Commission" ? commissionBal : mainBal;
-              const active = walletType === w;
-              return (
-                <Button variant="ghost"
-                  key={w}
-                  onClick={() => { setWalletType(w); setWalletPickerOpen(false); }}
-                  className={`w-full flex items-center justify-between rounded-lg border px-4 py-3 text-left ${
-                    active ? "border-primary bg-secondary" : "border-border bg-card"
-                  }`}
-                >
-                  <span className="font-semibold text-foreground">{ar(w)}{ar("Wallet")}</span>
-                  <span className="text-sm text-foreground">{ar(bal.toFixed(2))}{ar("USDT")}</span>
-                </Button>
-              );
-            }))}
-            <p className="text-[11px] text-muted-foreground text-center pt-1">{ar("One withdrawal per wallet per day")}</p>
-          </div>
-        </DialogContent>
-      </Dialog>
 
       <Dialog open={networkPickerOpen} onOpenChange={setNetworkPickerOpen}>
         <DialogContent className="max-w-xs rounded-2xl">
