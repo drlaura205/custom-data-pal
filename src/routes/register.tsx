@@ -16,11 +16,16 @@ import logo from "@/assets/valnix-logo-3d-ribbon.png";
 export const Route = createFileRoute("/register")({
   head: () => ({ meta: [
     { title: ar("Valnix | Registration") },
-    { name: "description", content: ar("Valnix registration: access your employee account, work items and earnings.") },
+    { name: "description", content: "Create your Valnix account and start earning with industrial work and team rewards." },
     { property: "og:title", content: ar("Valnix | Registration") },
-    { property: "og:description", content: ar("Valnix registration: access your employee account, work items and earnings.") },
+    { property: "og:description", content: "Create your Valnix account and start earning with industrial work and team rewards." },
     { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary" },
+    { property: "og:url", content: "https://valnixq.com/register" },
+    { property: "og:image", content: "https://valnixq.com/og-valnix.jpg" },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: ar("Valnix | Registration") },
+    { name: "twitter:description", content: "Create your Valnix account and start earning with industrial work and team rewards." },
+    { name: "twitter:image", content: "https://valnixq.com/og-valnix.jpg" },
   ] }),
   component: Register });
 
