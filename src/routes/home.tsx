@@ -18,7 +18,12 @@ export const Route = createFileRoute("/home")({
     { property: "og:title", content: ar("Valnix | Employee Home") },
     { property: "og:description", content: "Daily work, team income and employee updates in one place." },
     { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary" },
+    { property: "og:url", content: "https://valnixq.com/home" },
+    { property: "og:image", content: "https://valnixq.com/og-valnix.jpg" },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: ar("Valnix | Employee Home") },
+    { name: "twitter:description", content: "Daily work, team income and employee updates in one place." },
+    { name: "twitter:image", content: "https://valnixq.com/og-valnix.jpg" },
   ] }),
   component: () => <AuthGate><MobileShell homeStyle><Home /></MobileShell></AuthGate>,
 });

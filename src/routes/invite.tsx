@@ -11,11 +11,16 @@ import { useNavigate } from "@tanstack/react-router";
 export const Route = createFileRoute("/invite")({
   head: () => ({ meta: [
     { title: ar("Valnix | Invite Friends") },
-    { name: "description", content: ar("Valnix invite friends: access your employee account, work items and earnings.") },
+    { name: "description", content: "Join Valnix with my invitation and start earning with industrial work and team rewards." },
     { property: "og:title", content: ar("Valnix | Invite Friends") },
-    { property: "og:description", content: ar("Valnix invite friends: access your employee account, work items and earnings.") },
+    { property: "og:description", content: "Join Valnix with my invitation and start earning with industrial work and team rewards." },
     { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary" },
+    { property: "og:url", content: "https://valnixq.com/invite" },
+    { property: "og:image", content: "https://valnixq.com/og-valnix.jpg" },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: ar("Valnix | Invite Friends") },
+    { name: "twitter:description", content: "Join Valnix with my invitation and start earning with industrial work and team rewards." },
+    { name: "twitter:image", content: "https://valnixq.com/og-valnix.jpg" },
   ] }),
  
   component: () => (<AuthGate><Invite /></AuthGate>),
