@@ -31,7 +31,7 @@ export const Route = createFileRoute("/job")({
 
 const TABS = ["Available", "Completed"] as const;
 type Tab = typeof TABS[number];
-const RUN_DURATION = 60_000;
+const RUN_DURATION = 15_000;
 
 function JobScreen() {
   const { user } = useApp();
