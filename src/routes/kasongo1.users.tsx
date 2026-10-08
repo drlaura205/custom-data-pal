@@ -2,7 +2,10 @@ import { ar } from "@/lib/arabic";
 import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Search, Plus, Minus, Ban, ShieldCheck, Wallet, WalletMinimal, KeyRound } from "lucide-react";
+import { Search, Plus, Minus, Ban, ShieldCheck, Wallet, WalletMinimal, KeyRound, Gift } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { AdminGate } from "@/components/AdminLayout";
 import { useAdmin, AdminTier } from "@/context/AdminContext";
 import { toast } from "sonner";
@@ -25,7 +28,7 @@ export const Route = createFileRoute("/kasongo1/users")({
 
 
 function UsersPage() {
-  const { users, adjustBalance, adjustCommission, setUserTier, toggleSuspend, toggleWithdraw } = useAdmin();
+  const { users, adjustBalance, adjustCommission, setUserTier, toggleSuspend, toggleWithdraw, refresh } = useAdmin();
   const resetPassword = useServerFn(adminResetUserPassword);
   const [q, setQ] = useState("");
   const filtered = users.filter((u) => u.id.toLowerCase().includes(q.toLowerCase()) || u.phone.toLowerCase().includes(q.toLowerCase()));
@@ -43,6 +46,23 @@ function UsersPage() {
     }
   };
 
+  const [addFor, setAddFor] = useState<{ id: string; phone: string } | null>(null);
+  const [addAmt, setAddAmt] = useState("");
+  const [addKind, setAddKind] = useState<"bonus" | "salary">("bonus");
+  const [addNote, setAddNote] = useState("");
+  const [adding, setAdding] = useState(false);
+  const submitAddition = async () => {
+    const n = parseFloat(addAmt);
+    if (!addFor || isNaN(n) || n <= 0) { toast.error(ar("Enter a valid amount")); return; }
+    setAdding(true);
+    const { error } = await (supabase as any).rpc("admin_add_addition", { _user_id: addFor.id, _amount: n, _kind: addKind, _note: addNote || null });
+    setAdding(false);
+    if (error) { toast.error(ar(error.message || "Failed")); return; }
+    toast.success(ar(`Added $${n} ${addKind} for ${addFor.phone}`));
+    setAddFor(null); setAddAmt(""); setAddNote("");
+    refresh();
+  };
+
   const adjust = (id: string, sign: 1 | -1, kind: "main" | "commission") => {
     const v = window.prompt(`${sign === 1 ? "إضافة إلى" : "خصم من"} ${kind === "main" ? "الرصيد الرئيسي" : "رصيد العمولات"} (USDT):`, "10");
     const n = parseFloat(v || "");
@@ -55,6 +75,25 @@ function UsersPage() {
 
   return (
     <div className="space-y-5">
+      <Dialog open={!!addFor} onOpenChange={(o) => !o && setAddFor(null)}>
+        <DialogContent>
+          <DialogHeader><DialogTitle>{ar("Add bonus / salary")} — <bdi>{addFor?.phone}</bdi></DialogTitle></DialogHeader>
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-2">
+              {(["bonus", "salary"] as const).map((k) => (
+                <Button key={k} type="button" variant={addKind === k ? "default" : "outline"} onClick={() => setAddKind(k)}>
+                  {ar(k === "bonus" ? "Bonus" : "Salary")}
+                </Button>
+              ))}
+            </div>
+            <Input type="number" min="0" step="0.01" placeholder={ar("Amount (USDT)")} value={addAmt} onChange={(e) => setAddAmt(e.target.value)} />
+            <Input placeholder={ar("Note (optional)")} value={addNote} onChange={(e) => setAddNote(e.target.value)} />
+          </div>
+          <DialogFooter>
+            <Button onClick={submitAddition} disabled={adding}>{ar(adding ? "Adding…" : "Add to balance")}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
       <header className="flex items-center justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-2xl font-bold text-muted-foreground">{ar("User Management")}</h1>
@@ -113,6 +152,7 @@ function UsersPage() {
                   </td>
                   <td className="py-3 px-4">
                     <div className="flex justify-end gap-1.5">
+                      <Button variant="ghost" onClick={() => setAddFor({ id: u.id, phone: u.phone })} title={ar("Add bonus / salary")} className="p-1.5 rounded bg-primary text-primary-foreground hover:bg-primary/90"><Gift size={12} /></Button>
                       <Button variant="ghost" onClick={() => adjust(u.id, 1, "main")} title={ar("Add to main")} className="p-1.5 rounded bg-primary/15 text-primary hover:bg-primary/25"><Plus size={12} /></Button>
                       <Button variant="ghost" onClick={() => adjust(u.id, -1, "main")} title={ar("Subtract from main")} className="p-1.5 rounded bg-primary/15 text-primary hover:bg-primary/25"><Minus size={12} /></Button>
                       <Button variant="ghost" onClick={() => adjust(u.id, 1, "commission")} title={ar("Add to commission")} className="p-1.5 rounded bg-primary/15 text-primary hover:bg-primary/25 border border-primary/30"><Plus size={12} /></Button>

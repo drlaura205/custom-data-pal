@@ -6,73 +6,50 @@ import { AuthGate } from "@/components/AuthGate";
 import { useApp, TIERS } from "@/context/AppContext";
 import { supabase } from "@/integrations/supabase/client";
 import { ChevronLeft } from "@/components/PhotoIcons";
-import { WithdrawalSteps, normalizeWithdrawStatus } from "@/components/WithdrawalSteps";
+import { ArrowDown, ArrowUp, Gift, Wallet, Send, FileText, Receipt } from "lucide-react";
 
 export const Route = createFileRoute("/history")({
   head: () => ({ meta: [
     { title: ar("Valnix | Financial Records") },
-    { name: "description", content: ar("Valnix financial records: access your employee account, work items and earnings.") },
+    { name: "description", content: ar("Valnix financial records: deposits, withdrawals, bonuses and salary additions.") },
     { property: "og:title", content: ar("Valnix | Financial Records") },
-    { property: "og:description", content: ar("Valnix financial records: access your employee account, work items and earnings.") },
+    { property: "og:description", content: ar("Valnix financial records: deposits, withdrawals, bonuses and salary additions.") },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
- 
   component: () => (<AuthGate><History /></AuthGate>),
 });
 
-interface Deposit {
-  id: string; amount: number; status: string; txid: string | null;
-  network: string; created_at: string;
-}
-interface Withdrawal {
-  id: string; amount: number; fee: number; net_amount: number;
-  status: string; address: string; network: string; created_at: string;
-}
-
-function formatRef(id: string, created_at: string) {
-  // Build a numeric-looking ref like 20251028090945xxxxx...
-  const d = new Date(created_at);
-  const pad = (n: number, l = 2) => String(n).padStart(l, "0");
-  const head =
-    d.getFullYear().toString() +
-    pad(d.getMonth() + 1) + pad(d.getDate()) +
-    pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
-  const tail = id.replace(/\D/g, "").padEnd(6, "0").slice(0, 6);
-  return `${head}${tail}…`;
-}
+type Tab = "deposits" | "withdrawals" | "additions";
+type Tone = "ok" | "wait" | "bad";
+interface Row { key: string; title: string; date: string; ts: number; amount: number; sign: 1 | -1; status: string; tone: Tone; icon: "in" | "out" | "gift" }
 
 function formatDate(s: string) {
   const d = new Date(s);
   const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  let h = d.getHours(); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+  return `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${d.getFullYear()}, ${pad(h)}:${pad(d.getMinutes())} ${ap}`;
 }
 
-function statusLabel(s: string, kind: "d" | "w") {
-  if (kind === "w") {
-    if (s === "Approved" || s === "Paid" || s === "Completed") return "Paid";
-    if (s === "Rejected") return "Rejected";
-    return "Pending";
-  }
-  if (s === "Approved" || s === "Completed" || s === "Paid") return "Completed";
-  if (s === "Rejected") return "Rejected";
-  return "Pending";
+function depositStatus(s: string): [string, Tone] {
+  if (["Approved", "Completed", "Paid"].includes(s)) return ["Deposit Approved", "ok"];
+  if (s === "Rejected") return ["Rejected", "bad"];
+  return ["Processing", "wait"];
 }
-
-function effectiveDepositAmount(amount: number, tier: string) {
-  const d = Number(amount) || 0;
-  if (d > 0) return d;
-  const t = TIERS.find((x) => x.name === tier);
-  if (t && t.price > 0) return t.price;
-  return 0;
+function withdrawStatus(s: string): [string, Tone] {
+  if (["Approved", "Completed", "Paid"].includes(s)) return ["Withdrawal Approved", "ok"];
+  if (s === "Rejected") return ["Rejected", "bad"];
+  if (s === "Refunded") return ["Refunded", "ok"];
+  return ["Processing", "wait"];
 }
 
 function History() {
   const { user } = useApp();
   const navigate = useNavigate();
-  const [tab, setTab] = useState<"deposits" | "withdrawals">("deposits");
-  const [deposits, setDeposits] = useState<Deposit[]>([]);
-  const [withdrawals, setWithdrawals] = useState<Withdrawal[]>([]);
+  const [tab, setTab] = useState<Tab>("withdrawals");
+  const [deposits, setDeposits] = useState<Row[]>([]);
+  const [withdrawals, setWithdrawals] = useState<Row[]>([]);
+  const [additions, setAdditions] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -82,139 +59,106 @@ function History() {
       setLoading(true);
       const { autoRefundExpired } = await import("@/lib/autoRefundExpired");
       await autoRefundExpired(user.id);
-      const [d, w] = await Promise.all([
-        supabase.from("deposits").select("*").eq("user_id", user.id).order("created_at", { ascending: false }),
-        supabase.from("withdrawals").select("*").eq("user_id", user.id).order("created_at", { ascending: false }),
+      const sb = supabase as any;
+      const [d, w, r, b] = await Promise.all([
+        sb.from("deposits").select("*").eq("user_id", user.id).order("created_at", { ascending: false }),
+        sb.from("withdrawals").select("*").eq("user_id", user.id).order("created_at", { ascending: false }),
+        sb.from("referral_earnings").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(200),
+        sb.from("bonus_additions").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(200),
       ]);
       if (cancelled) return;
-      setDeposits((d.data as Deposit[]) || []);
-      setWithdrawals((w.data as Withdrawal[]) || []);
+      const tierPrice = TIERS.find((x) => x.name === user.tier)?.price ?? 0;
+      setDeposits((d.data || []).map((x: any) => {
+        const [status, tone] = depositStatus(x.status);
+        const amt = Number(x.amount) > 0 ? Number(x.amount) : tierPrice;
+        return { key: x.id, title: "Deposit", date: formatDate(x.created_at), ts: +new Date(x.created_at), amount: amt, sign: 1, status, tone, icon: "in" } as Row;
+      }));
+      setWithdrawals((w.data || []).map((x: any) => {
+        const [status, tone] = withdrawStatus(x.status);
+        return { key: x.id, title: "Withdraw", date: formatDate(x.created_at), ts: +new Date(x.created_at), amount: Number(x.amount), sign: -1, status, tone, icon: "out" } as Row;
+      }));
+      const adds: Row[] = [
+        ...(r.data || []).map((x: any) => ({ key: "r" + x.id, title: "Referral bonus", date: formatDate(x.created_at), ts: +new Date(x.created_at), amount: Number(x.amount), sign: 1, status: "Credited", tone: "ok", icon: "gift" } as Row)),
+        ...(b.data || []).map((x: any) => ({ key: "b" + x.id, title: x.kind === "salary" ? "Salary" : "Bonus", date: formatDate(x.created_at), ts: +new Date(x.created_at), amount: Number(x.amount), sign: 1, status: "Credited", tone: "ok", icon: "gift" } as Row)),
+      ].sort((a, c) => c.ts - a.ts);
+      setAdditions(adds);
       setLoading(false);
     })();
     return () => { cancelled = true; };
   }, [user]);
 
   if (!user) return null;
-
-  const mainBalance = Number(user.balance || 0);
-  const commission = Number(user.referralRewards || 0);
-
-  const list = tab === "deposits"
-    ? deposits.map((d) => ({
-        key: d.id,
-        ref: formatRef(d.id, d.created_at),
-        amount: Number(d.amount),
-        date: formatDate(d.created_at),
-        status: statusLabel(d.status, "d"),
-        rawStatus: d.status,
-      }))
-    : withdrawals.map((w) => ({
-        key: w.id,
-        ref: formatRef(w.id, w.created_at),
-        amount: Number(w.amount),
-        date: formatDate(w.created_at),
-        status: statusLabel(w.status, "w"),
-        rawStatus: w.status,
-      }));
+  const list = tab === "deposits" ? deposits : tab === "withdrawals" ? withdrawals : additions;
+  const tabs: [Tab, string][] = [["deposits", "Deposit History"], ["withdrawals", "Withdrawal History"], ["additions", "Additions"]];
 
   return (
-    <div className="mx-auto min-h-screen w-full max-w-md bg-gradient-to-br from-secondary via-secondary to-secondary pb-16">
-      {/* Header */}
-      <div className="relative flex items-center bg-card px-4 py-3.5">
-        <Button variant="ghost" onClick={() => navigate({ to: "/account" })}>
-          <ChevronLeft size={26} className="text-muted-foreground" />
-        </Button>
-        <h1 className="absolute left-1/2 -translate-x-1/2 text-lg font-semibold text-foreground">{ar("My wallet")}</h1>
-      </div>
-
-      {/* Balance + Actions card */}
-      <div className="px-4 pt-3">
-        <div className="rounded-2xl bg-secondary/60 backdrop-blur-sm p-4 shadow-sm">
-          <div className="grid grid-cols-2 gap-2 text-center">
-            <div>
-              <p className="text-3xl font-black text-primary tracking-normal">
-                {ar(mainBalance.toFixed(4))}
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">{ar("Main Wallet")}</p>
-            </div>
-            <div>
-              <p className="text-3xl font-black text-primary tracking-normal">
-                {ar(commission.toFixed(4))}
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">{ar("Commission Wallet")}</p>
-            </div>
-          </div>
-          <div className="mt-3 border-t border-border/40" />
-          <div className="grid grid-cols-2 mt-3 text-center text-base font-bold">
-            <Link to="/recharge" className="text-primary hover:opacity-90">{ar("Recharge")}</Link>
-            <Link to="/withdraw" className="text-foreground hover:opacity-90 border-l border-border/40">{ar("Withdrawal")}</Link>
-          </div>
+    <div className="mx-auto min-h-screen w-full max-w-md bg-secondary pb-16">
+      <div className="bg-gradient-to-br from-primary to-primary/70 px-4 pb-16 pt-3 text-primary-foreground">
+        <div className="relative flex items-center">
+          <Button variant="ghost" size="icon" className="rounded-full bg-primary-foreground/15" onClick={() => navigate({ to: "/account" })}>
+            <ChevronLeft size={24} />
+          </Button>
+          <h1 className="absolute left-1/2 -translate-x-1/2 text-lg font-bold">{ar("My Wallet")}</h1>
+        </div>
+        <p className="mt-5 text-center text-sm opacity-80">{ar("Total balance")}</p>
+        <p className="text-center text-3xl font-black">{ar(Number(user.balance || 0).toFixed(2))} <span className="text-sm font-medium">USDT</span></p>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <Link to="/recharge" className="rounded-full bg-primary-foreground/15 py-2.5 text-center font-bold">{ar("Deposit")}</Link>
+          <Link to="/withdraw" className="rounded-full bg-primary-foreground/15 py-2.5 text-center font-bold">{ar("Withdraw")}</Link>
         </div>
       </div>
 
-      {/* Sub tabs */}
-      <div className="mt-4 grid grid-cols-2 bg-secondary/30 backdrop-blur-sm">
-        {ar((["deposits", "withdrawals"] as const).map((t) => {
-          const active = tab === t;
-          const label = t === "deposits" ? "Recharge record" : "Withdrawal record";
-          return (
-            <Button variant="ghost"
-              key={t}
-              onClick={() => setTab(t)}
-              className="relative py-3 text-center text-[15px] font-semibold"
-            >
-              <span className={active ? "text-primary font-bold" : "text-muted-foreground"}>
-                {ar(label)}
-              </span>
-              {ar(active && (
-                <span className="absolute bottom-1.5 left-1/2 h-1 w-16 -translate-x-1/2 rounded-full bg-primary" />
-              ))}
-            </Button>
-          );
-        }))}
+      <div className="-mt-10 px-4">
+        <div className="grid grid-cols-4 gap-1 rounded-3xl bg-card p-4 shadow-sm">
+          {[
+            { label: "Deposit", icon: Wallet, to: "/recharge" as const },
+            { label: "Withdraw", icon: Send, to: "/withdraw" as const },
+            { label: "Deposit History", icon: FileText, tab: "deposits" as Tab },
+            { label: "Withdrawal History", icon: Receipt, tab: "withdrawals" as Tab },
+          ].map((a) => {
+            const inner = (
+              <>
+                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent text-primary-foreground shadow"><a.icon size={22} /></span>
+                <span className="mt-1.5 block text-center text-[11px] font-medium leading-tight text-foreground">{ar(a.label)}</span>
+              </>
+            );
+            return a.to
+              ? <Link key={a.label} to={a.to} className="block">{inner}</Link>
+              : <button key={a.label} type="button" onClick={() => setTab(a.tab!)} className="block">{inner}</button>;
+          })}
+        </div>
       </div>
 
-      {/* List */}
-      <div className="px-3 mt-3 space-y-2.5">
-        {ar(loading && (
-          <p className="text-center text-sm text-muted-foreground py-10">{ar("Loading…")}</p>
-        ))}
+      <div className="mx-4 mt-4 overflow-hidden rounded-3xl bg-card shadow-sm">
+        <div className="grid grid-cols-3 border-b border-border">
+          {tabs.map(([t, label]) => (
+            <button key={t} type="button" onClick={() => setTab(t)} className="relative px-1 py-3 text-[13px] font-semibold">
+              <span className={tab === t ? "text-primary" : "text-muted-foreground"}>{ar(label)}</span>
+              {tab === t && <span className="absolute bottom-0 left-1/2 h-1 w-10 -translate-x-1/2 rounded-full bg-primary" />}
+            </button>
+          ))}
+        </div>
 
-        {ar(!loading && list.length === 0 && (
-          <p className="text-center text-sm text-muted-foreground py-10">{ar("No more data")}</p>
-        ))}
-
-        {ar(!loading && list.map((row) => (
-          <div
-            key={row.key}
-            className="rounded-2xl bg-card px-4 py-3 shadow-sm"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <p className="text-[13px] font-medium text-muted-foreground truncate">{ar(row.ref)}</p>
-              <p className="text-[12px] font-medium text-muted-foreground whitespace-nowrap">{ar(row.date)}</p>
+        {loading && <p className="py-10 text-center text-sm text-muted-foreground">{ar("Loading…")}</p>}
+        {!loading && list.length === 0 && <p className="py-10 text-center text-sm text-muted-foreground">{ar("No more data")}</p>}
+        {!loading && list.map((row) => (
+          <div key={row.key} className="flex items-center gap-3 border-b border-border/60 px-4 py-3.5 last:border-0">
+            <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${row.sign < 0 ? "bg-destructive/10 text-destructive" : "bg-primary/10 text-primary"}`}>
+              {row.icon === "out" ? <ArrowUp size={20} /> : row.icon === "gift" ? <Gift size={20} /> : <ArrowDown size={20} />}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-bold text-foreground">{ar(row.title)}</p>
+              <p className="text-xs text-muted-foreground"><bdi>{row.date}</bdi></p>
             </div>
-            <div className="mt-1 flex items-end justify-between">
-              <p className="text-2xl font-bold text-primary">
-                {ar(tab === "deposits"
-                  ? effectiveDepositAmount(row.amount, user.tier).toFixed(2)
-                  : row.amount.toFixed(2))} <span className="text-xs text-muted-foreground font-normal">{ar("USDT")}</span>
+            <div className="text-right">
+              <p className={`font-black ${row.sign < 0 ? "text-destructive" : "text-primary"}`}>
+                <bdi>{row.sign < 0 ? "-" : "+"}{row.amount.toFixed(2)}</bdi> <span className="text-[10px] font-medium text-muted-foreground">USDT</span>
               </p>
-              {ar(tab === "deposits" && (
-                <p className={`text-sm font-bold ${row.status === "Completed" ? "text-primary" : row.status === "Rejected" ? "text-destructive" : "text-primary"}`}>
-                  {ar(row.status)}
-                </p>
-              ))}
+              <span className={`mt-0.5 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${row.tone === "ok" ? "bg-primary/10 text-primary" : row.tone === "bad" ? "bg-destructive/10 text-destructive" : "bg-accent/20 text-accent-foreground"}`}>
+                {ar(row.status)}
+              </span>
             </div>
-            {ar(tab === "withdrawals" && (
-              <div className="mt-3 pt-3 border-t border-border">
-                <WithdrawalSteps status={normalizeWithdrawStatus(row.rawStatus)} />
-              </div>
-            ))}
           </div>
-        )))}
-
-        {ar(!loading && list.length > 0 && (
-          <p className="text-center text-xs text-muted-foreground py-4">{ar("No more data")}</p>
         ))}
       </div>
     </div>
