@@ -3,6 +3,12 @@
 export const MIN_WITHDRAWAL = 5;
 export const WITHDRAWAL_FEE_RATE = 0.08;
 
+// Quick-select amounts shown on the withdrawal page, low to high.
+export const WITHDRAWAL_PRESETS = [
+  MIN_WITHDRAWAL, 10, 20, 50, 70, 100, 150, 200, 300, 500, 700, 1000, 1500, 2000,
+  3000, 5000, 10000, 20000, 30000, 50000,
+];
+
 export function getUkParts(date = new Date()) {
   const fmt = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/London",

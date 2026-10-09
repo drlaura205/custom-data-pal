@@ -8,7 +8,7 @@ import { BottomNav } from "@/components/BottomNav";
 import { useApp } from "@/context/AppContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { MIN_WITHDRAWAL, isWithdrawWindowOpen } from "@/lib/withdrawWindow";
+import { MIN_WITHDRAWAL, WITHDRAWAL_PRESETS, isWithdrawWindowOpen } from "@/lib/withdrawWindow";
 import { autoRefundExpired } from "@/lib/autoRefundExpired";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 
