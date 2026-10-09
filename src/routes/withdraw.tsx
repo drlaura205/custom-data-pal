@@ -25,7 +25,13 @@ export const Route = createFileRoute("/withdraw")({
   component: () => (<AuthGate><Withdraw /></AuthGate>),
 });
 
-const PRESETS = [MIN_WITHDRAWAL, 15, 50, 100, 300, 500, 1000, 3000, 5000, 10000, 30000, 50000];
+const PRESETS = [
+  MIN_WITHDRAWAL, 10, 20, 50,
+  70, 100, 150, 200,
+  300, 500, 700, 1000,
+  1500, 2000, 3000, 5000,
+  10000, 20000, 30000, 50000,
+];
 
 function Withdraw() {
   const { user, withdraw } = useApp();
