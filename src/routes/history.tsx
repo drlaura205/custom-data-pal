@@ -24,11 +24,23 @@ type Tab = "deposits" | "withdrawals" | "additions";
 type Tone = "ok" | "wait" | "bad";
 interface Row { key: string; title: string; date: string; ts: number; amount: number; sign: 1 | -1; status: string; tone: Tone; icon: "in" | "out" | "gift" }
 
-function formatDate(s: string) {
-  const d = new Date(s);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  let h = d.getHours(); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
-  return `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${d.getFullYear()}, ${pad(h)}:${pad(d.getMinutes())} ${ap}`;
+function formatDate(s: string, timeZone: string) {
+  try {
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      month: "2-digit",
+      day: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    }).format(new Date(s));
+  } catch {
+    const d = new Date(s);
+    const pad = (n: number) => String(n).padStart(2, "0");
+    let h = d.getHours(); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+    return `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${d.getFullYear()}, ${pad(h)}:${pad(d.getMinutes())} ${ap}`;
+  }
 }
 
 function depositStatus(s: string): [string, Tone] {
