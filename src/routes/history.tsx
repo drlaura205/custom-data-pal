@@ -24,11 +24,23 @@ type Tab = "deposits" | "withdrawals" | "additions";
 type Tone = "ok" | "wait" | "bad";
 interface Row { key: string; title: string; date: string; ts: number; amount: number; sign: 1 | -1; status: string; tone: Tone; icon: "in" | "out" | "gift" }
 
-function formatDate(s: string) {
-  const d = new Date(s);
-  const pad = (n: number) => String(n).padStart(2, "0");
-  let h = d.getHours(); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
-  return `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${d.getFullYear()}, ${pad(h)}:${pad(d.getMinutes())} ${ap}`;
+function formatDate(s: string, timeZone: string) {
+  try {
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      month: "2-digit",
+      day: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    }).format(new Date(s));
+  } catch {
+    const d = new Date(s);
+    const pad = (n: number) => String(n).padStart(2, "0");
+    let h = d.getHours(); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+    return `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${d.getFullYear()}, ${pad(h)}:${pad(d.getMinutes())} ${ap}`;
+  }
 }
 
 function depositStatus(s: string): [string, Tone] {
@@ -51,12 +63,17 @@ function History() {
   const [withdrawals, setWithdrawals] = useState<Row[]>([]);
   const [additions, setAdditions] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
+  const [timeZone, setTimeZone] = useState("UTC");
 
   useEffect(() => {
     if (!user) return;
     let cancelled = false;
     (async () => {
       setLoading(true);
+      const { timezoneForDialCode } = await import("@/lib/timezone");
+      const { data: authData } = await supabase.auth.getUser();
+      const tz = timezoneForDialCode(authData?.user?.user_metadata?.dial_code);
+      if (!cancelled) setTimeZone(tz);
       const { autoRefundExpired } = await import("@/lib/autoRefundExpired");
       await autoRefundExpired(user.id);
       const sb = supabase as any;
@@ -71,15 +88,15 @@ function History() {
       setDeposits((d.data || []).map((x: any) => {
         const [status, tone] = depositStatus(x.status);
         const amt = Number(x.amount) > 0 ? Number(x.amount) : tierPrice;
-        return { key: x.id, title: "Deposit", date: formatDate(x.created_at), ts: +new Date(x.created_at), amount: amt, sign: 1, status, tone, icon: "in" } as Row;
+        return { key: x.id, title: "Deposit", date: formatDate(x.created_at, tz), ts: +new Date(x.created_at), amount: amt, sign: 1, status, tone, icon: "in" } as Row;
       }));
       setWithdrawals((w.data || []).map((x: any) => {
         const [status, tone] = withdrawStatus(x.status);
-        return { key: x.id, title: "Withdraw", date: formatDate(x.created_at), ts: +new Date(x.created_at), amount: Number(x.amount), sign: -1, status, tone, icon: "out" } as Row;
+        return { key: x.id, title: "Withdraw", date: formatDate(x.created_at, tz), ts: +new Date(x.created_at), amount: Number(x.amount), sign: -1, status, tone, icon: "out" } as Row;
       }));
       const adds: Row[] = [
-        ...(r.data || []).map((x: any) => ({ key: "r" + x.id, title: "Referral bonus", date: formatDate(x.created_at), ts: +new Date(x.created_at), amount: Number(x.amount), sign: 1, status: "Credited", tone: "ok", icon: "gift" } as Row)),
-        ...(b.data || []).map((x: any) => ({ key: "b" + x.id, title: x.kind === "salary" ? "Salary" : "Bonus", date: formatDate(x.created_at), ts: +new Date(x.created_at), amount: Number(x.amount), sign: 1, status: "Credited", tone: "ok", icon: "gift" } as Row)),
+        ...(r.data || []).map((x: any) => ({ key: "r" + x.id, title: "Referral bonus", date: formatDate(x.created_at, tz), ts: +new Date(x.created_at), amount: Number(x.amount), sign: 1, status: "Credited", tone: "ok", icon: "gift" } as Row)),
+        ...(b.data || []).map((x: any) => ({ key: "b" + x.id, title: x.kind === "salary" ? "Salary" : "Bonus", date: formatDate(x.created_at, tz), ts: +new Date(x.created_at), amount: Number(x.amount), sign: 1, status: "Credited", tone: "ok", icon: "gift" } as Row)),
       ].sort((a, c) => c.ts - a.ts);
       setAdditions(adds);
       setLoading(false);
