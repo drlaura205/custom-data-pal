@@ -63,12 +63,17 @@ function History() {
   const [withdrawals, setWithdrawals] = useState<Row[]>([]);
   const [additions, setAdditions] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
+  const [timeZone, setTimeZone] = useState("UTC");
 
   useEffect(() => {
     if (!user) return;
     let cancelled = false;
     (async () => {
       setLoading(true);
+      const { timezoneForDialCode } = await import("@/lib/timezone");
+      const { data: authData } = await supabase.auth.getUser();
+      const tz = timezoneForDialCode(authData?.user?.user_metadata?.dial_code);
+      if (!cancelled) setTimeZone(tz);
       const { autoRefundExpired } = await import("@/lib/autoRefundExpired");
       await autoRefundExpired(user.id);
       const sb = supabase as any;
