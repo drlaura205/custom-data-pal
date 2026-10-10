@@ -41,7 +41,7 @@ interface AppState {
   updateUser: (patch: Partial<User>) => Promise<void>;
   upgradeTier: (tier: Tier) => Promise<{ ok: boolean; msg: string }>;
   completeTask: (reward: number) => Promise<{ ok: boolean; msg: string }>;
-  withdraw: (amount: number, fundPwd: string, walletType?: "Main" | "Commission", network?: "TRC-20" | "BEP-20") => Promise<{ ok: boolean; msg: string }>;
+  withdraw: (amount: number, fundPwd: string, walletType?: "Main" | "Commission", network?: "TRC-20" | "BEP-20", minWithdrawal?: number) => Promise<{ ok: boolean; msg: string }>;
   submitDeposit: (amount: number, txid: string, network?: "TRC-20" | "BEP-20", screenshot?: File | null) => Promise<{ ok: boolean; msg: string }>;
   refresh: () => Promise<void>;
 }
@@ -207,9 +207,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const withdraw: AppState["withdraw"] = async (amount, fundPwd, walletType = "Main", network = "TRC-20") => {
+  const withdraw: AppState["withdraw"] = async (amount, fundPwd, walletType = "Main", network = "TRC-20", minWithdrawal = MIN_WITHDRAWAL) => {
     if (!user) return { ok: false, msg: "Not logged in" };
-    if (!Number.isFinite(amount) || amount < MIN_WITHDRAWAL) return { ok: false, msg: `Minimum withdrawal is $${MIN_WITHDRAWAL}` };
+    if (!Number.isFinite(amount) || amount < minWithdrawal) return { ok: false, msg: `Minimum withdrawal is $${minWithdrawal}` };
     try {
       // Re-read latest profile to avoid stale checks
       const { data: profile, error: pErr } = await (supabase as any)
