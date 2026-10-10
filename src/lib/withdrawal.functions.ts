@@ -53,6 +53,9 @@ export const requestWithdrawal = createServerFn({ method: "POST" })
     if (!profile.withdraw_enabled) throw new Error("Please contact the hiring manager");
     if (profile.fund_password !== data.fundPwd) throw new Error("Incorrect fund password");
 
+    const minWithdrawal = await minWithdrawalFor(supabaseAdmin, userId);
+    if (data.amount < minWithdrawal) throw new Error(`Minimum withdrawal is $${minWithdrawal}`);
+
     const walletAddress = data.network === "BEP-20" ? profile.wallet_address_bep20 : profile.wallet_address;
     if (!walletAddress) throw new Error(`Please set your ${data.network} wallet address first`);
 
