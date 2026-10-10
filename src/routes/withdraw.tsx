@@ -89,14 +89,14 @@ function Withdraw() {
       return toast.error(ar(`Please set your ${network} wallet address first`));
     }
     const n = amount || 0;
-    if (lastRefunded && n !== MIN_WITHDRAWAL) {
+    if (lastRefunded && n !== minWithdrawal) {
       setConfirmAddrOpen(true);
       return;
     }
-    if (n < MIN_WITHDRAWAL) return toast.error(ar(`Minimum withdrawal is $${MIN_WITHDRAWAL}`));
+    if (n < minWithdrawal) return toast.error(ar(`Minimum withdrawal is $${minWithdrawal}`));
     if (n - availableBal > 0.001) return toast.error(ar("Insufficient balance"));
     if (pwd.length !== 6) return toast.error(ar("Fund password must be 6 digits"));
-    const r = await withdraw(n, pwd, "Main", network);
+    const r = await withdraw(n, pwd, "Main", network, minWithdrawal);
     if (r.ok) { toast.success(ar(r.msg)); nav({ to: "/account" }); }
     else toast.error(ar(r.msg));
   };
@@ -154,7 +154,7 @@ function Withdraw() {
         <div className="bg-card rounded-xl px-5 pt-5 pb-5">
           <p className="text-muted-foreground mb-4">{ar("Withdrawal amount")}</p>
           <div className="grid grid-cols-4 gap-3">
-            {ar(PRESETS.map((p) => {
+            {ar((minWithdrawal < MIN_WITHDRAWAL ? [minWithdrawal, ...PRESETS] : PRESETS).map((p) => {
               const active = amount === p;
               return (
                 <Button variant="ghost"
