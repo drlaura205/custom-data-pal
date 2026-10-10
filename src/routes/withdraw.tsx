@@ -9,6 +9,7 @@ import { useApp } from "@/context/AppContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { MIN_WITHDRAWAL, WITHDRAWAL_PRESETS, isWithdrawWindowOpen } from "@/lib/withdrawWindow";
+import { getMinWithdrawal } from "@/lib/withdrawal.functions";
 import { autoRefundExpired } from "@/lib/autoRefundExpired";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 
@@ -37,11 +38,16 @@ function Withdraw() {
   const [contactOpen, setContactOpen] = useState(false);
   const [lastRefunded, setLastRefunded] = useState(false);
   const [confirmAddrOpen, setConfirmAddrOpen] = useState(false);
+  const [minWithdrawal, setMinWithdrawal] = useState(MIN_WITHDRAWAL);
 
   useEffect(() => {
     if (!user) return;
     let cancelled = false;
     (async () => {
+      try {
+        const r = await getMinWithdrawal();
+        if (!cancelled && r?.min) setMinWithdrawal(r.min);
+      } catch {}
       await autoRefundExpired(user.id);
       const { data: last } = await (supabase as any)
         .from("withdrawals")
