@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { MIN_WITHDRAWAL, minWithdrawalFor } from "@/lib/withdrawWindow";
+import { MIN_WITHDRAWAL, EARLY_MIN_WITHDRAWAL, minWithdrawalFor } from "@/lib/withdrawWindow";
 
 // Minimum withdrawal for a user: $2 for interns among the first 4 registrations
 // through an invite link; anyone who has upgraded to a machine (C1–C8) always
