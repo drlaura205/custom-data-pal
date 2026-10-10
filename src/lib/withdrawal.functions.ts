@@ -37,15 +37,18 @@ export const requestWithdrawal = createServerFn({ method: "POST" })
     const available = data.walletType === "Commission" ? commission : mainBalance;
     if (data.amount - available > 0.001) throw new Error(`Insufficient ${data.walletType} Wallet balance`);
 
-    const { count, error: pendingError } = await supabaseAdmin
+    const startOfDay = new Date();
+    startOfDay.setHours(0, 0, 0, 0);
+    const { count: todayCount, error: countError } = await supabaseAdmin
       .from("withdrawals")
       .select("id", { count: "exact", head: true })
       .eq("user_id", userId)
-      .in("status", ["Pending", "pending", "Processing", "processing"]);
+      .gte("created_at", startOfDay.toISOString())
+      .not("status", "in", "(Rejected,rejected,Failed,failed,Cancelled,cancelled)");
 
-    if (pendingError) throw new Error(pendingError.message);
-    if ((count || 0) > 0) {
-      throw new Error("You already have a pending withdrawal. Wait until it's processed before requesting another.");
+    if (countError) throw new Error(countError.message);
+    if ((todayCount || 0) >= 2) {
+      throw new Error("Withdrawal failed. Please try again later.");
     }
 
     const { data: settings } = await supabaseAdmin
