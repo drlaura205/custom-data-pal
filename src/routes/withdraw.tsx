@@ -35,7 +35,6 @@ function Withdraw() {
   const [network, setNetwork] = useState<"TRC-20" | "BEP-20">("TRC-20");
   const [networkPickerOpen, setNetworkPickerOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-  const [hasPending, setHasPending] = useState(false);
   const [lastRefunded, setLastRefunded] = useState(false);
   const [confirmAddrOpen, setConfirmAddrOpen] = useState(false);
 
@@ -44,13 +43,6 @@ function Withdraw() {
     let cancelled = false;
     (async () => {
       await autoRefundExpired(user.id);
-      const { count } = await (supabase as any)
-        .from("withdrawals")
-        .select("id", { count: "exact", head: true })
-        .eq("user_id", user.id)
-        .in("status", ["Pending", "pending", "Processing", "processing"]);
-      if (!cancelled) setHasPending((count || 0) > 0);
-
       const { data: last } = await (supabase as any)
         .from("withdrawals")
         .select("status")
@@ -87,9 +79,6 @@ function Withdraw() {
     if (!isWithdrawWindowOpen()) {
       return toast.error(ar("Withdrawals are open every day, 09:00–20:00 UK time."));
     }
-    if (hasPending) {
-      return toast.error(ar("You already have a pending withdrawal. Wait until it's processed before requesting another."));
-    }
     if (!wallet) {
       return toast.error(ar(`Please set your ${network} wallet address first`));
     }
@@ -124,10 +113,6 @@ function Withdraw() {
           <div className="py-3 text-base text-foreground">{ar("Total balance:")}{ar(availableBal.toFixed(2))}
           </div>
         </div>
-
-        {ar(hasPending && (
-          <div className="bg-secondary border border-primary text-primary rounded-xl px-4 py-3 text-sm">{ar("You have a pending withdrawal in progress. New withdrawals on either network are blocked until it's processed.")}</div>
-        ))}
 
         {/* Network + Method */}
         <div className="bg-card rounded-xl px-5 py-2">
@@ -274,7 +259,6 @@ function Withdraw() {
                 </Button>
               );
             }))}
-            <p className="text-[11px] text-muted-foreground text-center pt-1">{ar("Pending withdrawals on either network block new requests.")}</p>
           </div>
         </DialogContent>
       </Dialog>
