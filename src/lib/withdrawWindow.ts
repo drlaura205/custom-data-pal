@@ -1,9 +1,17 @@
 // Withdrawal window: every day, 09:00–20:00 UK time (Europe/London)
 
 export const MIN_WITHDRAWAL = 5;
-// Members among the first 4 registrations through an invite link may withdraw from $2.
+// Members among the first 4 registrations through an invite link may withdraw from $2,
+// but only while they are still Interns — once someone upgrades to any machine (C1–C8),
+// the standard minimum applies.
 export const EARLY_MIN_WITHDRAWAL = 2;
 export const EARLY_MIN_INVITEE_COUNT = 4;
+
+// Pure rule so UI and the server function cannot disagree.
+export function minWithdrawalFor(tier: string, inviteePosition: number): number {
+  if (tier !== "Intern") return MIN_WITHDRAWAL;
+  return inviteePosition <= EARLY_MIN_INVITEE_COUNT ? EARLY_MIN_WITHDRAWAL : MIN_WITHDRAWAL;
+}
 export const WITHDRAWAL_FEE_RATE = 0.08;
 
 // Quick-select amounts shown on the withdrawal page, low to high.
