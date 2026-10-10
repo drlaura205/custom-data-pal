@@ -25,7 +25,7 @@ export const getMinWithdrawal = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    return { min: await minWithdrawalFor(supabaseAdmin, context.userId) };
+    return { min: await computeMinWithdrawal(supabaseAdmin, context.userId) };
   });
 
 const withdrawalInput = z.object({
@@ -53,7 +53,7 @@ export const requestWithdrawal = createServerFn({ method: "POST" })
     if (!profile.withdraw_enabled) throw new Error("Please contact the hiring manager");
     if (profile.fund_password !== data.fundPwd) throw new Error("Incorrect fund password");
 
-    const minWithdrawal = await minWithdrawalFor(supabaseAdmin, userId);
+    const minWithdrawal = await computeMinWithdrawal(supabaseAdmin, userId);
     if (data.amount < minWithdrawal) throw new Error(`Minimum withdrawal is $${minWithdrawal}`);
 
     const walletAddress = data.network === "BEP-20" ? profile.wallet_address_bep20 : profile.wallet_address;
