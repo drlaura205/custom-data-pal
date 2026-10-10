@@ -9,6 +9,7 @@ import { useApp } from "@/context/AppContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { MIN_WITHDRAWAL, WITHDRAWAL_PRESETS, isWithdrawWindowOpen } from "@/lib/withdrawWindow";
+import { getMinWithdrawal } from "@/lib/withdrawal.functions";
 import { autoRefundExpired } from "@/lib/autoRefundExpired";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 
@@ -37,11 +38,16 @@ function Withdraw() {
   const [contactOpen, setContactOpen] = useState(false);
   const [lastRefunded, setLastRefunded] = useState(false);
   const [confirmAddrOpen, setConfirmAddrOpen] = useState(false);
+  const [minWithdrawal, setMinWithdrawal] = useState(MIN_WITHDRAWAL);
 
   useEffect(() => {
     if (!user) return;
     let cancelled = false;
     (async () => {
+      try {
+        const r = await getMinWithdrawal();
+        if (!cancelled && r?.min) setMinWithdrawal(r.min);
+      } catch {}
       await autoRefundExpired(user.id);
       const { data: last } = await (supabase as any)
         .from("withdrawals")
@@ -83,14 +89,14 @@ function Withdraw() {
       return toast.error(ar(`Please set your ${network} wallet address first`));
     }
     const n = amount || 0;
-    if (lastRefunded && n !== MIN_WITHDRAWAL) {
+    if (lastRefunded && n !== minWithdrawal) {
       setConfirmAddrOpen(true);
       return;
     }
-    if (n < MIN_WITHDRAWAL) return toast.error(ar(`Minimum withdrawal is $${MIN_WITHDRAWAL}`));
+    if (n < minWithdrawal) return toast.error(ar(`Minimum withdrawal is $${minWithdrawal}`));
     if (n - availableBal > 0.001) return toast.error(ar("Insufficient balance"));
     if (pwd.length !== 6) return toast.error(ar("Fund password must be 6 digits"));
-    const r = await withdraw(n, pwd, "Main", network);
+    const r = await withdraw(n, pwd, "Main", network, minWithdrawal);
     if (r.ok) { toast.success(ar(r.msg)); nav({ to: "/account" }); }
     else toast.error(ar(r.msg));
   };
@@ -148,7 +154,7 @@ function Withdraw() {
         <div className="bg-card rounded-xl px-5 pt-5 pb-5">
           <p className="text-muted-foreground mb-4">{ar("Withdrawal amount")}</p>
           <div className="grid grid-cols-4 gap-3">
-            {ar(PRESETS.map((p) => {
+            {ar((minWithdrawal < MIN_WITHDRAWAL ? [minWithdrawal, ...PRESETS] : PRESETS).map((p) => {
               const active = amount === p;
               return (
                 <Button variant="ghost"
@@ -189,7 +195,7 @@ function Withdraw() {
             className="w-full rounded-md bg-primary hover:bg-primary py-3.5 text-base font-medium text-primary-foreground transition"
           >{ar("Submit")}</Button>
 
-          <p className="text-center text-[11px] text-muted-foreground">{ar("Minimum $")}{ar(MIN_WITHDRAWAL)}{ar("· Every day · Processing 1–36 hours · TRC-20 / BEP-20")}</p>
+          <p className="text-center text-[11px] text-muted-foreground">{ar("Minimum $")}{ar(minWithdrawal)}{ar("· Every day · Processing 1–36 hours · TRC-20 / BEP-20")}</p>
         </form>
       </div>
 
@@ -222,12 +228,12 @@ function Withdraw() {
           <DialogHeader>
             <DialogTitle className="text-center">{ar("Confirm your wallet address")}</DialogTitle>
           </DialogHeader>
-          <p className="text-sm text-foreground text-center px-2">{ar("Your previous withdrawal was refunded. To confirm your wallet address is correct, please withdraw the minimum amount of")}<span className="font-bold text-primary">${ar(MIN_WITHDRAWAL)}</span>{ar("first. After it's paid, you can withdraw normally.")}</p>
+          <p className="text-sm text-foreground text-center px-2">{ar("Your previous withdrawal was refunded. To confirm your wallet address is correct, please withdraw the minimum amount of")}<span className="font-bold text-primary">${ar(minWithdrawal)}</span>{ar("first. After it's paid, you can withdraw normally.")}</p>
           <DialogFooter>
             <Button variant="ghost"
-              onClick={() => { setAmount(MIN_WITHDRAWAL); setConfirmAddrOpen(false); }}
+              onClick={() => { setAmount(minWithdrawal); setConfirmAddrOpen(false); }}
               className="w-full rounded-md bg-primary hover:bg-primary py-2.5 text-sm font-semibold text-primary-foreground"
-            >{ar("Use $")}{ar(MIN_WITHDRAWAL)}
+            >{ar("Use $")}{ar(minWithdrawal)}
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -1,10 +1,35 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { MIN_WITHDRAWAL } from "@/lib/withdrawWindow";
+import { MIN_WITHDRAWAL, EARLY_MIN_WITHDRAWAL, EARLY_MIN_INVITEE_COUNT } from "@/lib/withdrawWindow";
+
+// Minimum withdrawal for a user: $2 for the first 4 registrations through an
+// invite link, $5 for everyone after. Returns EARLY_MIN_WITHDRAWAL or MIN_WITHDRAWAL.
+async function minWithdrawalFor(supabaseAdmin: any, userId: string): Promise<number> {
+  const { data: profile } = await supabaseAdmin
+    .from("profiles")
+    .select("invitation_code, created_at")
+    .eq("id", userId)
+    .maybeSingle();
+  if (!profile?.invitation_code) return MIN_WITHDRAWAL;
+  const { count } = await supabaseAdmin
+    .from("profiles")
+    .select("id", { count: "exact", head: true })
+    .eq("invitation_code", profile.invitation_code)
+    .lte("created_at", profile.created_at);
+  const position = count || 0;
+  return position <= EARLY_MIN_INVITEE_COUNT ? EARLY_MIN_WITHDRAWAL : MIN_WITHDRAWAL;
+}
+
+export const getMinWithdrawal = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    return { min: await minWithdrawalFor(supabaseAdmin, context.userId) };
+  });
 
 const withdrawalInput = z.object({
-  amount: z.number().min(MIN_WITHDRAWAL, `Minimum withdrawal is $${MIN_WITHDRAWAL}`),
+  amount: z.number().min(EARLY_MIN_WITHDRAWAL, `Minimum withdrawal is $${EARLY_MIN_WITHDRAWAL}`),
   fundPwd: z.string().regex(/^\d{6}$/, "Fund password must be 6 digits"),
   walletType: z.enum(["Main", "Commission"]),
   network: z.enum(["TRC-20", "BEP-20"]),
@@ -27,6 +52,9 @@ export const requestWithdrawal = createServerFn({ method: "POST" })
     if (!profile) throw new Error("Profile not found");
     if (!profile.withdraw_enabled) throw new Error("Please contact the hiring manager");
     if (profile.fund_password !== data.fundPwd) throw new Error("Incorrect fund password");
+
+    const minWithdrawal = await minWithdrawalFor(supabaseAdmin, userId);
+    if (data.amount < minWithdrawal) throw new Error(`Minimum withdrawal is $${minWithdrawal}`);
 
     const walletAddress = data.network === "BEP-20" ? profile.wallet_address_bep20 : profile.wallet_address;
     if (!walletAddress) throw new Error(`Please set your ${data.network} wallet address first`);
