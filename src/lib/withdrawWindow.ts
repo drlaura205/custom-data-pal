@@ -1,6 +1,9 @@
 // Withdrawal window: every day, 09:00–20:00 UK time (Europe/London)
 
 export const MIN_WITHDRAWAL = 5;
+// Members among the first 4 registrations through an invite link may withdraw from $2.
+export const EARLY_MIN_WITHDRAWAL = 2;
+export const EARLY_MIN_INVITEE_COUNT = 4;
 export const WITHDRAWAL_FEE_RATE = 0.08;
 
 // Quick-select amounts shown on the withdrawal page, low to high.
