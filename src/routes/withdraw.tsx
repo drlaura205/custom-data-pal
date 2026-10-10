@@ -195,7 +195,7 @@ function Withdraw() {
             className="w-full rounded-md bg-primary hover:bg-primary py-3.5 text-base font-medium text-primary-foreground transition"
           >{ar("Submit")}</Button>
 
-          <p className="text-center text-[11px] text-muted-foreground">{ar("Minimum $")}{ar(MIN_WITHDRAWAL)}{ar("· Every day · Processing 1–36 hours · TRC-20 / BEP-20")}</p>
+          <p className="text-center text-[11px] text-muted-foreground">{ar("Minimum $")}{ar(minWithdrawal)}{ar("· Every day · Processing 1–36 hours · TRC-20 / BEP-20")}</p>
         </form>
       </div>
 
@@ -228,12 +228,12 @@ function Withdraw() {
           <DialogHeader>
             <DialogTitle className="text-center">{ar("Confirm your wallet address")}</DialogTitle>
           </DialogHeader>
-          <p className="text-sm text-foreground text-center px-2">{ar("Your previous withdrawal was refunded. To confirm your wallet address is correct, please withdraw the minimum amount of")}<span className="font-bold text-primary">${ar(MIN_WITHDRAWAL)}</span>{ar("first. After it's paid, you can withdraw normally.")}</p>
+          <p className="text-sm text-foreground text-center px-2">{ar("Your previous withdrawal was refunded. To confirm your wallet address is correct, please withdraw the minimum amount of")}<span className="font-bold text-primary">${ar(minWithdrawal)}</span>{ar("first. After it's paid, you can withdraw normally.")}</p>
           <DialogFooter>
             <Button variant="ghost"
-              onClick={() => { setAmount(MIN_WITHDRAWAL); setConfirmAddrOpen(false); }}
+              onClick={() => { setAmount(minWithdrawal); setConfirmAddrOpen(false); }}
               className="w-full rounded-md bg-primary hover:bg-primary py-2.5 text-sm font-semibold text-primary-foreground"
-            >{ar("Use $")}{ar(MIN_WITHDRAWAL)}
+            >{ar("Use $")}{ar(minWithdrawal)}
             </Button>
           </DialogFooter>
         </DialogContent>
