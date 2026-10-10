@@ -88,15 +88,15 @@ function History() {
       setDeposits((d.data || []).map((x: any) => {
         const [status, tone] = depositStatus(x.status);
         const amt = Number(x.amount) > 0 ? Number(x.amount) : tierPrice;
-        return { key: x.id, title: "Deposit", date: formatDate(x.created_at), ts: +new Date(x.created_at), amount: amt, sign: 1, status, tone, icon: "in" } as Row;
+        return { key: x.id, title: "Deposit", date: formatDate(x.created_at, tz), ts: +new Date(x.created_at), amount: amt, sign: 1, status, tone, icon: "in" } as Row;
       }));
       setWithdrawals((w.data || []).map((x: any) => {
         const [status, tone] = withdrawStatus(x.status);
-        return { key: x.id, title: "Withdraw", date: formatDate(x.created_at), ts: +new Date(x.created_at), amount: Number(x.amount), sign: -1, status, tone, icon: "out" } as Row;
+        return { key: x.id, title: "Withdraw", date: formatDate(x.created_at, tz), ts: +new Date(x.created_at), amount: Number(x.amount), sign: -1, status, tone, icon: "out" } as Row;
       }));
       const adds: Row[] = [
-        ...(r.data || []).map((x: any) => ({ key: "r" + x.id, title: "Referral bonus", date: formatDate(x.created_at), ts: +new Date(x.created_at), amount: Number(x.amount), sign: 1, status: "Credited", tone: "ok", icon: "gift" } as Row)),
-        ...(b.data || []).map((x: any) => ({ key: "b" + x.id, title: x.kind === "salary" ? "Salary" : "Bonus", date: formatDate(x.created_at), ts: +new Date(x.created_at), amount: Number(x.amount), sign: 1, status: "Credited", tone: "ok", icon: "gift" } as Row)),
+        ...(r.data || []).map((x: any) => ({ key: "r" + x.id, title: "Referral bonus", date: formatDate(x.created_at, tz), ts: +new Date(x.created_at), amount: Number(x.amount), sign: 1, status: "Credited", tone: "ok", icon: "gift" } as Row)),
+        ...(b.data || []).map((x: any) => ({ key: "b" + x.id, title: x.kind === "salary" ? "Salary" : "Bonus", date: formatDate(x.created_at, tz), ts: +new Date(x.created_at), amount: Number(x.amount), sign: 1, status: "Credited", tone: "ok", icon: "gift" } as Row)),
       ].sort((a, c) => c.ts - a.ts);
       setAdditions(adds);
       setLoading(false);
