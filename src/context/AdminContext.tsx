@@ -56,6 +56,7 @@ export interface SystemSettings {
 
 interface AdminState {
   isAdmin: boolean;
+  checked: boolean;
   loading: boolean;
   login: (u: string, p: string) => Promise<boolean>;
   logout: () => Promise<void>;
@@ -97,6 +98,7 @@ const defaultSettings: SystemSettings = {
 
 export function AdminProvider({ children }: { children: ReactNode }) {
   const [isAdmin, setIsAdmin] = useState(false);
+  const [checked, setChecked] = useState(false);
   const [loading, setLoading] = useState(false);
   const [deposits, setDeposits] = useState<DepositReq[]>([]);
   const [withdrawals, setWithdrawals] = useState<WithdrawReq[]>([]);
@@ -239,12 +241,16 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     });
 
     (async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session?.user) {
-        const ok = await checkAdminRole(session.user.id);
-        if (!mounted) return;
-        setIsAdmin(ok);
-        if (ok) refresh();
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session?.user) {
+          const ok = await checkAdminRole(session.user.id);
+          if (!mounted) return;
+          setIsAdmin(ok);
+          if (ok) refresh();
+        }
+      } finally {
+        if (mounted) setChecked(true);
       }
     })();
 
@@ -339,7 +345,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider
       value={{
-        isAdmin, loading, login, logout,
+        isAdmin, checked, loading, login, logout,
         deposits, withdrawals, users, settings,
         approveDeposit, rejectDeposit, payWithdrawal, rejectWithdrawal,
         adjustBalance, adjustCommission, setUserTier, toggleSuspend, toggleWithdraw, updateSettings, refresh,

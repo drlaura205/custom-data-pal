@@ -1,7 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
-import { supabaseAdmin } from '@/integrations/supabase/client.server';
+
 
 export const adminResetUserPassword = createServerFn({ method: 'POST' })
   .middleware([requireSupabaseAuth])
@@ -23,6 +23,7 @@ export const adminResetUserPassword = createServerFn({ method: 'POST' })
       throw new Error('Not authorized');
     }
 
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
     const { error } = await supabaseAdmin.auth.admin.updateUserById(data.userId, {
       password: data.newPassword,
     });

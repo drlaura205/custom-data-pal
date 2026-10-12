@@ -14,6 +14,7 @@ export const Route = createFileRoute("/kasongo1/")({
   component: AdminIndex });
 
 function AdminIndex() {
-  const { isAdmin } = useAdmin();
+  const { isAdmin, checked } = useAdmin();
+  if (!checked) return null;
   return <Navigate to={isAdmin ? "/kasongo1/dashboard" : "/kasongo1/login"} />;
 }
