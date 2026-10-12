@@ -1,5 +1,8 @@
 // Presentation-only translations: never translate stored values, account identifiers or RPC inputs.
 const dictionary: Record<string, string> = {
+  "Switch to dark mode": "التبديل إلى الوضع الداكن",
+  "Switch to light mode": "التبديل إلى الوضع الفاتح",
+  "Password required": "كلمة المرور مطلوبة",
   "Valnix certificate 1": "شهادة فالنيكس 1",
   "Valnix certificate 2": "شهادة فالنيكس 2",
   "Home": "الرئيسية",

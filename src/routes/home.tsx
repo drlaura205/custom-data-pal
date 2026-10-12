@@ -10,6 +10,8 @@ import logo from "@/assets/valnix-logo-3d-ribbon.png";
 import { useLang } from "@/context/LanguageContext";
 import { LanguageMenu } from "@/components/LanguageMenu";
 import { Button } from "@/components/ui/button";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "@/context/ThemeContext";
 
 export const Route = createFileRoute("/home")({
   head: () => ({ meta: [
@@ -31,6 +33,7 @@ export const Route = createFileRoute("/home")({
 function Home() {
   const { user } = useApp();
   const { t } = useLang();
+  const { theme, toggleTheme } = useTheme();
   if (!user) return null;
   const tier = TIERS.find((item) => item.name === user.tier);
   const today = new Date().toISOString().slice(0, 10);
@@ -48,7 +51,9 @@ function Home() {
         <div className="flex shrink-0 items-center gap-0.5">
           <LanguageMenu variant="icon" className="home-language" />
           <Button asChild variant="ghost" size="icon" title={ar("Online service")}><a href="https://t.me/camilavalnix" target="_blank" rel="noopener noreferrer" aria-label={ar("Online service")}><Headphones /></a></Button>
-          <Button asChild variant="ghost" size="icon" title={ar("Announcements")}><a href="#/home" onClick={(event) => { event.preventDefault(); document.getElementById("home-announcements")?.scrollIntoView({ behavior: "smooth" }); }} aria-label={ar("Announcements")}><Bell /></a></Button>
+          <Button variant="ghost" size="icon" onClick={toggleTheme} title={ar(theme === "light" ? "Switch to dark mode" : "Switch to light mode")} aria-label={ar(theme === "light" ? "Switch to dark mode" : "Switch to light mode")}>
+            {theme === "light" ? <Moon /> : <Sun />}
+          </Button>
         </div>
       </header>
 

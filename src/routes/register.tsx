@@ -80,7 +80,7 @@ function Register() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim()) || email.trim().length > 255) return toast.error(ar("Enter a valid email address"));
     if (!/^\d{6}$/.test(emailCode)) return toast.error(ar("Enter the 6-digit email code"));
     if (!phone) return toast.error(ar("Phone number required"));
-    if (password.length < 6) return toast.error(ar("Password must be 6+ characters"));
+    if (!password) return toast.error(ar("Password required"));
     if (password !== confirm) return toast.error(ar("Passwords do not match"));
     if (verify !== captcha) return toast.error(ar("Verification code is incorrect"));
     if (!code) return toast.error(ar("Invitation code required"));
