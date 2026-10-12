@@ -43,6 +43,7 @@
   --radius: 0.5rem;
   --background: #FFFFFF;
   --backdrop-deep: #290D24;
+  --on-backdrop: #FFFFFF;
   --foreground: #290D24;
   --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
@@ -78,15 +79,22 @@
 }
 
 .dark {
-  --background: #FFFFFF;
-  --foreground: #290D24;
-  --card: #FFFFFF;
+  color-scheme: dark;
+  --background: #190F18;
+  --foreground: #F8EDF4;
+  --card: #281C26;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: var(--foreground);
-  --primary-foreground: var(--card);
-  --muted-foreground: color-mix(in oklab, var(--foreground) 74%, var(--card));
+  --primary: #E777B1;
+  --primary-foreground: #290D24;
+  --accent-foreground: var(--primary-foreground);
+  --destructive-foreground: var(--on-backdrop);
+  --secondary: #392B36;
+  --muted: var(--secondary);
+  --muted-foreground: #CAB5C4;
+  --border: #54404F;
+  --input: var(--border);
 }
 
 @layer base {
@@ -129,21 +137,21 @@
 }
 
 /* Home composition is scoped; the brand tokens apply app-wide. */
-.employee-home { background: transparent; color: var(--card); }
+.employee-home { background: transparent; color: var(--on-backdrop); }
 .employee-page { background: var(--card); color: var(--card-foreground); min-height: calc(100vh - 6rem); }
-.home-header { color: var(--card); }
-.home-header .text-muted-foreground, .home-language > button { color: color-mix(in oklab, var(--card) 85%, var(--rose)); }
+.home-header { color: var(--on-backdrop); }
+.home-header .text-muted-foreground, .home-language > button { color: color-mix(in oklab, var(--on-backdrop) 85%, var(--rose)); }
 .home-announcements { color: var(--card-foreground); background: var(--card); }
 .home-members { background: var(--card); color: var(--card-foreground); margin-top: 24px; padding: 16px; border-radius: 8px; }
 .home-members > div { margin-top: 0; }
-.valnix-auth .page-open > .flex:first-child, .valnix-auth h1, .valnix-auth > a > span { color: var(--card); }
-.valnix-auth .page-open > .flex:first-child .text-foreground\/80 { color: var(--card); }
-.valnix-auth .page-open > .flex:first-child > .relative > button { color: var(--card); }
-.valnix-auth h1 + p { color: color-mix(in oklab, var(--card) 85%, var(--rose)); }
+.valnix-auth .page-open > .flex:first-child, .valnix-auth h1, .valnix-auth > a > span { color: var(--on-backdrop); }
+.valnix-auth .page-open > .flex:first-child .text-foreground\/80 { color: var(--on-backdrop); }
+.valnix-auth .page-open > .flex:first-child > .relative > button { color: var(--on-backdrop); }
+.valnix-auth h1 + p { color: color-mix(in oklab, var(--on-backdrop) 85%, var(--rose)); }
 .valnix-auth form { color: var(--card-foreground); }
-.valnix-auth form > button[type="button"]:not(.bg-card) { color: var(--card); }
-.valnix-auth form > p { color: var(--card); }
-.valnix-auth form > p a { color: var(--card); text-decoration: underline; }
+.valnix-auth form > button[type="button"]:not(.bg-card) { color: var(--on-backdrop); }
+.valnix-auth form > p { color: var(--on-backdrop); }
+.valnix-auth form > p a { color: var(--on-backdrop); text-decoration: underline; }
 .valnix-auth form > button[type="submit"] { border: 1px solid var(--rose); }
 .home-header { background: color-mix(in oklab, var(--backdrop-deep) 92%, transparent); backdrop-filter: blur(12px); }
 .home-header svg { width: 20px; height: 20px; }

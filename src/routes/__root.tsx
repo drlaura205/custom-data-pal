@@ -5,6 +5,7 @@ import { AppProvider } from "@/context/AppContext";
 import { AdminProvider } from "@/context/AdminContext";
 import { LanguageProvider, useLang } from "@/context/LanguageContext";
 import { AppBackdrop } from "@/components/AppBackdrop";
+import { ThemeProvider } from "@/context/ThemeContext";
 
 import appCss from "../styles.css?url";
 
@@ -77,6 +78,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   return (
     <LanguageProvider>
+      <ThemeProvider>
       <AppProvider>
         <AdminProvider>
           <AppBackdrop />
@@ -84,6 +86,7 @@ function RootComponent() {
           <Toaster position="top-center" richColors />
         </AdminProvider>
       </AppProvider>
+      </ThemeProvider>
     </LanguageProvider>
   );
 }
