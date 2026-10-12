@@ -65,11 +65,11 @@ export function AdminLayout({ children }: { children: ReactNode }) {
 }
 
 export function AdminGate({ children }: { children: ReactNode }) {
-  const { isAdmin } = useAdmin();
+  const { isAdmin, checked } = useAdmin();
   const nav = useNavigate();
   useEffect(() => {
-    if (!isAdmin) nav({ to: "/kasongo1/login" });
-  }, [isAdmin, nav]);
+    if (checked && !isAdmin) nav({ to: "/kasongo1/login" });
+  }, [isAdmin, checked, nav]);
   if (!isAdmin) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-secondary text-muted-foreground text-sm">{ar("Checking admin session…")}</div>
