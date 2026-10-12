@@ -2,7 +2,7 @@
 # Home appearance and registration passwords
 - [x] Replace Home notification control with a remembered app-wide light/dark switch.
 - [x] Remove extra registration password validation while preserving hosted account-security checks.
-- [ ] Verify appearance persistence and registration validation.
+- [x] Verified signed-in Home switching, reload persistence, dark wallet history, return to light, and password-entry test; hosted password safeguards remain unchanged.
 
 - [x] Change withdrawal processing and expiry from 72 to 36 hours; checked cutoff with an isolated test. Real external-account processing remains unverified.
 - [x] Create shorter English/Arabic profiles in company voice: origin, core values, tables, Friday salaries, certificates, daily withdrawal hours and 8% tax.
