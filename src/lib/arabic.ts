@@ -1,5 +1,6 @@
 // Presentation-only translations: never translate stored values, account identifiers or RPC inputs.
 const dictionary: Record<string, string> = {
+  "Could not load team reports.": "تعذر تحميل تقارير الفريق.",
   "Switch to dark mode": "التبديل إلى الوضع الداكن",
   "Switch to light mode": "التبديل إلى الوضع الفاتح",
   "Password required": "كلمة المرور مطلوبة",
@@ -730,7 +731,7 @@ export function ar(value: unknown): unknown {
   let result = value.replace(/\bC([1-8])\b/g, 'V$1');
   for (const phrase of phrases) {
     if (phrase.length < 3) continue;
-    result = result.replace(new RegExp('(?<![A-Za-z])' + phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z])', 'g'), () => dictionary[phrase]);
+    result = result.replace(new RegExp('(^|[^A-Za-z])(' + phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])', 'g'), (_match, prefix: string) => prefix + dictionary[phrase]);
   }
   return result;
 }

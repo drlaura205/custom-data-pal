@@ -1,4 +1,9 @@
 # Simplified company profiles and processing time
+# Page-opening error repair
+- [x] Reproduce populated Team reports crash and align report records with the connected return format.
+- [x] Add retry handling for report fetch failures and remove mobile-incompatible translation lookbehind.
+- [x] Verified numeric A/B/C grouping with two regression tests; signed-in populated-record rendering, related page navigation and retry recovery passed; build OK.
+
 # Home appearance and registration passwords
 - [x] Replace Home notification control with a remembered app-wide light/dark switch.
 - [x] Remove extra registration password validation while preserving hosted account-security checks.
