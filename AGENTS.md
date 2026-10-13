@@ -1,4 +1,5 @@
 # Architecture rules
+- Normalize typed team RPC records from numeric levels to A/B/C at the report boundary; preserve returned IDs and timestamps to prevent populated reports from crashing.
 - Manage app appearance in a shared provider using the root dark class and persisted preference; separate backdrop text from reading-surface tokens to keep both modes legible.
 - Derive registration country options from maintained telephone metadata and select by country ISO rather than calling code; shared calling codes must retain distinct country flags.
 

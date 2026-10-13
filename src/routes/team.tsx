@@ -1,12 +1,13 @@
 import { ar } from "@/lib/arabic";
 import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { MobileShell } from "@/components/MobileShell";
 import { AuthGate } from "@/components/AuthGate";
 import { useApp, TIERS } from "@/context/AppContext";
 import { supabase } from "@/integrations/supabase/client";
 import { Users, Filter } from "@/components/PhotoIcons";
+import { groupTeamMembers, type TeamRow, type TeamMember } from "@/lib/team-report";
 
 function effectiveDeposit(tier: string, deposits: number) {
   const d = Number(deposits) || 0;
@@ -33,17 +34,6 @@ export const Route = createFileRoute("/team")({
   ),
 });
 
-type Member = {
-  user_id: string;
-  phone: string;
-  tier: string;
-  level: "A" | "B" | "C";
-  joined_at: string;
-  deposits_total: number;
-  task_rewards_total: number;
-  commission_earned: number;
-};
-
 function maskPhone(p: string) {
   if (!p) return "";
   const clean = p.replace(/\D/g, "");
@@ -53,29 +43,34 @@ function maskPhone(p: string) {
 
 function Team() {
   const { user } = useApp();
-  const [members, setMembers] = useState<Member[]>([]);
+  const [members, setMembers] = useState<TeamRow[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [tab, setTab] = useState<"A" | "B" | "C">("A");
   const [activeOnly, setActiveOnly] = useState(false);
 
-  function isActive(m: Member) {
+  function isActive(m: TeamMember) {
     const deposit = effectiveDeposit(m.tier, m.deposits_total);
     return deposit > 0 || Number(m.task_rewards_total) > 0;
   }
 
-  useEffect(() => {
-    (async () => {
+  const loadMembers = useCallback(async () => {
+    setLoading(true);
+    setLoadError(false);
+    try {
       const { data, error } = await supabase.rpc("get_my_downline");
-      if (!error && data) setMembers(data as Member[]);
+      if (error) throw error;
+      setMembers(data ?? []);
+    } catch {
+      setLoadError(true);
+    } finally {
       setLoading(false);
-    })();
-  }, []);
+    }
+  }, [user?.id]);
 
-  const grouped = useMemo(() => {
-    const g: Record<"A" | "B" | "C", Member[]> = { A: [], B: [], C: [] };
-    members.forEach((m) => g[m.level].push(m));
-    return g;
-  }, [members]);
+  useEffect(() => { void loadMembers(); }, [loadMembers]);
+
+  const grouped = useMemo(() => groupTeamMembers(members), [members]);
 
   const totalTeamDeposits = useMemo(
     () => members.reduce((s, m) => s + effectiveDeposit(m.tier, m.deposits_total), 0),
@@ -150,7 +145,12 @@ function Team() {
           </Button>
         </div>
 
-        {ar(loading ? (
+        {loadError ? (
+          <div role="alert" className="flex items-center justify-between gap-3 border-t border-border py-4">
+            <p className="text-sm text-muted-foreground">{ar("Could not load team reports.")}</p>
+            <Button variant="outline" onClick={() => void loadMembers()}>{ar("Try again")}</Button>
+          </div>
+        ) : ar(loading ? (
           <p className="text-sm text-muted-foreground">{ar("Loading…")}</p>
         ) : (
           (() => {
@@ -171,13 +171,13 @@ function Team() {
               <div className="space-y-2">
                 {ar(visible.map((m) => (
               <div
-                key={m.user_id}
+                key={m.id}
                 className="rounded-xl bg-card p-3 shadow-card"
               >
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-sm font-bold">{ar(maskPhone(m.phone))}</p>
-                    <p className="text-[11px] text-muted-foreground">{ar("Joined")}{ar(new Date(m.joined_at).toLocaleDateString())}
+                    <p className="text-[11px] text-muted-foreground">{ar("Joined")}{ar(new Date(m.created_at).toLocaleDateString())}
                     </p>
                   </div>
                   <span className="rounded-full bg-primary-gradient px-3 py-1 text-xs font-bold text-primary-foreground">
