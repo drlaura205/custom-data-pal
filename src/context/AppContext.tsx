@@ -5,6 +5,7 @@ import type { Session } from "@supabase/supabase-js";
 
 import { TIERS, getDailyWorkLimit, getWorkReward, isInternTrialExpired, type Tier } from "@/lib/equipment";
 import { MIN_WITHDRAWAL } from "@/lib/withdrawWindow";
+import { requestWithdrawal } from "@/lib/withdrawal.functions";
 export { TIERS, DAILY_WORK_LIMIT } from "@/lib/equipment";
 export type { Tier, TierInfo } from "@/lib/equipment";
 
@@ -211,61 +212,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (!user) return { ok: false, msg: "Not logged in" };
     if (!Number.isFinite(amount) || amount < minWithdrawal) return { ok: false, msg: `Minimum withdrawal is $${minWithdrawal}` };
     try {
-      // Re-read latest profile to avoid stale checks
-      const { data: profile, error: pErr } = await (supabase as any)
-        .from("profiles")
-        .select("id, balance, referral_rewards, wallet_address, wallet_address_bep20, fund_password, withdraw_enabled")
-        .eq("id", user.id)
-        .maybeSingle();
-      if (pErr) return { ok: false, msg: pErr.message };
-      if (!profile) return { ok: false, msg: "Profile not found" };
-      if (!profile.withdraw_enabled) return { ok: false, msg: "Please contact the hiring manager" };
-      if ((profile.fund_password || "") !== fundPwd) return { ok: false, msg: "Incorrect fund password" };
-
-      const walletAddress = network === "BEP-20" ? profile.wallet_address_bep20 : profile.wallet_address;
-      if (!walletAddress) return { ok: false, msg: `Please set your ${network} wallet address first` };
-
-      const balance = Number(profile.balance || 0);
-      const available = balance;
-      if (amount - available > 0.001) return { ok: false, msg: "Insufficient balance" };
-
-      // Up to two withdrawals per day (regardless of wallet/network); refunded ones don't count
-      const startOfDay = new Date();
-      startOfDay.setHours(0, 0, 0, 0);
-      const { count: todayCount, error: tErr } = await (supabase as any)
-        .from("withdrawals")
-        .select("id", { count: "exact", head: true })
-        .eq("user_id", user.id)
-        .gte("created_at", startOfDay.toISOString())
-        .not("status", "in", "(Rejected,rejected,Failed,failed,Cancelled,cancelled)");
-      if (tErr) return { ok: false, msg: tErr.message };
-      if ((todayCount || 0) >= 2) return { ok: false, msg: "Withdrawal failed. Please try again later." };
-
-      const fee = Number((amount * 0.08).toFixed(2));
-      const netAmount = Number((amount - fee).toFixed(2));
-
-      // Insert withdrawal first so balance isn't deducted if insert fails
-      const { error: insErr } = await (supabase as any).from("withdrawals").insert({
-        user_id: user.id,
-        amount,
-        fee,
-        net_amount: netAmount,
-        address: walletAddress,
-        network,
-        wallet_type: walletType,
-        status: "Pending",
-      });
-      if (insErr) return { ok: false, msg: insErr.message };
-
-      // Deduct balance
-      const nextProfile: Record<string, number> = {
-        balance: Number((balance - amount).toFixed(4)),
-      };
-      const { error: updErr } = await (supabase as any)
-        .from("profiles")
-        .update(nextProfile)
-        .eq("id", user.id);
-      if (updErr) return { ok: false, msg: updErr.message };
+      await requestWithdrawal({ data: { amount, fundPwd, walletType: walletType as "Main" | "Commission", network: network as "TRC-20" | "BEP-20" } });
     } catch (error: any) {
       return { ok: false, msg: error?.message || "Withdrawal failed" };
     }

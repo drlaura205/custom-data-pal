@@ -61,9 +61,9 @@ export const requestWithdrawal = createServerFn({ method: "POST" })
 
     const balance = Number(profile.balance || 0);
     const commission = Number(profile.referral_rewards || 0);
-    const mainBalance = Math.max(0, balance - commission);
-    const available = data.walletType === "Commission" ? commission : mainBalance;
-    if (data.amount - available > 0.001) throw new Error(`Insufficient ${data.walletType} Wallet balance`);
+    // Unified wallet: the full balance is withdrawable.
+    const available = data.walletType === "Commission" ? commission : balance;
+    if (data.amount - available > 0.001) throw new Error("Insufficient balance");
 
     const startOfDay = new Date();
     startOfDay.setHours(0, 0, 0, 0);
