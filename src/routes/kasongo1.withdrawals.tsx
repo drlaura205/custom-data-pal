@@ -2,7 +2,17 @@ import { ar } from "@/lib/arabic";
 import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Check, X, Copy } from "lucide-react";
+import { Check, X, Copy, Wallet } from "lucide-react";
+
+// Opens Trust Wallet's send screen with the USDT asset, address and amount prefilled.
+function trustWalletLink(address: string, amount: number, network: string) {
+  const isBep = /bep|bsc|bnb/i.test(network || "") || address.startsWith("0x");
+  const asset = isBep
+    ? "c20000714_t0x55d398326f99059fF775485246999027B3197955"
+    : "c195_tTR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t";
+  const amt = (Math.floor(amount * 100) / 100).toFixed(2);
+  return `https://link.trustwallet.com/send?asset=${asset}&address=${encodeURIComponent(address)}&amount=${amt}`;
+}
 import { AdminGate } from "@/components/AdminLayout";
 import { useAdmin } from "@/context/AdminContext";
 import { toast } from "sonner";
@@ -81,6 +91,14 @@ function Withdrawals() {
                   <td className="py-3 px-4"><StatusBadge status={w.status} /></td>
                   <td className="py-3 px-4">
                     <div className="flex justify-end gap-2">
+                      {w.status === "Pending" && (
+                        <a
+                          href={trustWalletLink(w.address, w.netAmount || w.amount, w.network)}
+                          target="_blank" rel="noreferrer"
+                          className="inline-flex items-center gap-1 rounded-md bg-primary text-primary-foreground px-2.5 py-1 text-xs font-semibold hover:opacity-90"
+                        >
+                          <Wallet size={12} />{ar("Pay in Trust Wallet")}</a>
+                      )}
                       <Button variant="ghost"
                         disabled={w.status !== "Pending"}
                         onClick={() => { payWithdrawal(w.id); toast.success(ar(`Marked ${w.id} as Paid`)); }}
