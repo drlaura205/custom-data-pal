@@ -385,6 +385,7 @@ export type Database = {
         Args: { _base: number; _from: string; _kind: string }
         Returns: undefined
       }
+      refund_my_expired_withdrawals: { Args: never; Returns: number }
       upgrade_tier: {
         Args: { _price: number; _tier: string }
         Returns: undefined
