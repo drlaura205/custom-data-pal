@@ -58,7 +58,7 @@ function Team() {
     setLoading(true);
     setLoadError(false);
     try {
-      const { data, error } = await supabase.rpc("get_my_downline");
+      const { data, error } = await supabase.rpc("get_my_team_report");
       if (error) throw error;
       setMembers(data ?? []);
     } catch {
