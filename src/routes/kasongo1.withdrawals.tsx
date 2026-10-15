@@ -64,7 +64,7 @@ function Withdrawals() {
           <table className="w-full text-sm">
             <thead className="text-xs uppercase text-muted-foreground bg-secondary/80">
               <tr>
-                <th className="text-left py-3 px-4">{ar("User ID")}</th>
+                <th className="text-left py-3 px-4">{ar("Name")}</th>
                 <th className="text-left py-3 px-4">{ar("Phone")}</th>
                 <th className="text-left py-3 px-4">{ar("Amount")}</th>
                 <th className="text-left py-3 px-4">{ar("TRC-20 Address")}</th>
@@ -77,7 +77,7 @@ function Withdrawals() {
             <tbody>
               {ar(list.map((w) => (
                 <tr key={w.id} className="border-t border-border/60 hover:bg-secondary/30">
-                  <td className="py-3 px-4 font-mono text-xs"><bdi>{w.userId}</bdi></td>
+                  <td className="py-3 px-4 font-semibold text-muted-foreground"><bdi>{w.name}</bdi></td>
                   <td className="py-3 px-4 text-muted-foreground"><bdi>{w.phone}</bdi></td>
 
                   <td className="py-3 px-4 font-bold text-primary">${ar(w.amount)}</td>

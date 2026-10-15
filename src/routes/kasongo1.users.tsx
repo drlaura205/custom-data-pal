@@ -31,7 +31,7 @@ function UsersPage() {
   const { users, adjustBalance, adjustCommission, setUserTier, toggleSuspend, toggleWithdraw, refresh } = useAdmin();
   const resetPassword = useServerFn(adminResetUserPassword);
   const [q, setQ] = useState("");
-  const filtered = users.filter((u) => u.id.toLowerCase().includes(q.toLowerCase()) || u.phone.toLowerCase().includes(q.toLowerCase()));
+  const filtered = users.filter((u) => u.id.toLowerCase().includes(q.toLowerCase()) || u.phone.toLowerCase().includes(q.toLowerCase()) || u.name.toLowerCase().includes(q.toLowerCase()));
 
   const handleResetPassword = async (userId: string, phone: string) => {
     const pwd = window.prompt(`أدخل كلمة المرور الجديدة لـ ${phone} (6 أحرف على الأقل):`, "");
@@ -111,12 +111,11 @@ function UsersPage() {
           <table className="w-full text-sm">
             <thead className="text-xs uppercase text-muted-foreground bg-secondary/80">
               <tr>
-                <th className="text-left py-3 px-4">{ar("User ID")}</th>
+                <th className="text-left py-3 px-4">{ar("Name")}</th>
                 <th className="text-left py-3 px-4">{ar("Phone")}</th>
                 <th className="text-left py-3 px-4">{ar("Main")}</th>
                 <th className="text-left py-3 px-4">{ar("Commission")}</th>
                 <th className="text-left py-3 px-4">{ar("Tier")}</th>
-                <th className="text-left py-3 px-4">{ar("Inv Code")}</th>
                 <th className="text-left py-3 px-4">{ar("Upline")}</th>
                 <th className="text-left py-3 px-4">{ar("Invites")}</th>
                 <th className="text-left py-3 px-4">{ar("Active")}</th>
@@ -129,7 +128,7 @@ function UsersPage() {
             <tbody>
               {ar(filtered.map((u) => (
                 <tr key={u.id} className="border-t border-border/60 hover:bg-secondary/30">
-                  <td className="py-3 px-4 font-mono text-xs"><bdi>{u.id}</bdi></td>
+                  <td className="py-3 px-4 font-semibold text-muted-foreground"><bdi>{u.name}</bdi></td>
                   <td className="py-3 px-4 text-muted-foreground"><bdi>{u.phone}</bdi></td>
                   <td className="py-3 px-4 font-bold text-primary">${ar(u.mainBalance.toFixed(2))}</td>
                   <td className="py-3 px-4 font-bold text-primary">${ar(u.commissionBalance.toFixed(2))}</td>
@@ -139,8 +138,7 @@ function UsersPage() {
                       {ar(TIERS.map((t) => <option key={t.name} value={t.name}>{ar(t.name)}</option>))}
                     </select>
                   </td>
-                  <td className="py-3 px-4 font-mono text-xs text-muted-foreground"><bdi>{u.invitationCode}</bdi></td>
-                  <td className="py-3 px-4 font-mono text-xs text-muted-foreground"><bdi>{u.upline}</bdi></td>
+                  <td className="py-3 px-4 text-muted-foreground"><bdi>{u.uplineName}</bdi></td>
                   <td className="py-3 px-4 text-muted-foreground">{ar(u.totalInvites)}</td>
                   <td className="py-3 px-4 text-primary font-semibold">{ar(u.totalActive)}</td>
                   <td className="py-3 px-4 text-xs text-muted-foreground">{ar(u.joined)}</td>
@@ -174,7 +172,7 @@ function UsersPage() {
                 </tr>
               )))}
               {ar(filtered.length === 0 && (
-                <tr><td colSpan={13} className="py-12 text-center text-sm text-muted-foreground">{ar("No users found")}</td></tr>
+                <tr><td colSpan={12} className="py-12 text-center text-sm text-muted-foreground">{ar("No users found")}</td></tr>
               ))}
             </tbody>
           </table>
