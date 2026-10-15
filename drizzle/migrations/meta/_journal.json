@@ -29,6 +29,13 @@
       "when": 1791806592510,
       "tag": "0003_admin_realtime",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792046620376,
+      "tag": "0004_purchase_and_work_referral_commissions",
+      "breakpoints": true
     }
   ]
 }

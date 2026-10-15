@@ -209,6 +209,7 @@ export type Database = {
           created_at: string
           from_user_id: string | null
           id: string
+          kind: string
           level: string | null
           user_id: string
         }
@@ -217,6 +218,7 @@ export type Database = {
           created_at?: string
           from_user_id?: string | null
           id?: string
+          kind?: string
           level?: string | null
           user_id: string
         }
@@ -225,6 +227,7 @@ export type Database = {
           created_at?: string
           from_user_id?: string | null
           id?: string
+          kind?: string
           level?: string | null
           user_id?: string
         }
@@ -358,12 +361,29 @@ export type Database = {
           tier: string
         }[]
       }
+      get_my_team_report: {
+        Args: never
+        Returns: {
+          commission_earned: number
+          created_at: string
+          deposits_total: number
+          id: string
+          level: number
+          phone: string
+          task_rewards_total: number
+          tier: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      pay_referral_chain: {
+        Args: { _base: number; _from: string; _kind: string }
+        Returns: undefined
       }
       upgrade_tier: {
         Args: { _price: number; _tier: string }
