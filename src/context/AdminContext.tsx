@@ -20,6 +20,7 @@ export interface WithdrawReq {
   id: string;
   userId: string;
   phone: string;
+  name: string;
   amount: number;
   fee: number;
   netAmount: number;
@@ -32,6 +33,8 @@ export interface WithdrawReq {
 export interface AdminUser {
   id: string;
   phone: string;
+  name: string;
+  uplineName: string;
   balance: number;
   mainBalance: number;
   commissionBalance: number;
@@ -130,6 +133,12 @@ export function AdminProvider({ children }: { children: ReactNode }) {
 
       const allProfiles = profilesR.data || [];
 
+      // invite code -> profile, for resolving upline names
+      const profileByCode = new Map<string, any>();
+      allProfiles.forEach((p: any) => {
+        if (p.my_code) profileByCode.set(p.my_code, p);
+      });
+
       // code -> direct invitees
       const invitesByCode = new Map<string, any[]>();
       allProfiles.forEach((p: any) => {
@@ -162,6 +171,8 @@ export function AdminProvider({ children }: { children: ReactNode }) {
           return {
             id: p.id,
             phone: p.phone,
+            name: p.full_name || "—",
+            uplineName: (p.invitation_code && profileByCode.get(p.invitation_code)?.full_name) || "—",
             balance: bal,
             mainBalance: Math.max(0, bal - comm),
             commissionBalance: comm,
@@ -196,6 +207,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
           id: w.id,
           userId: w.user_id,
           phone: profileMap.get(w.user_id)?.phone || "—",
+          name: profileMap.get(w.user_id)?.full_name || "—",
           amount: Number(w.amount),
           fee: Number(w.fee),
           netAmount: Number(w.net_amount),
