@@ -20,6 +20,7 @@ export interface WithdrawReq {
   id: string;
   userId: string;
   phone: string;
+  name: string;
   amount: number;
   fee: number;
   netAmount: number;
@@ -32,6 +33,8 @@ export interface WithdrawReq {
 export interface AdminUser {
   id: string;
   phone: string;
+  name: string;
+  uplineName: string;
   balance: number;
   mainBalance: number;
   commissionBalance: number;
