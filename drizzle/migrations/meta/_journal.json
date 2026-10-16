@@ -43,6 +43,13 @@
       "when": 1792061282357,
       "tag": "0005_lock_sensitive_columns",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1792151614398,
+      "tag": "0006_no_referral_for_intern_work",
+      "breakpoints": true
     }
   ]
 }
