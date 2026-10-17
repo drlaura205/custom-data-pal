@@ -1,3 +1,7 @@
+# Work days for all levels
+- [x] Allow Intern and V1–V8 to work Monday through Saturday, including October 17, without changing rewards or run limits.
+- [ ] Verify the shared work-day rule and current preview.
+
 # Simplified company profiles and processing time
 # Page-opening error repair
 - [x] Reproduce populated Team reports crash and align report records with the connected return format.
