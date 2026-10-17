@@ -1,3 +1,7 @@
+# Work days for all levels
+- [x] Allow Intern and V1–V8 to work Monday through Saturday, including October 17, without changing rewards or run limits.
+- [x] Seven tests passed; live preview confirmed Saturday open and Sunday closed for all nine levels; build OK. No real task credit or payment was performed.
+
 # Simplified company profiles and processing time
 # Page-opening error repair
 - [x] Reproduce populated Team reports crash and align report records with the connected return format.

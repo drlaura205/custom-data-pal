@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { MIN_WITHDRAWAL, WITHDRAWAL_PRESETS, minWithdrawalFor, EARLY_MIN_WITHDRAWAL } from "./withdrawWindow";
+import { MIN_WITHDRAWAL, WITHDRAWAL_PRESETS, minWithdrawalFor, EARLY_MIN_WITHDRAWAL, isTaskDayOpen } from "./withdrawWindow";
 
 test("withdrawal quick-selects start at the minimum and only go up", () => {
   expect(WITHDRAWAL_PRESETS[0]).toBe(MIN_WITHDRAWAL);
@@ -29,4 +29,19 @@ test("upgraded members always withdraw from $5, even in the first 4 invitees", (
 test("from the 5th invitee onward the minimum is $5 regardless of tier", () => {
   expect(minWithdrawalFor("Intern", 5)).toBe(MIN_WITHDRAWAL);
   expect(minWithdrawalFor("C1", 5)).toBe(MIN_WITHDRAWAL);
+});
+
+test("all levels can work Monday through Saturday, including Saturday October 17", () => {
+  for (const tier of ["Intern", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"]) {
+    for (const day of [12, 13, 14, 15, 16, 17]) {
+      expect(isTaskDayOpen(tier, new Date(`2026-10-${day}T06:39:00Z`))).toBe(true);
+    }
+  }
+});
+
+test("all levels have Sunday closed according to the UK work calendar", () => {
+  for (const tier of ["Intern", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"]) {
+    expect(isTaskDayOpen(tier, new Date("2026-10-18T06:39:00Z"))).toBe(false);
+    expect(isTaskDayOpen(tier, new Date("2026-10-17T23:00:00Z"))).toBe(false);
+  }
 });

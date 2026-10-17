@@ -42,24 +42,12 @@ export function isWithdrawWindowOpen(date = new Date()) {
 }
 
 // Task availability days by tier (UK time)
-export function isTaskDayOpen(tier: string, date = new Date()) {
+export function isTaskDayOpen(_tier: string, date = new Date()) {
   const { weekday } = getUkParts(date);
-  if (tier === "Intern") return true; // anytime during the trial
-  if (tier === "C1" || tier === "C2") {
-    // Monday–Friday
-    return weekday !== "Sat" && weekday !== "Sun";
-  }
-  if (tier === "C3") {
-    // Monday–Saturday
-    return weekday !== "Sun";
-  }
-  if (["C4", "C5", "C6", "C7", "C8"].includes(tier)) return weekday !== "Sun";
-  return true;
+  return weekday !== "Sun";
 }
 
-export function taskDaysLabel(tier: string) {
-  if (tier === "C1" || tier === "C2") return "Monday–Friday";
-  if (tier === "C3") return "Monday–Saturday";
+export function taskDaysLabel(_tier: string) {
   return "Monday–Saturday";
 }
 
