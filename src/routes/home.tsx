@@ -12,6 +12,7 @@ import { LanguageMenu } from "@/components/LanguageMenu";
 import { Button } from "@/components/ui/button";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
+import { getCompletedDailyWork } from "@/lib/equipment";
 
 export const Route = createFileRoute("/home")({
   head: () => ({ meta: [
@@ -37,7 +38,7 @@ function Home() {
   if (!user) return null;
   const tier = TIERS.find((item) => item.name === user.tier);
   const today = new Date().toISOString().slice(0, 10);
-  const completed = Math.min(Number(tier?.tasksPerDay ?? 0), user.tier === "Intern" ? Number(user.taskCount || 0) : user.lastTaskDate === today ? Number(user.tasksCompletedToday || 0) : 0);
+  const completed = Math.min(Number(tier?.tasksPerDay ?? 0), getCompletedDailyWork(user.lastTaskDate, user.tasksCompletedToday, today));
 
   return (
     <div className="home-content px-4 pb-5">
