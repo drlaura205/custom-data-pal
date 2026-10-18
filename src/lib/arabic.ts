@@ -1,7 +1,6 @@
 // Presentation-only translations: never translate stored values, account identifiers or RPC inputs.
 const dictionary: Record<string, string> = {
   "No expiry": "بدون انتهاء صلاحية",
-  "Every day": "كل يوم",
   "Both daily Intern tasks are complete. Come back tomorrow.": "اكتملت مهمتا المتدرب اليوميتان. عد غدًا.",
   "Intern: two $1 tasks every day ($2 daily), with no expiry. Purchased machines: 250 days with three daily runs. Earnings depend on completed work.": "المتدرب: مهمتان بقيمة دولار لكل مهمة يوميًا (دولاران يوميًا)، بدون انتهاء صلاحية. المعدات المشتراة: 250 يومًا وثلاث عمليات يومية. تعتمد الأرباح على العمل المكتمل.",
   "Could not load team reports.": "تعذر تحميل تقارير الفريق.",
