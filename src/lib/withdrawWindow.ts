@@ -42,13 +42,14 @@ export function isWithdrawWindowOpen(date = new Date()) {
 }
 
 // Task availability days by tier (UK time)
-export function isTaskDayOpen(_tier: string, date = new Date()) {
+export function isTaskDayOpen(tier: string, date = new Date()) {
+  if (tier === "Intern") return true;
   const { weekday } = getUkParts(date);
   return weekday !== "Sun";
 }
 
-export function taskDaysLabel(_tier: string) {
-  return "Monday–Saturday";
+export function taskDaysLabel(tier: string) {
+  return tier === "Intern" ? "Every day" : "Monday–Saturday";
 }
 
 export function ukClockLabel(date = new Date()) {

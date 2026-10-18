@@ -64,15 +64,15 @@ function Join() {
                 <div className="min-w-0 flex-1">
                   <p className="text-xs text-muted-foreground">{ar("Level")}{ar(t.name)}</p>
                   <h2 className="mt-1 text-base font-semibold leading-snug text-foreground">{ar(m.name)}</h2>
-                  <p className="mt-2 text-lg font-bold text-primary">{ar(t.price === 0 ? "Free trial" : `${t.price.toFixed(2)} USDT`)}</p>
+                  <p className="mt-2 text-lg font-bold text-primary">{ar(t.price === 0 ? "Free" : `${t.price.toFixed(2)} USDT`)}</p>
                   {ar(active && <p className="mt-1 text-xs font-medium text-primary">{ar("Your machine")}</p>)}
                 </div>
               </div>
             <dl className="mt-3 border-t border-border pt-1 text-sm">
               <Row k="Daily work" v={`${t.tasksPerDay} runs`} />
               <Row k="Daily earnings" v={`${t.dailyIncome.toFixed(2)} USDT`} />
-              <Row k="Valid time" v={`${t.durationDays} days`} />
-              <Row k="Total return" v={`${total.toFixed(2)} USDT`} />
+              <Row k="Valid time" v={t.durationDays === 0 ? "No expiry" : `${t.durationDays} days`} />
+              {t.durationDays > 0 && <Row k="Total return" v={`${total.toFixed(2)} USDT`} />}
             </dl>
             <div className="mt-3 border-t border-border pt-3">
               <p className="text-xs font-semibold text-foreground">{ar("Work duties")}</p>
@@ -87,7 +87,7 @@ function Join() {
               aria-busy={purchasing === t.name}
               className="mt-4 h-auto min-h-12 w-full whitespace-normal rounded-lg px-3 py-3 text-sm font-semibold"
             >
-              {ar(purchasing === t.name ? "Purchasing…" : active ? "Owned" : locked ? "Locked" : t.price === 0 ? "Start free trial" : `Buy machine · ${t.price.toFixed(2)} USDT`)}
+              {ar(purchasing === t.name ? "Purchasing…" : active ? "Owned" : locked ? "Locked" : t.price === 0 ? "Start work" : `Buy machine · ${t.price.toFixed(2)} USDT`)}
             </Button>
           </article>
         );
