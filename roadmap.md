@@ -1,3 +1,8 @@
+# Daily Intern work
+- [ ] Remove Intern expiry and lifetime cap; allow two $1 tasks every day immediately after registration, including Sundays.
+- [ ] Enforce account-based daily limits and rewards securely; preserve paid work rules and no Intern referral bonuses.
+- [ ] Verify tests and authenticated work completion/readback.
+
 # Work days for all levels
 - [x] Allow Intern and V1–V8 to work Monday through Saturday, including October 17, without changing rewards or run limits.
 - [x] Seven tests passed; live preview confirmed Saturday open and Sunday closed for all nine levels; build OK. No real task credit or payment was performed.
