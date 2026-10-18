@@ -92,9 +92,7 @@ function Account() {
   useEffect(() => {
     if (!user) return;
     if (user.tier === "Intern") {
-      const start = user.createdAt ? new Date(user.createdAt) : new Date();
-      const end = new Date(start.getTime() + (TIERS.find((tier) => tier.name === "Intern")?.durationDays ?? 1) * 24 * 60 * 60 * 1000);
-      setPurchase({ start, end });
+      setPurchase(null);
       return;
     }
     supabase
@@ -125,7 +123,7 @@ function Account() {
         <div className="min-w-0 flex-1">
           <p className="break-words text-base font-black text-foreground">{identity.name || "—"}</p>
           <p className="mt-1 text-sm text-muted-foreground">{ar("Invitation code")} · <bdi>{user.myCode || user.phone}</bdi></p>
-          <p className="mt-1 text-xs text-muted-foreground">{ar("Level")} <bdi>{ar(user.tier)}</bdi> · <bdi>{purchase ? `${fmtDay(purchase.start)} ~ ${fmtDay(purchase.end)}` : "—"}</bdi></p>
+          <p className="mt-1 text-xs text-muted-foreground">{ar("Level")} <bdi>{ar(user.tier)}</bdi> · <bdi>{user.tier === "Intern" ? ar("No expiry") : purchase ? `${fmtDay(purchase.start)} ~ ${fmtDay(purchase.end)}` : "—"}</bdi></p>
         </div>
       </div>
 

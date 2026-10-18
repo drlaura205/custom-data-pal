@@ -10,7 +10,7 @@ import { ChevronLeft } from "lucide-react";
 import { MachineActivity } from "@/components/MachineActivity";
 import { MACHINES } from "@/lib/machines";
 import { isTaskDayOpen, taskDaysLabel } from "@/lib/withdrawWindow";
-import { getDailyWorkLimit, getWorkReward, isInternTrialExpired } from "@/lib/equipment";
+import { getDailyWorkLimit, getWorkReward, getCompletedDailyWork } from "@/lib/equipment";
 
 export const Route = createFileRoute("/job")({
   head: () => ({ meta: [
@@ -62,9 +62,9 @@ function Job() {
   if (!tierInfo) return null;
   const machine = MACHINES[user.tier];
   const workLimit = getDailyWorkLimit(tierInfo);
-  const doneToday = user.tier === "Intern" ? Math.max(0, Number(user.taskCount) || 0) : user.lastTaskDate === today ? Math.max(0, Number(user.tasksCompletedToday) || 0) : 0;
+  const doneToday = getCompletedDailyWork(user.lastTaskDate, user.tasksCompletedToday, today);
   const completedCount = Math.min(workLimit, doneToday);
-  const completedMessage = user.tier === "Intern" ? "Both Intern tasks are complete. Upgrade to continue." : "All three daily runs are complete. Come back tomorrow.";
+  const completedMessage = user.tier === "Intern" ? "Both daily Intern tasks are complete. Come back tomorrow." : "All three daily runs are complete. Come back tomorrow.";
 
   const startWork = (idx: number) => {
     if (busy.current || idx < completedCount) return;
@@ -74,10 +74,6 @@ function Job() {
     }
     if (!isTaskDayOpen(user.tier)) {
       toast.error(ar(`Work for ${user.tier} is only available ${taskDaysLabel(user.tier)}.`));
-      return;
-    }
-    if (user.tier === "Intern" && isInternTrialExpired(user.createdAt)) {
-      toast.error(ar("Intern trial expired. Upgrade to continue."));
       return;
     }
     busy.current = true;
@@ -121,7 +117,7 @@ function Job() {
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground">{ar("Your machine · Level")}{ar(user.tier)}</p>
             <p className="text-lg font-bold text-foreground">{ar(machine.name)}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{ar(completedCount)} / {ar(workLimit)} {ar(user.tier === "Intern" ? "trial" : "daily")}{ar("runs completed")}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{ar(completedCount)} / {ar(workLimit)} {ar("daily")}{ar("runs completed")}</p>
           </div>
         </div>
       </div>

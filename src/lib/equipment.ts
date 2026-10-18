@@ -7,7 +7,7 @@ export interface TierInfo {
   tasksPerDay: string;
   rewardPerTask: number;
   dailyIncome: number;
-  durationDays: number;
+  durationDays: number; // 0 means no expiry.
   color: string;
   locked?: boolean;
 }
@@ -20,7 +20,7 @@ const paidSchedule: [Tier, number, number][] = [
 ];
 
 export const TIERS: TierInfo[] = [
-  { name: "Intern", price: 0, tasksPerDay: "2", rewardPerTask: 1, dailyIncome: 2, durationDays: 1, color: "from-primary to-primary" },
+  { name: "Intern", price: 0, tasksPerDay: "2", rewardPerTask: 1, dailyIncome: 2, durationDays: 0, color: "from-primary to-primary" },
   ...paidSchedule.map(([name, price, dailyIncome]) => ({
     name, price, dailyIncome, tasksPerDay: "3", rewardPerTask: dailyIncome / DAILY_WORK_LIMIT,
     durationDays: 250, color: "from-primary to-primary",
@@ -33,10 +33,8 @@ export function getDailyWorkLimit(tier: TierInfo): number {
   return Number(tier.tasksPerDay);
 }
 
-export function isInternTrialExpired(createdAt: string, now = Date.now()): boolean {
-  const start = Date.parse(createdAt);
-  const duration = TIERS.find((tier) => tier.name === "Intern")?.durationDays ?? 1;
-  return !Number.isFinite(start) || now >= start + duration * 24 * 60 * 60 * 1000;
+export function getCompletedDailyWork(lastTaskDate: string | null, tasksCompletedToday: number | null, today = new Date().toISOString().slice(0, 10)): number {
+  return lastTaskDate === today ? Math.max(0, Number(tasksCompletedToday) || 0) : 0;
 }
 
 // Allocate cents cumulatively so the tier's runs equal its advertised daily amount.

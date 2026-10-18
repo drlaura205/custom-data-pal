@@ -24,7 +24,7 @@
 - Keep equipment details and purchase controls together in the catalog item, deriving prices and earnings from TIERS and retaining the existing purchase operation.
 - Keep equipment levels, prices, duration and daily earnings in a browser-safe shared schedule; derive employee and admin views from it to prevent inconsistent values.
 - Allocate work rewards in integer cents across the shared schedule's tier-specific run allowance, recalculating from the refreshed account counter so rounding cannot alter totals.
-- Enforce trial expiry from account creation and trial run allowance from the lifetime task counter; this prevents midnight resets from multiplying free-trial rewards.
+- Use UTC daily account counters for all work allowances and enforce limits and schedule-derived rewards atomically in complete_task; account age and lifetime totals must not block recurring Intern work.
 - Reuse the shared withdrawal minimum in presets, refund confirmation and submission validation; this prevents conflicting thresholds.
 - Keep the Earnings guide at the legacy /profit URL for existing links; derive machine comparisons from TIERS and keep longer estimates in a disclosure.
 - Reuse the selected bundled logo for brand placements and derive favicon/install icons from that same image so identity remains consistent.

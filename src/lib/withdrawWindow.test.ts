@@ -39,9 +39,15 @@ test("all levels can work Monday through Saturday, including Saturday October 17
   }
 });
 
-test("all levels have Sunday closed according to the UK work calendar", () => {
-  for (const tier of ["Intern", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"]) {
+test("paid levels have Sunday closed according to the UK work calendar", () => {
+  for (const tier of ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"]) {
     expect(isTaskDayOpen(tier, new Date("2026-10-18T06:39:00Z"))).toBe(false);
     expect(isTaskDayOpen(tier, new Date("2026-10-17T23:00:00Z"))).toBe(false);
+  }
+});
+
+test("Interns can work any hour including Sunday immediately after registration", () => {
+  for (const hour of [0, 8, 14, 20, 23]) {
+    expect(isTaskDayOpen("Intern", new Date(`2026-10-18T${String(hour).padStart(2, "0")}:00:00Z`))).toBe(true);
   }
 });

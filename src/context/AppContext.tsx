@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Session } from "@supabase/supabase-js";
 
 
-import { TIERS, getDailyWorkLimit, getWorkReward, isInternTrialExpired, type Tier } from "@/lib/equipment";
+import { TIERS, getDailyWorkLimit, getWorkReward, getCompletedDailyWork, type Tier } from "@/lib/equipment";
 import { MIN_WITHDRAWAL } from "@/lib/withdrawWindow";
 import { requestWithdrawal } from "@/lib/withdrawal.functions";
 export { TIERS, DAILY_WORK_LIMIT } from "@/lib/equipment";
@@ -191,11 +191,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (profileError) return { ok: false, msg: profileError.message };
       if (!profile) return { ok: false, msg: "Profile not found" };
       const today = new Date().toISOString().slice(0, 10);
-      const done = profile.tier === "Intern" ? Number(profile.task_count || 0) : profile.last_task_date === today ? Number(profile.tasks_completed_today || 0) : 0;
+      const done = getCompletedDailyWork(profile.last_task_date, profile.tasks_completed_today, today);
       const info = TIERS.find((tier) => tier.name === profile.tier);
       if (!info) return { ok: false, msg: "Machine level not found" };
-      if (info.name === "Intern" && isInternTrialExpired(profile.created_at || "")) return { ok: false, msg: "Intern trial expired. Upgrade to continue." };
-      if (done >= getDailyWorkLimit(info)) return { ok: false, msg: info.name === "Intern" ? "Both Intern tasks are complete. Upgrade to continue." : "All three daily runs are complete. Come back tomorrow." };
+      if (done >= getDailyWorkLimit(info)) return { ok: false, msg: info.name === "Intern" ? "Both daily Intern tasks are complete. Come back tomorrow." : "All three daily runs are complete. Come back tomorrow." };
       const runReward = getWorkReward(info, done);
       const { error } = await supabase.rpc("complete_task", { _reward: runReward });
       if (error) return { ok: false, msg: error.message };
