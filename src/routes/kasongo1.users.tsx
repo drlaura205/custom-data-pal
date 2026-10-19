@@ -1,8 +1,8 @@
 import { ar } from "@/lib/arabic";
 import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { Search, Plus, Minus, Ban, ShieldCheck, Wallet, WalletMinimal, KeyRound, Gift } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Search, Plus, Minus, Ban, ShieldCheck, Wallet, WalletMinimal, KeyRound, Gift, BadgeCheck } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -44,6 +44,17 @@ function UsersPage() {
     } catch (e: any) {
       toast.error(ar(e?.message || "Failed to reset password"));
     }
+  };
+
+  const [grants, setGrants] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    (supabase as any).from("early_withdrawal_grants").select("user_id").then(({ data }: any) => setGrants(new Set((data || []).map((r: any) => r.user_id))));
+  }, []);
+  const toggleGrant = async (id: string, phone: string) => {
+    const { data, error } = await (supabase as any).rpc("admin_toggle_early_withdraw", { _user_id: id });
+    if (error) { toast.error(ar(error.message || "Failed")); return; }
+    setGrants((g) => { const n = new Set(g); data ? n.add(id) : n.delete(id); return n; });
+    toast.success(ar(data ? `$2 intern withdrawal activated for ${phone}` : `$2 intern withdrawal removed for ${phone}`));
   };
 
   const [addFor, setAddFor] = useState<{ id: string; phone: string } | null>(null);
@@ -158,6 +169,10 @@ function UsersPage() {
                       <Button variant="ghost" onClick={() => { toggleWithdraw(u.id); toast.success(ar(`Withdraw ${u.withdrawEnabled ? "disabled" : "enabled"} for ${u.phone}`)); }} title={ar(u.withdrawEnabled ? "Disable withdrawals" : "Enable withdrawals")}
                         className={`p-1.5 rounded ${u.withdrawEnabled ? "bg-secondary/15 text-muted-foreground hover:bg-secondary/25" : "bg-primary/15 text-primary hover:bg-primary/25"}`}>
                         {ar(u.withdrawEnabled ? <WalletMinimal size={12} /> : <Wallet size={12} />)}
+                      </Button>
+                      <Button variant="ghost" onClick={() => toggleGrant(u.id, u.phone)} title={ar(grants.has(u.id) ? "Remove $2 intern withdrawal" : "Activate $2 intern withdrawal")}
+                        className={`p-1.5 rounded text-xs font-bold ${grants.has(u.id) ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-primary/15 text-primary hover:bg-primary/25"}`}>
+                        <BadgeCheck size={12} />$2
                       </Button>
                       <Button variant="ghost" onClick={() => handleResetPassword(u.id, u.phone)} title={ar("Reset password")}
                         className="p-1.5 rounded bg-primary/15 text-primary hover:bg-primary/25">

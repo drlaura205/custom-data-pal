@@ -57,6 +57,13 @@
       "when": 1792332488449,
       "tag": "0007_daily_intern_work",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1792444009679,
+      "tag": "0008_intern_one_day_and_early_withdraw_grant",
+      "breakpoints": true
     }
   ]
 }

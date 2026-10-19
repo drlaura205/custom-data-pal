@@ -12,7 +12,12 @@ async function computeMinWithdrawal(supabaseAdmin: any, userId: string): Promise
     .select("invitation_code, created_at, tier")
     .eq("id", userId)
     .maybeSingle();
-  if (!profile?.invitation_code) return MIN_WITHDRAWAL;
+  if (!profile) return MIN_WITHDRAWAL;
+  if (String(profile.tier || "Intern") === "Intern") {
+    const { data: grant } = await supabaseAdmin.from("early_withdrawal_grants").select("user_id").eq("user_id", userId).maybeSingle();
+    if (grant) return EARLY_MIN_WITHDRAWAL;
+  }
+  if (!profile.invitation_code) return MIN_WITHDRAWAL;
   const { count } = await supabaseAdmin
     .from("profiles")
     .select("id", { count: "exact", head: true })
