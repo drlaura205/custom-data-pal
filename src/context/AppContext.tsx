@@ -168,7 +168,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const upgradeTier: AppState["upgradeTier"] = async (tier) => {
     if (!user) return { ok: false, msg: "Not logged in" };
     const info = TIERS.find((t) => t.name === tier);
-    if (!info || info.locked) return { ok: false, msg: "Machine unavailable" };
+    if (!info || info.locked || info.price === 0) return { ok: false, msg: "Machine unavailable" };
     if (user.balance < info.price) return { ok: false, msg: "Insufficient balance" };
     const { error } = await supabase.rpc("upgrade_tier", { _tier: tier, _price: info.price });
     if (error) return { ok: false, msg: error.message };
@@ -195,6 +195,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const info = TIERS.find((tier) => tier.name === profile.tier);
       if (!info) return { ok: false, msg: "Machine level not found" };
       if (done >= getDailyWorkLimit(info)) return { ok: false, msg: info.name === "Intern" ? "Both daily Intern tasks are complete. Come back tomorrow." : "All three daily runs are complete. Come back tomorrow." };
+      if (info.name === "Intern" && Number(profile.task_count || 0) >= 2) return { ok: false, msg: "Intern trial complete. Buy a machine to keep working." };
       const runReward = getWorkReward(info, done);
       const { error } = await supabase.rpc("complete_task", { _reward: runReward });
       if (error) return { ok: false, msg: error.message };

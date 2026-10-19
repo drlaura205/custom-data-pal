@@ -32,7 +32,7 @@ function Join() {
   if (!user) return null;
 
   const handleUpgrade = async (tier: Tier) => {
-    if (tier === user.tier || purchaseInFlight.current) return;
+    if (tier === user.tier || tier === "Intern" || purchaseInFlight.current) return;
     purchaseInFlight.current = true;
     setPurchasing(tier);
     try {
@@ -52,7 +52,7 @@ function Join() {
       <h1 className="text-xl font-semibold text-foreground">{ar("Equipment")}</h1>
       {ar(TIERS.map((t) => {
         const active = user.tier === t.name;
-        const locked = !!t.locked;
+        const locked = !!t.locked || (t.name === "Intern" && user.tier !== "Intern");
         const m = MACHINES[t.name];
         const total = t.dailyIncome * t.durationDays;
         return (
@@ -87,7 +87,7 @@ function Join() {
               aria-busy={purchasing === t.name}
               className="mt-4 h-auto min-h-12 w-full whitespace-normal rounded-lg px-3 py-3 text-sm font-semibold"
             >
-              {ar(purchasing === t.name ? "Purchasing…" : active ? "Owned" : locked ? "Locked" : t.price === 0 ? "Start work" : `Buy machine · ${t.price.toFixed(2)} USDT`)}
+              {ar(purchasing === t.name ? "Purchasing…" : active ? "Owned" : t.name === "Intern" && user.tier !== "Intern" ? "Not available" : locked ? "Locked" : t.price === 0 ? "Start work" : `Buy machine · ${t.price.toFixed(2)} USDT`)}
             </Button>
           </article>
         );
