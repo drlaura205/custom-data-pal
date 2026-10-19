@@ -41,7 +41,7 @@ function Kyc() {
     finally { setBusy(false); }
   }
   const countries = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
-  const countryOptions = "AR AU BD BE BO BR CA CH CL CN CO DE DK EC EG ES FI FR GB ID IN IT JP KE KR MA MX MY NG NL NO NZ PE PH PK PL PT PY RU SA SE SG TH TR UA US UY VE VN ZA AE".split(" ")
+  const countryOptions = "AR AU BD BE BO BR CA CH CL CN CO DE DK EC EG ES FI FR GB ID IN IT JP KE KR MA MX MY NG NL NO NZ PE PH PK PL PT PY RU SA SE SG SY TH TR UA US UY VE VN ZA AE".split(" ")
     .map(code => ({ code, name: countries?.of(code) ?? code })).sort((a,b) => a.name.localeCompare(b.name));
   return <main className="mx-auto min-h-screen max-w-md bg-background">
     <header className="relative flex h-20 items-center justify-center border-b border-border bg-card">
