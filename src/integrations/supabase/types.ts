@@ -101,6 +101,21 @@ export type Database = {
         }
         Relationships: []
       }
+      early_withdrawal_grants: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       email_verification_codes: {
         Row: {
           attempts: number
@@ -346,6 +361,10 @@ export type Database = {
       admin_set_tier: {
         Args: { _tier: string; _user_id: string }
         Returns: undefined
+      }
+      admin_toggle_early_withdraw: {
+        Args: { _user_id: string }
+        Returns: boolean
       }
       admin_toggle_suspend: { Args: { _user_id: string }; Returns: undefined }
       admin_toggle_withdraw: { Args: { _user_id: string }; Returns: undefined }
