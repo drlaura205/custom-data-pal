@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Check, X, Copy, Wallet } from "lucide-react";
+import { tierDisplayLabel } from "@/lib/machines";
 
 // Opens Trust Wallet's send screen with the USDT asset, address and amount prefilled.
 function trustWalletLink(address: string, amount: number, network: string) {
