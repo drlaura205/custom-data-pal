@@ -64,6 +64,20 @@
       "when": 1792444009679,
       "tag": "0008_intern_one_day_and_early_withdraw_grant",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1792486614719,
+      "tag": "0009_wallet_change_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1792486625065,
+      "tag": "0010_wallet_grant_consume_fix",
+      "breakpoints": true
     }
   ]
 }

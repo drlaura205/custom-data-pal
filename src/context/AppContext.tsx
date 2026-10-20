@@ -160,7 +160,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const { error } = await supabase.from("profiles").update(dbPatch).eq("id", user.id);
     if (error) {
       console.error("updateUser", error);
-      return;
+      throw new Error(error.message);
     }
     await refresh();
   };
