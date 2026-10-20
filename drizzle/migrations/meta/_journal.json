@@ -78,6 +78,13 @@
       "when": 1792486625065,
       "tag": "0010_wallet_grant_consume_fix",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1792491786336,
+      "tag": "0011_work_referral_rates_5_2_1",
+      "breakpoints": true
     }
   ]
 }
