@@ -57,6 +57,17 @@ function UsersPage() {
     toast.success(ar(data ? `$2 intern withdrawal activated for ${phone}` : `$2 intern withdrawal removed for ${phone}`));
   };
 
+  const [walletGrants, setWalletGrants] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    (supabase as any).from("wallet_change_grants").select("user_id").then(({ data }: any) => setWalletGrants(new Set((data || []).map((r: any) => r.user_id))));
+  }, []);
+  const toggleWalletGrant = async (id: string, phone: string) => {
+    const { data, error } = await (supabase as any).rpc("admin_toggle_wallet_change", { _user_id: id });
+    if (error) { toast.error(ar(error.message || "Failed")); return; }
+    setWalletGrants((g) => { const n = new Set(g); data ? n.add(id) : n.delete(id); return n; });
+    toast.success(ar(data ? `${phone} can now change withdrawal address once` : `Address change removed for ${phone}`));
+  };
+
   const [addFor, setAddFor] = useState<{ id: string; phone: string } | null>(null);
   const [addAmt, setAddAmt] = useState("");
   const [addKind, setAddKind] = useState<"bonus" | "salary">("bonus");
@@ -173,6 +184,10 @@ function UsersPage() {
                       <Button variant="ghost" onClick={() => toggleGrant(u.id, u.phone)} title={ar(grants.has(u.id) ? "Remove $2 intern withdrawal" : "Activate $2 intern withdrawal")}
                         className={`p-1.5 rounded text-xs font-bold ${grants.has(u.id) ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-primary/15 text-primary hover:bg-primary/25"}`}>
                         <BadgeCheck size={12} />$2
+                      </Button>
+                      <Button variant="ghost" onClick={() => toggleWalletGrant(u.id, u.phone)} title={ar(walletGrants.has(u.id) ? "Cancel address change" : "Allow address change")}
+                        className={`p-1.5 rounded text-xs font-bold ${walletGrants.has(u.id) ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-primary/15 text-primary hover:bg-primary/25"}`}>
+                        <Wallet size={12} />Addr
                       </Button>
                       <Button variant="ghost" onClick={() => handleResetPassword(u.id, u.phone)} title={ar("Reset password")}
                         className="p-1.5 rounded bg-primary/15 text-primary hover:bg-primary/25">

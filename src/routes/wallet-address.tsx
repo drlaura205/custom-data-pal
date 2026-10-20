@@ -33,7 +33,7 @@ function WalletAddress() {
     if (!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(addr)) {
       return toast.error(ar("Invalid TRC-20 address. Must start with T and be 34 chars."));
     }
-    await updateUser({ walletAddress: addr });
+    try { await updateUser({ walletAddress: addr }); } catch (e: any) { return toast.error(ar(e?.message || "Failed to save")); }
     toast.success(ar("Wallet address saved"));
     nav({ to: "/personal-info" });
   };

@@ -33,7 +33,7 @@ function WalletAddressBep20() {
     if (!/^0x[a-fA-F0-9]{40}$/.test(addr)) {
       return toast.error(ar("Invalid BEP-20 address. Must start with 0x and be 42 chars."));
     }
-    await updateUser({ walletAddressBep20: addr });
+    try { await updateUser({ walletAddressBep20: addr }); } catch (e: any) { return toast.error(ar(e?.message || "Failed to save")); }
     toast.success(ar("BEP-20 wallet address saved"));
     nav({ to: "/personal-info" });
   };
