@@ -21,6 +21,7 @@ export interface WithdrawReq {
   userId: string;
   phone: string;
   name: string;
+  tier: AdminTier;
   amount: number;
   fee: number;
   netAmount: number;
@@ -208,6 +209,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
           userId: w.user_id,
           phone: profileMap.get(w.user_id)?.phone || "—",
           name: profileMap.get(w.user_id)?.full_name || "—",
+          tier: (profileMap.get(w.user_id)?.tier || "Intern") as AdminTier,
           amount: Number(w.amount),
           fee: Number(w.fee),
           netAmount: Number(w.net_amount),

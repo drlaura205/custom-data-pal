@@ -23,3 +23,8 @@ export const MACHINES: Record<Tier, Machine> = {
   C7: { name: "V7", emoji: "🚛", image: c7, duties: ["Transport mined ore", "Haul rock to the crusher", "Unload bulk materials"] },
   C8: { name: "V8", emoji: "🏗️", image: c8, duties: ["Lift heavy steel structures", "Position bridge sections", "Move industrial modules"] },
 };
+
+// Level label shown to members and admins: Intern stays as-is, paid tiers show V1–V8.
+export function tierDisplayLabel(tier: Tier): string {
+  return tier === "Intern" ? "Intern" : MACHINES[tier].name;
+}

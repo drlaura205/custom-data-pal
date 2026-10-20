@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Check, X, Copy, Wallet } from "lucide-react";
+import { tierDisplayLabel } from "@/lib/machines";
 
 // Opens Trust Wallet's send screen with the USDT asset, address and amount prefilled.
 function trustWalletLink(address: string, amount: number, network: string) {
@@ -66,6 +67,7 @@ function Withdrawals() {
               <tr>
                 <th className="text-left py-3 px-4">{ar("Name")}</th>
                 <th className="text-left py-3 px-4">{ar("Phone")}</th>
+                <th className="text-left py-3 px-4">{ar("Level")}</th>
                 <th className="text-left py-3 px-4">{ar("Amount")}</th>
                 <th className="text-left py-3 px-4">{ar("TRC-20 Address")}</th>
                 <th className="text-left py-3 px-4">{ar("Network")}</th>
@@ -79,6 +81,7 @@ function Withdrawals() {
                 <tr key={w.id} className="border-t border-border/60 hover:bg-secondary/30">
                   <td className="py-3 px-4 font-semibold text-muted-foreground"><bdi>{w.name}</bdi></td>
                   <td className="py-3 px-4 text-muted-foreground"><bdi>{w.phone}</bdi></td>
+                  <td className="py-3 px-4"><span className="text-[10px] font-bold uppercase tracking-normal px-2 py-0.5 rounded border bg-primary/15 text-primary border-primary/30"><bdi>{ar(tierDisplayLabel(w.tier))}</bdi></span></td>
 
                   <td className="py-3 px-4 font-bold text-primary">${ar(w.amount)}</td>
                   <td className="py-3 px-4">
@@ -116,7 +119,7 @@ function Withdrawals() {
                 </tr>
               )))}
               {ar(list.length === 0 && (
-                <tr><td colSpan={8} className="py-12 text-center text-sm text-muted-foreground">{ar("No withdrawals to display")}</td></tr>
+                <tr><td colSpan={9} className="py-12 text-center text-sm text-muted-foreground">{ar("No withdrawals to display")}</td></tr>
 
               ))}
             </tbody>
