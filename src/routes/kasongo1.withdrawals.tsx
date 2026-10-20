@@ -85,11 +85,15 @@ function Withdrawals() {
 
                   <td className="py-3 px-4 font-bold text-primary">${ar(w.amount)}</td>
                   <td className="py-3 px-4">
-                    <Button variant="ghost" onClick={() => copy(w.address)} className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-primary">
-                       <bdi>{w.address.slice(0, 10)}…{w.address.slice(-8)}</bdi> <Copy size={12} />
-                    </Button>
+                    {w.address ? (
+                      <Button variant="ghost" onClick={() => copy(w.address)} className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-primary">
+                         <bdi>{w.address.slice(0, 10)}…{w.address.slice(-8)}</bdi> <Copy size={12} />
+                      </Button>
+                    ) : (
+                      <span className="text-xs text-muted-foreground">—</span>
+                    )}
                   </td>
-                  <td className="py-3 px-4 text-xs text-muted-foreground">{ar(w.network)}</td>
+                  <td className="py-3 px-4 text-xs text-muted-foreground">{ar(w.network || "—")}</td>
                   <td className="py-3 px-4 text-xs text-muted-foreground">{ar(w.date)}</td>
                   <td className="py-3 px-4"><StatusBadge status={w.status} /></td>
                   <td className="py-3 px-4">
@@ -135,6 +139,8 @@ function StatusBadge({ status }: { status: string }) {
     Pending: "bg-primary/15 text-primary border-primary/30",
     Paid: "bg-primary/15 text-primary border-primary/30",
     Rejected: "bg-destructive/15 text-destructive border-destructive/30",
+    Cancelled: "bg-destructive/15 text-destructive border-destructive/30",
+    Failed: "bg-destructive/15 text-destructive border-destructive/30",
   };
   return <span className={`text-[10px] font-bold uppercase tracking-normal px-2 py-0.5 rounded border ${map[status] || ""}`}>{ar(status)}</span>;
 }
