@@ -287,6 +287,21 @@ export type Database = {
         }
         Relationships: []
       }
+      wallet_change_grants: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       withdrawals: {
         Row: {
           address: string | null
@@ -367,8 +382,13 @@ export type Database = {
         Returns: boolean
       }
       admin_toggle_suspend: { Args: { _user_id: string }; Returns: undefined }
+      admin_toggle_wallet_change: {
+        Args: { _user_id: string }
+        Returns: boolean
+      }
       admin_toggle_withdraw: { Args: { _user_id: string }; Returns: undefined }
       complete_task: { Args: { _reward: number }; Returns: undefined }
+      consume_wallet_grant: { Args: { _uid: string }; Returns: boolean }
       get_my_downline: {
         Args: never
         Returns: {
