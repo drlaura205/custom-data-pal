@@ -25,6 +25,8 @@ export const MACHINES: Record<Tier, Machine> = {
 };
 
 // Level label shown to members and admins: Intern stays as-is, paid tiers show V1–V8.
-export function tierDisplayLabel(tier: Tier): string {
-  return tier === "Intern" ? "Intern" : MACHINES[tier].name;
+// Unknown or legacy stored values fall back to the raw value instead of crashing the page.
+export function tierDisplayLabel(tier: Tier | string | null | undefined): string {
+  if (!tier || tier === "Intern") return "Intern";
+  return MACHINES[tier as Tier]?.name ?? String(tier);
 }
