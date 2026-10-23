@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Session } from "@supabase/supabase-js";
 
 
-import { TIERS, getDailyWorkLimit, getWorkReward, getCompletedDailyWork, type Tier } from "@/lib/equipment";
+import { TIERS, type Tier } from "@/lib/equipment";
 import { MIN_WITHDRAWAL } from "@/lib/withdrawWindow";
 import { requestWithdrawal } from "@/lib/withdrawal.functions";
 export { TIERS, DAILY_WORK_LIMIT } from "@/lib/equipment";
@@ -78,6 +78,8 @@ function rowToUser(row: any): User {
     suspended: !!row.suspended,
     withdrawEnabled: !!row.withdraw_enabled,
     createdAt: row.created_at || "",
+    machines: [],
+    runsToday: {},
   };
 }
 
