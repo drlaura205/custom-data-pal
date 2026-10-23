@@ -253,18 +253,45 @@ export type Database = {
           completed_at: string
           id: string
           reward: number
+          tier: string | null
           user_id: string
         }
         Insert: {
           completed_at?: string
           id?: string
           reward?: number
+          tier?: string | null
           user_id: string
         }
         Update: {
           completed_at?: string
           id?: string
           reward?: number
+          tier?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_machines: {
+        Row: {
+          expires_at: string
+          id: string
+          purchased_at: string
+          tier: string
+          user_id: string
+        }
+        Insert: {
+          expires_at?: string
+          id?: string
+          purchased_at?: string
+          tier: string
+          user_id: string
+        }
+        Update: {
+          expires_at?: string
+          id?: string
+          purchased_at?: string
+          tier?: string
           user_id?: string
         }
         Relationships: []
@@ -387,7 +414,9 @@ export type Database = {
         Returns: boolean
       }
       admin_toggle_withdraw: { Args: { _user_id: string }; Returns: undefined }
-      complete_task: { Args: { _reward: number }; Returns: undefined }
+      complete_task:
+        | { Args: { _reward: number }; Returns: undefined }
+        | { Args: { _reward: number; _tier: string }; Returns: undefined }
       consume_wallet_grant: { Args: { _uid: string }; Returns: boolean }
       get_my_downline: {
         Args: never

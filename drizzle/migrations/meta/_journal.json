@@ -85,6 +85,13 @@
       "when": 1792491786336,
       "tag": "0011_work_referral_rates_5_2_1",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1792774456870,
+      "tag": "0012_multiple_machines",
+      "breakpoints": true
     }
   ]
 }
