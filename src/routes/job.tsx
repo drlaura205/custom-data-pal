@@ -4,7 +4,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { MobileShell } from "@/components/MobileShell";
 import { AuthGate } from "@/components/AuthGate";
-import { TIERS, useApp } from "@/context/AppContext";
+import { TIERS, useApp, type Tier } from "@/context/AppContext";
 import { toast } from "sonner";
 import { ChevronLeft } from "lucide-react";
 import { MachineActivity } from "@/components/MachineActivity";
