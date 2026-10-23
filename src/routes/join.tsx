@@ -32,7 +32,7 @@ function Join() {
   if (!user) return null;
 
   const handleUpgrade = async (tier: Tier) => {
-    if (tier === user.tier || tier === "Intern" || purchaseInFlight.current) return;
+    if (user.machines.includes(tier) || tier === "Intern" || purchaseInFlight.current) return;
     purchaseInFlight.current = true;
     setPurchasing(tier);
     try {
@@ -51,7 +51,7 @@ function Join() {
     <div className="px-4 pt-5 pb-6 space-y-4">
       <h1 className="text-xl font-semibold text-foreground">{ar("Equipment")}</h1>
       {ar(TIERS.map((t) => {
-        const active = user.tier === t.name;
+        const active = t.name === "Intern" ? user.tier === "Intern" : user.machines.includes(t.name);
         const locked = !!t.locked || (t.name === "Intern" && user.tier !== "Intern");
         const m = MACHINES[t.name];
         const total = t.dailyIncome * t.durationDays;

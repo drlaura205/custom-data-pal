@@ -134,3 +134,4 @@ Build OK. Isolated browser simulation passed all progress stages, three completi
 # Weekly salary images
 - [x] Removed the Weekly salary section from the Earnings page (owner wanted an image, not in-app)
 - [x] Branded English and Arabic Weekly salary images delivered to Files
+- [x] Multiple machines per member (one of each level, 3 runs each)

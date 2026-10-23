@@ -3,7 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Session } from "@supabase/supabase-js";
 
 
-import { TIERS, getDailyWorkLimit, getWorkReward, getCompletedDailyWork, type Tier } from "@/lib/equipment";
+import { TIERS, type Tier } from "@/lib/equipment";
 import { MIN_WITHDRAWAL } from "@/lib/withdrawWindow";
 import { requestWithdrawal } from "@/lib/withdrawal.functions";
 export { TIERS, DAILY_WORK_LIMIT } from "@/lib/equipment";
@@ -30,6 +30,8 @@ export interface User {
   suspended: boolean;
   withdrawEnabled: boolean;
   createdAt: string;
+  machines: Tier[]; // owned, unexpired paid machines
+  runsToday: Record<string, number>; // credited runs per machine today (UTC)
 }
 
 interface AppState {
@@ -41,7 +43,7 @@ interface AppState {
   logout: () => Promise<void>;
   updateUser: (patch: Partial<User>) => Promise<void>;
   upgradeTier: (tier: Tier) => Promise<{ ok: boolean; msg: string }>;
-  completeTask: (reward: number) => Promise<{ ok: boolean; msg: string }>;
+  completeTask: (reward: number, tier: Tier) => Promise<{ ok: boolean; msg: string }>;
   withdraw: (amount: number, fundPwd: string, walletType?: "Main" | "Commission", network?: "TRC-20" | "BEP-20", minWithdrawal?: number) => Promise<{ ok: boolean; msg: string }>;
   submitDeposit: (amount: number, txid: string, network?: "TRC-20" | "BEP-20", screenshot?: File | null) => Promise<{ ok: boolean; msg: string }>;
   refresh: () => Promise<void>;
@@ -76,6 +78,8 @@ function rowToUser(row: any): User {
     suspended: !!row.suspended,
     withdrawEnabled: !!row.withdraw_enabled,
     createdAt: row.created_at || "",
+    machines: [],
+    runsToday: {},
   };
 }
 
@@ -92,7 +96,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setUser(null);
       return;
     }
-    setUser(data ? rowToUser(data) : null);
+    if (!data) { setUser(null); return; }
+    const today = new Date().toISOString().slice(0, 10);
+    const [{ data: owned }, { data: runs }] = await Promise.all([
+      (supabase as any).from("user_machines").select("tier, expires_at").eq("user_id", uid),
+      (supabase as any).from("task_completions").select("tier").eq("user_id", uid).gte("completed_at", `${today}T00:00:00Z`),
+    ]);
+    const machines = ((owned || []) as { tier: Tier; expires_at: string }[])
+      .filter((m) => new Date(m.expires_at).getTime() > Date.now()).map((m) => m.tier).sort();
+    const runsToday: Record<string, number> = {};
+    for (const r of (runs || []) as { tier: string | null }[]) if (r.tier) runsToday[r.tier] = (runsToday[r.tier] || 0) + 1;
+    setUser({ ...rowToUser(data), machines, runsToday });
   }, []);
 
   useEffect(() => {
@@ -181,26 +195,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return { ok: true, msg: `Upgraded to ${tier}` };
   };
 
-  const completeTask: AppState["completeTask"] = async (reward) => {
+  const completeTask: AppState["completeTask"] = async (reward, tier) => {
     if (!user) return { ok: false, msg: "Not logged in" };
     if (creditInFlight.current) return { ok: false, msg: "Your work is still being credited." };
     creditInFlight.current = true;
     try {
-      const { data: profile, error: profileError } = await supabase.from("profiles")
-        .select("tasks_completed_today, last_task_date, task_count, created_at, tier").eq("id", user.id).maybeSingle();
-      if (profileError) return { ok: false, msg: profileError.message };
-      if (!profile) return { ok: false, msg: "Profile not found" };
-      const today = new Date().toISOString().slice(0, 10);
-      const done = getCompletedDailyWork(profile.last_task_date, profile.tasks_completed_today, today);
-      const info = TIERS.find((tier) => tier.name === profile.tier);
-      if (!info) return { ok: false, msg: "Machine level not found" };
-      if (done >= getDailyWorkLimit(info)) return { ok: false, msg: info.name === "Intern" ? "Both daily Intern tasks are complete. Come back tomorrow." : "All three daily runs are complete. Come back tomorrow." };
-      if (info.name === "Intern" && Number(profile.task_count || 0) >= 2) return { ok: false, msg: "Intern trial complete. Buy a machine to keep working." };
-      const runReward = getWorkReward(info, done);
-      const { error } = await supabase.rpc("complete_task", { _reward: runReward });
+      const { error } = await (supabase as any).rpc("complete_task", { _reward: reward, _tier: tier });
       if (error) return { ok: false, msg: error.message };
       await refresh();
-      return { ok: true, msg: `+$${runReward.toFixed(2)} credited` };
+      return { ok: true, msg: `+$${reward.toFixed(2)} credited` };
     } catch {
       return { ok: false, msg: "Could not confirm credit. Refresh your account before trying again." };
     } finally {
