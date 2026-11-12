@@ -1,5 +1,17 @@
 // Presentation text only; account values and identifiers remain unchanged.
 export const thaiDictionary: Record<string, string> = {
+  "wallet address first": "ที่อยู่กระเป๋าเงินก่อน",
+  "credited": "เพิ่มเข้าบัญชีแล้ว",
+  "Account suspended": "บัญชีถูกระงับ",
+  "Account is suspended": "บัญชีถูกระงับ",
+  "Withdrawals disabled": "การถอนเงินถูกปิดใช้งาน",
+  "Withdrawals are disabled for this account": "บัญชีนี้ถูกปิดการถอนเงิน",
+  "Not authenticated": "กรุณาเข้าสู่ระบบ",
+  "Daily limit reached": "ถึงจำนวนงานสูงสุดของวันนี้แล้ว",
+  "Intern trial already used": "ใช้สิทธิ์ทดลองฝึกงานแล้ว",
+  "You do not own this machine": "คุณยังไม่ได้เป็นเจ้าของเครื่องจักรนี้",
+  "AM": "ก่อนเที่ยง",
+  "PM": "หลังเที่ยง",
   "No expiry": "ไม่หมดอายุ",
   "Both daily Intern tasks are complete. Come back tomorrow.": "ทำงานฝึกงานครบทั้งสองงานของวันนี้แล้ว กลับมาใหม่พรุ่งนี้",
   "Intern: two $1 tasks every day ($2 daily), with no expiry. Purchased machines: 250 days with three daily runs. Earnings depend on completed work.": "ผู้ฝึกงาน: วันละสองงาน งานละ $1 (รวม $2 ต่อวัน) ไม่หมดอายุ เครื่องจักรที่ซื้อมีอายุ 250 วัน ทำงานได้วันละสามรอบ รายได้ขึ้นอยู่กับงานที่ทำสำเร็จ",
