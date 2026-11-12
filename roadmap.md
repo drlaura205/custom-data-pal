@@ -1,3 +1,8 @@
+# Thai language support
+- [ ] Add Thai to the remembered language selection with Thai country names and typography.
+- [ ] Translate member and admin pages, alerts, and dynamic messages without changing account values or payment rules.
+- [ ] Verify Thai selection, navigation, reload persistence, and mobile layout.
+
 # Daily Intern work
 - [x] Remove Intern expiry and lifetime cap; allow two $1 tasks every day immediately after registration, including Sundays.
 - [x] Enforce account-based daily limits and rewards securely; preserve paid work rules and no Intern referral bonuses.
