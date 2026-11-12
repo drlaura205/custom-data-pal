@@ -63,7 +63,7 @@ function Register() {
   const dialCode = selected?.code ?? "+1";
   const q = query.trim().toLocaleLowerCase();
   const filtered = REGISTRATION_COUNTRIES.filter((country) =>
-    !q || [country.name, country.arabicName, country.iso, country.code].some((value) => value.toLocaleLowerCase().includes(q))
+    !q || [country.name, country.arabicName, country.thaiName, country.iso, country.code].some((value) => value.toLocaleLowerCase().includes(q))
   );
 
   const [captcha, setCaptcha] = useState("");
@@ -212,7 +212,7 @@ function Register() {
                  <Button variant="ghost" type="button" onClick={() => { setCountryIso(c.iso); setPickerOpen(false); setQuery(""); }}
                    className={"flex h-auto w-full justify-start rounded-none items-center gap-4 px-5 py-3.5 text-left hover:bg-secondary " + (c.iso === countryIso ? "bg-secondary" : "")}>
                   <Flag iso={c.iso} />
-                  <span className="flex-1 text-base">{lang === "ar" ? c.arabicName : c.name}</span>
+                  <span className="flex-1 text-base">{lang === "ar" ? c.arabicName : lang === "th" ? c.thaiName : c.name}</span>
                   <span className="font-medium text-muted-foreground">{c.code}</span>
                  </Button>
               </li>

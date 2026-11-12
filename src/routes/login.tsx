@@ -44,7 +44,7 @@ function Login() {
   const selected = REGISTRATION_COUNTRIES.find((c) => c.iso === countryIso) ?? REGISTRATION_COUNTRIES[0];
   const dialCode = selected?.code ?? "+1";
   const filtered = REGISTRATION_COUNTRIES.filter((c) =>
-    !query || [c.name, c.arabicName, c.iso, c.code].some((v) => v.toLocaleLowerCase().includes(query.toLocaleLowerCase()))
+    !query || [c.name, c.arabicName, c.thaiName, c.iso, c.code].some((v) => v.toLocaleLowerCase().includes(query.toLocaleLowerCase()))
   );
 
   useEffect(() => {
@@ -175,7 +175,7 @@ function Login() {
                 <Button variant="ghost" type="button" onClick={() => { setCountryIso(c.iso); setPickerOpen(false); setQuery(""); }}
                   className={"flex h-auto w-full justify-start rounded-none items-center gap-4 px-5 py-3.5 text-left hover:bg-secondary " + (c.iso === countryIso ? "bg-secondary" : "")}>
                   <Flag iso={c.iso} />
-                  <span className="flex-1 text-base">{lang === "ar" ? c.arabicName : c.name}</span>
+                  <span className="flex-1 text-base">{lang === "ar" ? c.arabicName : lang === "th" ? c.thaiName : c.name}</span>
                   <span className="font-medium text-muted-foreground">{c.code}</span>
                 </Button>
               </li>

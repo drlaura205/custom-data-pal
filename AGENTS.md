@@ -3,7 +3,7 @@
 - Manage app appearance in a shared provider using the root dark class and persisted preference; separate backdrop text from reading-surface tokens to keep both modes legible.
 - Derive registration country options from maintained telephone metadata and select by country ISO rather than calling code; shared calling codes must retain distinct country flags.
 
-- Translate presentation text through the shared language-aware formatter and remount route content on language changes, never translate stored values, user names, credentials or RPC identifiers; this preserves financial and identity behavior while updating all page labels.
+- Translate English/Arabic/Thai presentation text through the shared language-aware formatter and remount route content on language changes; keep Thai phrases in a browser-safe dictionary and country labels in maintained locale metadata, never translate stored values, user names, credentials or RPC identifiers so financial and identity behavior stays unchanged.
 - Display paid equipment as V1–V8 while retaining internal account tier IDs; this keeps existing purchases and work credits compatible.
 - Derive the profile's Total deposit from approved deposit records, Total balance from the existing aggregate balance field, and its name from authenticated user metadata; commission is already included in balance and must not be added again.
 - Keep company-profile imagery bundled with its presentation page; generated images are illustrations, not evidence of premises or partnerships.

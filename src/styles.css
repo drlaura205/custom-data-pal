@@ -100,6 +100,8 @@
 @layer base {
   * { border-color: var(--color-border); }
   html, body { height: 100%; }
+  html[lang="th"] { --font-sans: "Noto Sans Thai", "Manrope", sans-serif; --font-display: "Noto Sans Thai", "Sora", sans-serif; }
+  html[lang="th"] input { letter-spacing: 0; }
   html[dir="rtl"] body, html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { font-family: "Noto Sans Arabic", var(--font-sans); }
   html[dir="rtl"] input[type="email"], html[dir="rtl"] input[type="tel"], html[dir="rtl"] input[type="number"], html[dir="rtl"] input[type="password"] { direction: ltr; text-align: right; }
   html[dir="rtl"] .text-left { text-align: right; }
