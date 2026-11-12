@@ -1,4 +1,5 @@
 // Presentation-only translations: never translate stored values, account identifiers or RPC inputs.
+import { thaiDictionary } from "./thai";
 const dictionary: Record<string, string> = {
   "No expiry": "بدون انتهاء صلاحية",
   "Both daily Intern tasks are complete. Come back tomorrow.": "اكتملت مهمتا المتدرب اليوميتان. عد غدًا.",
@@ -720,8 +721,9 @@ const dictionary: Record<string, string> = {
   "Valnix system settings: manage your employee platform.": "Valnix: إدارة منصة الموظفين."
 };
 const phrases = Object.keys(dictionary).sort((a, b) => b.length - a.length);
-let presentationLanguage: "en" | "ar" = "en";
-export function setPresentationLanguage(language: "en" | "ar") {
+const thaiPhrases = Object.keys(thaiDictionary).sort((a, b) => b.length - a.length);
+let presentationLanguage: "en" | "ar" | "th" = "en";
+export function setPresentationLanguage(language: "en" | "ar" | "th") {
   presentationLanguage = language;
 }
 export function ar(value: string): string;
@@ -730,11 +732,13 @@ export function ar(value: unknown): unknown {
   if (typeof value !== 'string') return value;
   if (presentationLanguage === "en") return value.replace(/\bC([1-8])\b/g, 'V$1');
   const normalized = value.replace(/\s+/g, ' ').trim();
-  if (dictionary[normalized]) return dictionary[normalized];
+  const selectedDictionary = presentationLanguage === "th" ? thaiDictionary : dictionary;
+  const selectedPhrases = presentationLanguage === "th" ? thaiPhrases : phrases;
+  if (selectedDictionary[normalized]) return selectedDictionary[normalized];
   let result = value.replace(/\bC([1-8])\b/g, 'V$1');
-  for (const phrase of phrases) {
+  for (const phrase of selectedPhrases) {
     if (phrase.length < 3) continue;
-    result = result.replace(new RegExp('(^|[^A-Za-z])(' + phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])', 'g'), (_match, prefix: string) => prefix + dictionary[phrase]);
+    result = result.replace(new RegExp('(^|[^A-Za-z])(' + phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])', 'g'), (_match, prefix: string) => prefix + selectedDictionary[phrase]);
   }
   return result;
 }

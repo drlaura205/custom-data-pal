@@ -1,14 +1,15 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { setPresentationLanguage } from "@/lib/arabic";
+import { ar, setPresentationLanguage } from "@/lib/arabic";
 
-export type Lang = "es" | "en" | "ar" | "fr";
+export type Lang = "es" | "en" | "ar" | "fr" | "th";
 
 export const LANGS: { code: Lang; label: string; flag: string }[] = [
   { code: "en", label: "English", flag: "🇬🇧" },
   { code: "ar", label: "العربية", flag: "🇸🇦" },
+  { code: "th", label: "ไทย", flag: "🇹🇭" },
 ];
 
-type Dict = Record<string, Record<Lang, string>>;
+type Dict = Record<string, Record<Exclude<Lang, "th">, string>>;
 
 const DICT: Dict = {
   language: { es: "Idioma", en: "Language", ar: "اللغة", fr: "Langue" },
@@ -93,7 +94,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const saved = localStorage.getItem("app_lang") as Lang | null;
-    if (saved === "en" || saved === "ar") {
+    if (saved === "en" || saved === "ar" || saved === "th") {
       setPresentationLanguage(saved);
       setLangState(saved);
     }
@@ -106,13 +107,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   const setLang = (l: Lang) => {
-    if (l !== "en" && l !== "ar") return;
+    if (l !== "en" && l !== "ar" && l !== "th") return;
     setPresentationLanguage(l);
     setLangState(l);
     if (typeof window !== "undefined") localStorage.setItem("app_lang", l);
   };
 
-  const t = (key: keyof typeof DICT) => DICT[key]?.[lang] ?? DICT[key]?.en ?? String(key);
+  const t = (key: keyof typeof DICT) => lang === "th"
+    ? ar(DICT[key]?.en ?? String(key))
+    : DICT[key]?.[lang] ?? DICT[key]?.en ?? String(key);
 
   return <LangCtx.Provider value={{ lang, setLang, t }}>{children}</LangCtx.Provider>;
 }
