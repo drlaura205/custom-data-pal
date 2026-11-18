@@ -99,6 +99,13 @@
       "when": 1794965437612,
       "tag": "0013_add_v41_machine",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1795010857148,
+      "tag": "0014_intern_reset_removes_machines",
+      "breakpoints": true
     }
   ]
 }
