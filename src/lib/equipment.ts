@@ -1,4 +1,4 @@
-export type Tier = "Intern" | "C1" | "C2" | "C3" | "C4" | "C5" | "C6" | "C7" | "C8";
+export type Tier = "Intern" | "C1" | "C2" | "C3" | "C4" | "C41" | "C5" | "C6" | "C7" | "C8";
 export const DAILY_WORK_LIMIT = 3;
 
 export interface TierInfo {
@@ -15,7 +15,7 @@ export interface TierInfo {
 const LOCKED_TIERS: Tier[] = ["C5", "C6", "C7", "C8"];
 
 const paidSchedule: [Tier, number, number][] = [
-  ["C1", 20, 0.8], ["C2", 45, 1.8], ["C3", 70, 2.8], ["C4", 110, 4.4],
+  ["C1", 20, 0.8], ["C2", 45, 1.8], ["C3", 70, 2.8], ["C4", 110, 4.4], ["C41", 175, 8],
   ["C5", 250, 10], ["C6", 500, 20], ["C7", 1000, 40], ["C8", 2000, 80],
 ];
 

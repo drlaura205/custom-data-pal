@@ -18,6 +18,7 @@ export const MACHINES: Record<Tier, Machine> = {
   C2: { name: "V2", emoji: "⚙️", image: c2, duties: ["Cut precision parts", "Drill engine blocks", "Mill aluminium frames"] },
   C3: { name: "V3", emoji: "🦾", image: c3, duties: ["Weld steel joints", "Assemble components", "Load finished products"] },
   C4: { name: "V4", emoji: "🚜", image: c4, duties: ["Dig foundations", "Move earth and rock", "Load mining trucks"] },
+  C41: { name: "V4.1", emoji: "🚜", image: c4, duties: ["Dig foundations", "Move earth and rock", "Load mining trucks"] },
   C5: { name: "V5", emoji: "🏗️", image: c5, duties: ["Lift steel beams", "Place concrete loads", "Build high-rise floors"] },
   C6: { name: "V6", emoji: "🚜", image: c6, duties: ["Load aggregate piles", "Move construction materials", "Feed the processing hopper"] },
   C7: { name: "V7", emoji: "🚛", image: c7, duties: ["Transport mined ore", "Haul rock to the crusher", "Unload bulk materials"] },

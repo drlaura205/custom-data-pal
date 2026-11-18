@@ -92,6 +92,13 @@
       "when": 1792774456870,
       "tag": "0012_multiple_machines",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1794965437612,
+      "tag": "0013_add_v41_machine",
+      "breakpoints": true
     }
   ]
 }
