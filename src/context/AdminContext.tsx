@@ -314,11 +314,13 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     await refresh();
   };
   const payWithdrawal = async (id: string) => {
-    await supabase.rpc("admin_pay_withdrawal", { _id: id });
+    const { error } = await supabase.rpc("admin_pay_withdrawal", { _id: id });
+    if (error) throw error;
     await refresh();
   };
   const rejectWithdrawal = async (id: string) => {
-    await supabase.rpc("admin_reject_withdrawal", { _id: id });
+    const { error } = await supabase.rpc("admin_reject_withdrawal", { _id: id });
+    if (error) throw error;
     await refresh();
   };
   const adjustBalance = async (userId: string, delta: number) => {

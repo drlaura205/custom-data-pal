@@ -1,21 +1,13 @@
 import { ar } from "@/lib/arabic";
 import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { Check, X, Copy, Wallet } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Check, X, Copy, Wallet, Play } from "lucide-react";
 import { tierDisplayLabel } from "@/lib/machines";
-
-// Opens Trust Wallet's send screen with the USDT asset, address and amount prefilled.
-function trustWalletLink(address: string, amount: number, network: string) {
-  const isBep = /bep|bsc|bnb/i.test(network || "") || address.startsWith("0x");
-  const asset = isBep
-    ? "c20000714_t0x55d398326f99059fF775485246999027B3197955"
-    : "c195_tTR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t";
-  const amt = (Math.floor(amount * 100) / 100).toFixed(2);
-  return `https://link.trustwallet.com/send?asset=${asset}&address=${encodeURIComponent(address)}&amount=${amt}`;
-}
+import { buildQuickPayQueue, payoutNetAmount, trustWalletLink } from "@/lib/quickPayQueue";
+import { QuickPayQueueModal } from "@/components/QuickPayQueueModal";
 import { AdminGate } from "@/components/AdminLayout";
-import { useAdmin } from "@/context/AdminContext";
+import { useAdmin, type WithdrawReq } from "@/context/AdminContext";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/kasongo1/withdrawals")({
@@ -34,11 +26,35 @@ export const Route = createFileRoute("/kasongo1/withdrawals")({
 function Withdrawals() {
   const { withdrawals, payWithdrawal, rejectWithdrawal } = useAdmin();
   const [pendingOnly, setPendingOnly] = useState(true);
+  const [queueOpen, setQueueOpen] = useState(false);
+  const [queueSnapshot, setQueueSnapshot] = useState<WithdrawReq[]>([]);
   const list = pendingOnly ? withdrawals.filter((w) => w.status === "Pending") : withdrawals;
   const pendingList = withdrawals.filter((w) => w.status === "Pending");
   const pendingCount = pendingList.length;
   const uniqueUsersCount = new Set(pendingList.map((w) => w.userId)).size;
+  const pendingFiveQueue = useMemo(() => buildQuickPayQueue(withdrawals, 5), [withdrawals]);
   const copy = (t: string) => { navigator.clipboard.writeText(t); toast.success(ar("Address copied")); };
+  const startQueue = () => {
+    if (pendingFiveQueue.length === 0) return;
+    setQueueSnapshot(pendingFiveQueue);
+    setQueueOpen(true);
+  };
+  const handlePayRow = async (id: string) => {
+    try {
+      await payWithdrawal(id);
+      toast.success(ar(`Marked ${id} as Paid`));
+    } catch {
+      toast.error(ar("Could not mark as Paid"));
+    }
+  };
+  const handleRejectRow = async (id: string) => {
+    try {
+      await rejectWithdrawal(id);
+      toast.error(ar(`Refunded ${id}`));
+    } catch {
+      toast.error(ar("Could not refund withdrawal"));
+    }
+  };
 
   return (
     <div className="space-y-5">
@@ -47,7 +63,15 @@ function Withdrawals() {
           <h1 className="text-2xl font-bold text-muted-foreground">{ar("Withdrawal Requests")}</h1>
           <p className="text-sm text-muted-foreground mt-1">{ar("Process outgoing TRC-20 USDT payouts")}</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center flex-wrap gap-3">
+          <Button
+            onClick={startQueue}
+            disabled={pendingFiveQueue.length === 0}
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold"
+          >
+            <Play size={13} />
+            {ar("Start $5 Queue")} ({pendingFiveQueue.length} {ar("pending")})
+          </Button>
           <div className="flex items-center gap-2">
             <span className="rounded-md border border-primary/30 bg-primary/10 text-primary px-2.5 py-1 text-xs font-semibold">
               {pendingCount} {ar("pending")}</span>
@@ -100,7 +124,7 @@ function Withdrawals() {
                     <div className="flex justify-end gap-2">
                       {w.status === "Pending" && (
                         <a
-                          href={trustWalletLink(w.address, w.netAmount || w.amount, w.network)}
+                          href={trustWalletLink(w.address, payoutNetAmount(w), w.network)}
                           target="_blank" rel="noreferrer"
                           className="inline-flex items-center gap-1 rounded-md bg-primary text-primary-foreground px-2.5 py-1 text-xs font-semibold hover:opacity-90"
                         >
@@ -108,13 +132,13 @@ function Withdrawals() {
                       )}
                       <Button variant="ghost"
                         disabled={w.status !== "Pending"}
-                        onClick={() => { payWithdrawal(w.id); toast.success(ar(`Marked ${w.id} as Paid`)); }}
+                        onClick={() => handlePayRow(w.id)}
                         className="inline-flex items-center gap-1 rounded-md bg-primary/15 text-primary border border-primary/30 px-2.5 py-1 text-xs font-semibold hover:bg-primary/25 disabled:opacity-30"
                       >
                         <Check size={12} />{ar("Mark Paid")}</Button>
                       <Button variant="ghost"
                         disabled={w.status !== "Pending"}
-                        onClick={() => { rejectWithdrawal(w.id); toast.error(ar(`Refunded ${w.id}`)); }}
+                        onClick={() => handleRejectRow(w.id)}
                         className="inline-flex items-center gap-1 rounded-md bg-destructive/15 text-destructive border border-destructive/30 px-2.5 py-1 text-xs font-semibold hover:bg-destructive/25 disabled:opacity-30"
                       >
                         <X size={12} />{ar("Refund")}</Button>
@@ -130,6 +154,14 @@ function Withdrawals() {
           </table>
         </div>
       </div>
+      <QuickPayQueueModal
+        open={queueOpen}
+        onOpenChange={setQueueOpen}
+        initialQueue={queueSnapshot}
+        liveWithdrawals={withdrawals}
+        onPay={payWithdrawal}
+        onReject={rejectWithdrawal}
+      />
     </div>
   );
 }
